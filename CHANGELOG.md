@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.9.17
+
+- New rule `foreign-answers` (evidence, fail) for Claude 5.5 and Fable 5 ids,
+  on the answer fingerprint battery. A persona prompt makes any model claim to
+  be Claude but does not change which city or animal it picks.
+  `models/answer-reference.ts` lists every answer genuine lanes gave (82 Claude
+  5.5 lanes, 76 Fable lanes, about 600 samples per question). An answer never
+  seen there scores one point at 2 of 3 repeats and two at 3 of 3, and two
+  points fail. Replayed over the ledger it flagged no genuine lane. A Korean
+  model sold as Claude Sonnet 5.5 behind a 1000-token persona prompt failed on
+  its first run (Seoul 3 of 3, lion 3 of 3).
+- `signature`: a signature field that holds no signature (under 50 characters
+  or outside base64, such as `dummysig`) is the new state `forged` and makes
+  the endpoint suspect. The rule moved from the note layer to evidence. An
+  OpenAI hop still leaves the field out and stays `unsigned`.
+- Claude 5 ids (`claude-opus-5*`, `claude-sonnet-5*`, `claude-haiku-5*`,
+  `claude-fable-5*`) think adaptively in the model facts, so the signature
+  probe asks them for a thinking block. Before, they were skipped as models
+  without a thinking mode. Their tokenizer generation is unchanged.
+
 ## 3.9.16
 
 - New tokenizer family `hy4` (tencent) at 101/71/101/120, measured on

@@ -19,6 +19,7 @@ import { maskedIdentityRule } from "./masked-identity";
 import { maskContradictionRule } from "./mask-contradiction";
 import { fake200Rule } from "./fake-200";
 import { censoredHistoryRule } from "./censored-history";
+import { foreignAnswersRule } from "./foreign-answers";
 import { wrapperLeakRule } from "./wrapper-leak";
 import { thinkingFloorRule } from "./thinking-floor";
 import { thinkingHonoredRule } from "./thinking-honored";
@@ -39,6 +40,8 @@ export const RULES = [
   tokenizerFingerprintRule,
   tokenizerFamilyRule,
   maskedIdentityRule,
+  signatureRule,
+  foreignAnswersRule,
   fake200Rule,
   censoredHistoryRule,
   codingToolRule,
@@ -50,7 +53,6 @@ export const RULES = [
   substitutedRule,
   quorumRule,
   tierSelfReportRule,
-  signatureRule,
   tokenTruthRule,
   envelopeRule,
   throughputRule,
