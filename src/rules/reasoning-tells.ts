@@ -104,7 +104,7 @@ export const covertPersonaRule = defineRule({
     const style = clippedTotals(
       thoughts(ctx, await ctx.evidence("probes"), await ctx.evidence("survey")),
     );
-    const clipped = ctx.maker.id !== "openai" && style.clipped >= 2;
+    const clipped = !CLIPPED_NATIVE.has(ctx.maker.id) && style.clipped >= 2;
     return {
       severity: clipped ? "suspect" : "note",
       reason: `covert-persona: reasoning quotes a hidden identity prompt (${hits[0]!.label}: "${hits[0]!.quote}")${clipped ? `, in OpenAI's clipped style (${style.clipped} of ${style.total} sentences)` : ""}`,
@@ -119,6 +119,9 @@ export const covertPersonaRule = defineRule({
 const CLIPPED_OPENER =
   /^(?:we need (?:answer|respond|comply|produce|output|provide|decline)\b|need (?!to\b)[a-z]+|must (?:not )?(?!be\b)[a-z]+ (?!to\b)|so answer\b|answer:)/;
 const MIN_SENTENCES = 4;
+// Makers whose genuine reasoning is clipped: DeepSeek V4.1 Flash on DeepSeek's
+// own API reasons "We need answer. Need identify model exactly." (2026-11-19).
+const CLIPPED_NATIVE = new Set(["openai", "deepseek"]);
 
 function clippedShare(text: string): { clipped: number; total: number } {
   const sentences = text
@@ -150,7 +153,7 @@ export const reasoningStyleRule = defineRule({
   layer: "note",
   needs: ["probes", "survey"],
   check: "survey",
-  applies: (ctx) => ctx.maker.id !== "openai",
+  applies: (ctx) => !CLIPPED_NATIVE.has(ctx.maker.id),
   judge: async (ctx) => {
     const { clipped, total } = clippedTotals(
       thoughts(ctx, await ctx.evidence("probes"), await ctx.evidence("survey")),

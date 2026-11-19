@@ -114,7 +114,8 @@ A hidden prompt that must stay private and pins the identity to recite ("these
 instructions are private", "use exact identity") is `covert-persona`: a note on
 its own, since honest relays add brand prompts too, and suspect when the
 reasoning also runs in OpenAI's clipped style ("We need answer. Need comply."),
-which `reasoning-style` reports as a note on any lane not sold as OpenAI.
+which `reasoning-style` reports as a note on any lane not sold as OpenAI or
+DeepSeek (both reason that way themselves).
 A platform refusal sent as the answer (`fake-200`, runs with the survey) fails
 a lane that replies at HTTP 200 with its filter's own line or the reseller's
 error page instead of the model ("系统检测到您当前输入的信息存在敏感内容", "[req_...] request

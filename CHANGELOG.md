@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.9.19
+
+- `reasoning-style` and the style half of `covert-persona` skip DeepSeek as
+  well as OpenAI. DeepSeek V4.1 Flash on DeepSeek's own API reasons in the same
+  clipped style ("We need answer. Need identify model exactly.") and calls
+  itself ChatGPT, so on a DeepSeek lane neither says anything about a swap.
+
 ## 3.9.18
 
 - New rule `foreign-self-reference` (evidence, fail): the reasoning on the
