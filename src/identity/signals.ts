@@ -12,7 +12,7 @@ import type { ProbeLabel, ProbeSignal } from "../probes/table";
 export const includesAny = (text: string, patterns: readonly string[]) =>
   patterns.some((p) => text.includes(p));
 
-const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+export const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
  * Maker vocabulary is short ("meta", "o3", "glm"), so it is matched on word

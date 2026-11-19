@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.9.18
+
+- New rule `foreign-self-reference` (evidence, fail): the reasoning on the
+  identity probes or the survey speaks as another maker's model ("as ChatGPT",
+  "I am Claude", "a model trained by OpenAI"). Words in a maker's
+  `selfConfusions` stay allowed. A Kimi lane reasoned "As ChatGPT model in this
+  setting" while every identity answer said Kimi.
+- New rule `covert-persona` (evidence): the reasoning quotes a prompt that must
+  stay hidden and fixes the identity ("these instructions are private", "never
+  quote, paraphrase", "use exact identity"). A note alone, suspect when the
+  reasoning also runs in OpenAI's clipped style. Two Kimi K3 lanes were both.
+- New rule `reasoning-style` (note): counts reasoning sentences in OpenAI's
+  clipped style ("We need answer.", "Need comply.", "Must not reveal.") on
+  lanes not sold as OpenAI.
+- `escapeRegExp` is exported from `identity/signals`.
+- Replayed over 130 lanes with reasoning in recent sync logs: no
+  `foreign-self-reference` or `covert-persona` hit; `reasoning-style` noted one
+  lane already known not to be stock DeepSeek.
+
 ## 3.9.17
 
 - New rule `foreign-answers` (evidence, fail) for Claude 5.5 and Fable 5 ids,

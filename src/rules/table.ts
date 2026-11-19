@@ -16,6 +16,11 @@ import { surveyRule } from "./survey";
 import { answerFingerprintRule } from "./answer-fingerprint";
 import { thinkLeakRule } from "./think-leak";
 import { maskedIdentityRule } from "./masked-identity";
+import {
+  covertPersonaRule,
+  foreignSelfReferenceRule,
+  reasoningStyleRule,
+} from "./reasoning-tells";
 import { maskContradictionRule } from "./mask-contradiction";
 import { fake200Rule } from "./fake-200";
 import { censoredHistoryRule } from "./censored-history";
@@ -40,6 +45,8 @@ export const RULES = [
   tokenizerFingerprintRule,
   tokenizerFamilyRule,
   maskedIdentityRule,
+  foreignSelfReferenceRule,
+  covertPersonaRule,
   signatureRule,
   foreignAnswersRule,
   fake200Rule,
@@ -57,6 +64,7 @@ export const RULES = [
   envelopeRule,
   throughputRule,
   thinkLeakRule,
+  reasoningStyleRule,
   wrapperLeakRule,
   maskContradictionRule,
   surveyRule,
