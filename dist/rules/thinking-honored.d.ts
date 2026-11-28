@@ -10,6 +10,10 @@
  * Reasoning tokens count when the reply reports them; otherwise the completion
  * count stands in, since a relay that folds thoughts into the answer still bills
  * them there.
+ *
+ * A reply carrying Google's thought signature came from Gemini itself, so too
+ * little thought there means effort capped by the seller (gg's cheap Argon
+ * group, 8 tokens at high), not another model: inconclusive, not suspicious.
  */
 /** A third of the lowest genuine high-effort count, room for shorter thoughts. */
 export declare const MIN_ASKED_THINKING_TOKENS = 100;
@@ -32,5 +36,7 @@ export declare function judgeThinkingHonored(usage: {
     reasoning: number | null;
     completion: number | null;
 } | null, min?: number): ThinkingHonoredResult;
+/** Gemini's own thought signature, on its native wire or passed through an OpenAI-shape relay. */
+export declare function carriesThoughtSignature(data: unknown): boolean;
 export declare const thinkingHonoredRule: import("./types").Rule<"thinking-honored", "askedThinkingReply", "evidence">;
 //# sourceMappingURL=thinking-honored.d.ts.map

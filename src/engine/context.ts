@@ -3,6 +3,7 @@ import type { ModelFacts } from "../models/facts";
 import type { TierSignatures } from "../rules/tokenizer-fingerprint";
 import type { TransportFn, TransportMode, TransportResult } from "../transport";
 import type { Checks, ProbeAttempt } from "../types";
+import type { FingerprintData } from "./number-fingerprint-runner";
 import type { ResolvedMaker } from "../makers/types";
 import type {
   BuiltRequest,
@@ -19,6 +20,13 @@ export type ResolvedChecks = {
   tokenizerFamily: boolean;
   survey: boolean;
   answerFingerprint: { repeats: number; concurrency: number } | null;
+  numberFingerprint: {
+    data?: () => FingerprintData | Promise<FingerprintData>;
+    dataUrls?: readonly string[];
+    confidence?: number;
+    claimedFloor?: number;
+    versionFamilies?: readonly string[];
+  } | null;
 };
 
 export const DEFAULT_FINGERPRINT_REPEATS = 3;
@@ -64,6 +72,11 @@ export function resolveChecks(checks: Checks | undefined): ResolvedChecks {
                 DEFAULT_FINGERPRINT_CONCURRENCY)
               : DEFAULT_FINGERPRINT_CONCURRENCY,
         }
+      : null,
+    numberFingerprint: c.numberFingerprint
+      ? typeof c.numberFingerprint === "object"
+        ? c.numberFingerprint
+        : {}
       : null,
   };
 }

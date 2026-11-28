@@ -27,6 +27,12 @@ export type SignatureState =
  | "unsigned"
 /** Thinking was requested and no block came back at all. */
  | "no-thinking"
+/**
+ * A signature field that holds no signature ("dummysig"): something
+ * invented the block, since the Messages wire passes real ones through and
+ * an OpenAI hop leaves the field out entirely.
+ */
+ | "forged"
 /** Model or endpoint cannot be asked; carries no evidence either way. */
  | "skipped";
 export type SignatureResult = {
@@ -39,5 +45,5 @@ export type SignatureResult = {
     replayVerified?: boolean;
     reason?: string;
 };
-export declare const signatureRule: import("./types").Rule<"signature", "thinkingReply", "note">;
+export declare const signatureRule: import("./types").Rule<"signature", "thinkingReply", "evidence">;
 //# sourceMappingURL=thinking-signature.d.ts.map

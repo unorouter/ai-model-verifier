@@ -37,6 +37,11 @@ export function resolveChecks(checks) {
                     : DEFAULT_FINGERPRINT_CONCURRENCY,
             }
             : null,
+        numberFingerprint: c.numberFingerprint
+            ? typeof c.numberFingerprint === "object"
+                ? c.numberFingerprint
+                : {}
+            : null,
     };
 }
 export const wireCtx = (ctx) => ({

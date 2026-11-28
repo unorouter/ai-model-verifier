@@ -13,7 +13,7 @@
  * all bill 101/61/101/120, so those entries name every maker and only rule out
  * the others.
  */
-import { SCRIPT_VARIANT_KEYS } from "../probes/prompts";
+import { SCRIPT_VARIANT_KEYS, SCRIPT_VARIANTS, } from "../probes/prompts";
 const v = (digits, cjk, spaces, code) => ({ digits, cjk, spaces, code });
 export const TOKENIZER_FAMILIES = [
     {
@@ -42,8 +42,10 @@ export const TOKENIZER_FAMILIES = [
         vector: v(301, 72, 101, 120),
     },
     // Qwen 3.8 changed vocabulary: three a7 merchants billed this to the token.
-    { id: "qwen3.8", makers: ["alibaba"], vector: v(301, 61, 100, 149) },
+    { id: "qwen3.8", makers: ["alibaba", "agnes"], vector: v(301, 61, 100, 149) },
     { id: "minimax", makers: ["minimax"], vector: v(101, 70, 101, 120) },
+    // Tencent's own hy4-preview endpoint and four OpenRouter hosts billed this to the token.
+    { id: "hy4", makers: ["tencent"], vector: v(101, 71, 101, 120) },
     { id: "ernie", makers: ["baidu"], vector: v(301, 70, 101, 150) },
     { id: "claude-direct", makers: ["anthropic"], vector: v(101, 151, 100, 149) },
     { id: "claude-cloud", makers: ["anthropic"], vector: v(34, 158, 106, 127) },
@@ -57,4 +59,57 @@ export function matchTokenizerFamilies(measured, families = TOKENIZER_FAMILIES) 
     return families.filter((f) => SCRIPT_VARIANT_KEYS.every((k) => Math.abs(f.vector[k] - measured[k]) <= SCRIPT_TOLERANCE));
 }
 export const knowsMaker = (maker, families = TOKENIZER_FAMILIES) => families.some((f) => f.makers.some((m) => m === maker));
+/**
+ * Billed as characters divided by about four on every run: no tokenizer does
+ * that on the Chinese run (the leanest known bills 0.47 a character), so the
+ * provider is computing usage itself and hiding the backend's real counts.
+ * UTIM's "gemini-4-argon" billed 80/32/50/92.
+ */
+export function isCharacterEstimate(measured) {
+    return SCRIPT_VARIANT_KEYS.every((k) => {
+        const ratio = measured[k] / [...SCRIPT_VARIANTS[k]].length;
+        return ratio >= 0.2 && ratio <= 0.3;
+    });
+}
+/**
+ * The fewest tokens any run could bill: a third of the leanest known family on
+ * that run, and a run's full prompt count includes the anchor on top of it.
+ * wusrouter's "claude-fable-5.1-free" billed 4 for the 300 digit run where the
+ * leanest family bills 34, and its "claude-opus-5.5" billed less for that run
+ * than for the anchor alone.
+ */
+export function scriptFloor(k, families = TOKENIZER_FAMILIES) {
+    return Math.floor(Math.min(...families.map((f) => f.vector[k])) / 3);
+}
+/** Every run whose full prompt count is below what any tokenizer bills for its text alone. */
+export function impossibleRuns(counts) {
+    return SCRIPT_VARIANT_KEYS.filter((k) => {
+        const n = counts[k];
+        return n !== null && n < scriptFloor(k);
+    });
+}
+/** Each run within this share of the scaled family count. */
+const SCALE_TOLERANCE = 0.08;
+/** A factor this close to 1 is ordinary relay noise, not scaling. */
+const SCALE_NEUTRAL = 0.1;
+/**
+ * A known family's vector multiplied by one constant on every run: usage
+ * scaled up to overbill or down to hide the vocabulary. a7:6314 "claude-sonnet-5-5"
+ * billed Claude's vector times 7.55, kdy1's codex-pro "gpt-6-astra" o200k times
+ * 1.33, ts1's claude-max a Claude relay vector times exactly 2.
+ */
+export function matchScaledFamily(measured, families = TOKENIZER_FAMILIES) {
+    let best = null;
+    for (const family of families) {
+        const ratios = SCRIPT_VARIANT_KEYS.map((k) => measured[k] / family.vector[k]);
+        const factor = ratios.reduce((a, b) => a + b, 0) / ratios.length;
+        if (Math.abs(factor - 1) <= SCALE_NEUTRAL)
+            continue;
+        if (!ratios.every((r) => Math.abs(r - factor) / factor <= SCALE_TOLERANCE))
+            continue;
+        if (!best || Math.abs(factor - 1) < Math.abs(best.factor - 1))
+            best = { family, factor };
+    }
+    return best;
+}
 //# sourceMappingURL=tokenizers.js.map

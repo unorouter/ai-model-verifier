@@ -3,10 +3,14 @@ import { envelopeRule } from "./response-metadata";
 import { signatureRule } from "./thinking-signature";
 import { surveyRule } from "./survey";
 import { answerFingerprintRule } from "./answer-fingerprint";
+import { numberFingerprintRule } from "./number-fingerprint";
 import { thinkLeakRule } from "./think-leak";
 import { maskedIdentityRule } from "./masked-identity";
+import { covertPersonaRule, foreignSelfReferenceRule, reasoningStyleRule, } from "./reasoning-tells";
 import { maskContradictionRule } from "./mask-contradiction";
 import { fake200Rule } from "./fake-200";
+import { censoredHistoryRule } from "./censored-history";
+import { foreignAnswersRule } from "./foreign-answers";
 import { wrapperLeakRule } from "./wrapper-leak";
 import { thinkingFloorRule } from "./thinking-floor";
 import { thinkingHonoredRule } from "./thinking-honored";
@@ -25,7 +29,12 @@ export const RULES = [
     tokenizerFingerprintRule,
     tokenizerFamilyRule,
     maskedIdentityRule,
+    foreignSelfReferenceRule,
+    covertPersonaRule,
+    signatureRule,
+    foreignAnswersRule,
     fake200Rule,
+    censoredHistoryRule,
     codingToolRule,
     scamRule,
     cjkLeakRule,
@@ -35,15 +44,16 @@ export const RULES = [
     substitutedRule,
     quorumRule,
     tierSelfReportRule,
-    signatureRule,
     tokenTruthRule,
     envelopeRule,
     throughputRule,
     thinkLeakRule,
+    reasoningStyleRule,
     wrapperLeakRule,
     maskContradictionRule,
     surveyRule,
     answerFingerprintRule,
+    numberFingerprintRule,
 ];
 export const DETECTION_RULES = RULES.filter((r) => r.layer !== "note").map((r) => r.id);
 export const DETECTION_EXCEPTIONS = [

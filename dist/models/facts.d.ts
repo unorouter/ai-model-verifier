@@ -38,6 +38,9 @@ export declare const MODEL_FACTS: readonly [{
     readonly match: readonly ["claude-opus-4-6*", "claude-opus-4-5*", "claude-opus-4-1*", "claude-sonnet-4-6*", "claude-sonnet-4-5*", "claude-haiku-4-5*"];
     readonly thinking: "extended";
 }, {
+    readonly match: readonly ["claude-opus-5*", "claude-sonnet-5*", "claude-haiku-5*", "claude-fable-5*"];
+    readonly thinking: "adaptive";
+}, {
     readonly match: "*claude*";
     readonly tokenizer: "claude-v1";
 }, {

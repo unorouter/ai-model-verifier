@@ -2,6 +2,7 @@ import type { Maker } from "./types";
 export declare const MAKERS: readonly [{
     readonly id: "anthropic";
     readonly name: "Anthropic";
+    readonly origin: "US";
     readonly wire: "anthropic";
     readonly models: readonly ["*claude*", "kiro*"];
     readonly home: readonly ["anthropic"];
@@ -13,6 +14,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "openai";
     readonly name: "OpenAI";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["gpt-*", "*-gpt-*", "chatgpt*", "o1*", "o3*", "o4*", "codex*", "*-codex*", "deep-research*"];
     readonly home: readonly ["openai"];
@@ -23,6 +25,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "google";
     readonly name: "Google";
+    readonly origin: "US";
     readonly wire: "gemini";
     readonly models: readonly ["*gemini*", "*gemma*", "antigravity*", "*nano-banana*"];
     readonly home: readonly ["google", "deepmind"];
@@ -33,6 +36,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "deepseek";
     readonly name: "DeepSeek";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*deepseek*", "*dsv3*", "*dsv4*", "*dsv5*"];
     readonly home: readonly ["deepseek", "deepseek-ai", "深度求索"];
@@ -44,6 +48,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "moonshot";
     readonly name: "Moonshot AI";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*kimi*", "moonshot*"];
     readonly home: readonly ["moonshot", "moonshotai", "月之暗面"];
@@ -54,6 +59,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "zhipu";
     readonly name: "Zhipu AI";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*glm*"];
     readonly home: readonly ["zhipu", "zhipuai", "z.ai", "智谱"];
@@ -64,6 +70,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "minimax";
     readonly name: "MiniMax";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*minimax*", "abab*"];
     readonly home: readonly ["minimax", "minimaxai", "稀宇"];
@@ -74,6 +81,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "xiaomi";
     readonly name: "Xiaomi";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*mimo*"];
     readonly home: readonly ["xiaomi", "小米"];
@@ -84,6 +92,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "mistral";
     readonly name: "Mistral AI";
+    readonly origin: "FR";
     readonly wire: "openai";
     readonly models: readonly ["*mistral*", "*mixtral*", "*codestral*", "*magistral*", "*devstral*", "*ministral*", "*pixtral*", "*leanstral*"];
     readonly home: readonly ["mistral", "mistralai"];
@@ -94,6 +103,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "alibaba";
     readonly name: "Alibaba";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*qwen*", "*qwq*", "*qvq*"];
     readonly home: readonly ["alibaba", "qwen", "tongyi", "阿里", "通义"];
@@ -104,6 +114,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "meta";
     readonly name: "Meta";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["*llama*", "l3-*", "l31-*", "*muse-spark*", "*muse-glimmer*"];
     readonly home: readonly ["meta", "facebook"];
@@ -114,6 +125,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "xai";
     readonly name: "xAI";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["*grok*"];
     readonly home: readonly ["xai", "x.ai"];
@@ -124,6 +136,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "writer";
     readonly name: "Writer";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["*palmyra*"];
     readonly home: readonly [];
@@ -134,6 +147,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "tencent";
     readonly name: "Tencent";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*hunyuan*", "hy3*", "hy4*", "hy-*"];
     readonly home: readonly ["tencent", "hunyuan", "腾讯", "混元"];
@@ -144,6 +158,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "cohere";
     readonly name: "Cohere";
+    readonly origin: "CA";
     readonly wire: "openai";
     readonly models: readonly ["command*", "*-command-*", "c4ai*", "aya-*", "*-aya-*", "tiny-aya*", "north-*"];
     readonly home: readonly ["cohere", "cohere labs", "coherelabs"];
@@ -154,6 +169,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "bytedance";
     readonly name: "ByteDance";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*doubao*", "seed-*", "*-seed-*", "seedream*", "seedance*"];
     readonly home: readonly ["bytedance", "volcengine", "字节跳动", "火山引擎"];
@@ -164,6 +180,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "baidu";
     readonly name: "Baidu";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*ernie*"];
     readonly home: readonly ["baidu", "百度"];
@@ -174,6 +191,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "stepfun";
     readonly name: "StepFun";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["step-*", "*-step-*"];
     readonly home: readonly ["stepfun", "阶跃星辰"];
@@ -184,6 +202,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "nvidia";
     readonly name: "NVIDIA";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["*nemotron*", "*riva-*"];
     readonly home: readonly ["nvidia"];
@@ -195,6 +214,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "ibm";
     readonly name: "IBM";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["*granite*"];
     readonly home: readonly ["ibm"];
@@ -205,6 +225,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "liquid";
     readonly name: "Liquid AI";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["lfm*", "*-lfm-*"];
     readonly home: readonly ["liquid", "liquid ai"];
@@ -215,6 +236,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "kwaipilot";
     readonly name: "Kwaipilot";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*kat-coder*"];
     readonly home: readonly ["kwaipilot", "kuaishou", "快手"];
@@ -225,6 +247,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "meituan";
     readonly name: "Meituan";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*longcat*"];
     readonly home: readonly ["meituan", "美团"];
@@ -235,6 +258,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "inclusionai";
     readonly name: "inclusionAI";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["ling-*", "*-ling-*", "ring-*", "*-ring-*"];
     readonly home: readonly ["inclusionai", "ant group", "蚂蚁"];
@@ -245,6 +269,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "internlm";
     readonly name: "Shanghai AI Lab";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["intern*", "*-intern-*"];
     readonly home: readonly ["shanghai ai lab", "internlm", "上海人工智能实验室", "书生"];
@@ -253,8 +278,21 @@ export declare const MAKERS: readonly [{
     readonly tiers: null;
     readonly cjkNative: true;
 }, {
+    readonly id: "agnes";
+    readonly name: "Agnes AI";
+    readonly origin: "SG";
+    readonly wire: "openai";
+    readonly models: readonly ["agnes-*"];
+    readonly home: readonly ["agnes ai", "agnes"];
+    readonly modelNames: readonly ["agnes"];
+    readonly acceptsCloudHost: false;
+    readonly tiers: null;
+    readonly cjkNative: true;
+    readonly censorsChinaHistory: true;
+}, {
     readonly id: "openbmb";
     readonly name: "OpenBMB";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*minicpm*"];
     readonly home: readonly ["openbmb", "modelbest", "面壁"];
@@ -265,6 +303,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "sensetime";
     readonly name: "SenseTime";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["*sensenova*", "*sensechat*"];
     readonly home: readonly ["sensetime", "商汤"];
@@ -275,6 +314,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "rednote";
     readonly name: "rednote";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["dots*", "*-dots-*"];
     readonly home: readonly ["rednote", "xiaohongshu", "小红书"];
@@ -285,6 +325,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "perplexity";
     readonly name: "Perplexity";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["sonar*", "*-sonar-*"];
     readonly home: readonly ["perplexity"];
@@ -295,6 +336,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "microsoft";
     readonly name: "Microsoft";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["phi-*", "phi3*", "phi4*", "phi5*", "*-phi-*"];
     readonly home: readonly ["microsoft"];
@@ -305,6 +347,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "amazon";
     readonly name: "Amazon";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["nova-*", "*-nova-*"];
     readonly home: readonly ["amazon", "aws"];
@@ -315,6 +358,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "ai21";
     readonly name: "AI21 Labs";
+    readonly origin: "IL";
     readonly wire: "openai";
     readonly models: readonly ["*jamba*"];
     readonly home: readonly ["ai21"];
@@ -325,6 +369,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "nous";
     readonly name: "Nous Research";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["hermes*", "*-hermes-*"];
     readonly home: readonly ["nous", "nous research"];
@@ -335,6 +380,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "poolside";
     readonly name: "Poolside";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["laguna*", "*-laguna-*"];
     readonly home: readonly ["poolside"];
@@ -345,6 +391,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "swissai";
     readonly name: "Swiss AI";
+    readonly origin: "CH";
     readonly wire: "openai";
     readonly models: readonly ["*apertus*"];
     readonly home: readonly ["swiss ai", "swiss-ai", "eth zurich", "epfl"];
@@ -355,6 +402,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "inception";
     readonly name: "Inception Labs";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["mercury*"];
     readonly home: readonly ["inception", "inception labs"];
@@ -365,6 +413,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "arcee";
     readonly name: "Arcee AI";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["trinity*", "*-trinity-*", "*arcee*"];
     readonly home: readonly ["arcee"];
@@ -375,6 +424,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "nexagi";
     readonly name: "Nex AGI";
+    readonly origin: "CN";
     readonly wire: "openai";
     readonly models: readonly ["nex-*", "*-nex-*"];
     readonly home: readonly ["nex", "nex agi", "nex-agi"];
@@ -385,6 +435,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "sarvam";
     readonly name: "Sarvam AI";
+    readonly origin: "IN";
     readonly wire: "openai";
     readonly models: readonly ["sarvam*"];
     readonly home: readonly ["sarvam"];
@@ -395,6 +446,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "typhoon";
     readonly name: "SCB 10X";
+    readonly origin: "TH";
     readonly wire: "openai";
     readonly models: readonly ["typhoon*"];
     readonly home: readonly ["scb 10x", "scb10x", "typhoon"];
@@ -405,6 +457,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "moondream";
     readonly name: "Moondream";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["moondream*"];
     readonly home: readonly ["moondream", "m87"];
@@ -415,6 +468,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "jetbrains";
     readonly name: "JetBrains";
+    readonly origin: "CZ";
     readonly wire: "openai";
     readonly models: readonly ["mellum*"];
     readonly home: readonly ["jetbrains"];
@@ -425,6 +479,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "aion";
     readonly name: "Aion Labs";
+    readonly origin: "IL";
     readonly wire: "openai";
     readonly models: readonly ["aion-*", "*-aion-*"];
     readonly home: readonly ["aion labs", "aion-labs", "aionlabs"];
@@ -435,6 +490,7 @@ export declare const MAKERS: readonly [{
 }, {
     readonly id: "venice";
     readonly name: "Venice";
+    readonly origin: "US";
     readonly wire: "openai";
     readonly models: readonly ["venice-*"];
     readonly home: readonly ["venice"];

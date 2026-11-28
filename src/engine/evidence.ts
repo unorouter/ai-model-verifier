@@ -19,6 +19,10 @@ import {
   collectAnswerFingerprint,
   type FingerprintSample,
 } from "./answer-fingerprint-runner";
+import {
+  collectNumberFingerprint,
+  type NumberFingerprintSample,
+} from "./number-fingerprint-runner";
 
 const THINKING_BUDGET_TOKENS = 2000;
 /** Thinking plus answer; too small and an adaptive model skips thinking to fit. */
@@ -57,6 +61,8 @@ export type EvidenceBag = {
   survey: SurveyOutcome[];
   /** One-word answer counts at temperature 1, for a caller to accumulate. */
   answerFingerprint: FingerprintSample;
+  /** Three number lists scored against lm-detector's reference bank. */
+  numberFingerprint: NumberFingerprintSample;
   fixedText: FixedTextEvidence;
   /** The anchor and the four script runs the tokenizer family is read from. */
   scriptTokens: ScriptTokensEvidence;
@@ -77,6 +83,7 @@ export const EVIDENCE_ORDER = [
   "probes",
   "survey",
   "answerFingerprint",
+  "numberFingerprint",
   "thinkingReply",
   "fixedText",
   "scriptTokens",
@@ -221,6 +228,7 @@ export class EvidenceStore {
   private readonly probes: () => Promise<ProbeEval[]>;
   private readonly survey: () => Promise<SurveyOutcome[]>;
   private readonly answerFingerprint: () => Promise<FingerprintSample>;
+  private readonly numberFingerprint: () => Promise<NumberFingerprintSample>;
   private readonly fixedText: () => Promise<FixedTextEvidence>;
   private readonly scriptTokens: () => Promise<ScriptTokensEvidence>;
   private readonly countTokens: () => Promise<TransportResult | null>;
@@ -232,6 +240,7 @@ export class EvidenceStore {
     this.probes = memo(() => collectProbes(ctx));
     this.survey = memo(() => collectSurvey(ctx));
     this.answerFingerprint = memo(() => collectAnswerFingerprint(ctx));
+    this.numberFingerprint = memo(() => collectNumberFingerprint(ctx));
     this.fixedText = memo(() => collectFixedText(ctx));
     this.scriptTokens = memo(() => collectScriptTokens(ctx));
     this.countTokens = memo(() => collectCountTokens(ctx, this));
@@ -249,6 +258,8 @@ export class EvidenceStore {
         return this.survey();
       case "answerFingerprint":
         return this.answerFingerprint();
+      case "numberFingerprint":
+        return this.numberFingerprint();
       case "fixedText":
         return this.fixedText();
       case "scriptTokens":

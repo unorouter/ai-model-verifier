@@ -10,6 +10,10 @@
  * Reasoning tokens count when the reply reports them; otherwise the completion
  * count stands in, since a relay that folds thoughts into the answer still bills
  * them there.
+ *
+ * A reply carrying Google's thought signature came from Gemini itself, so too
+ * little thought there means effort capped by the seller (gg's cheap Argon
+ * group, 8 tokens at high), not another model: inconclusive, not suspicious.
  */
 import { defineRule } from "./types";
 /** A third of the lowest genuine high-effort count, room for shorter thoughts. */
@@ -24,6 +28,17 @@ const SKIPPED = {
 export function judgeThinkingHonored(usage, min = MIN_ASKED_THINKING_TOKENS) {
     if (!usage || (usage.reasoning === null && usage.completion === null))
         return { ...SKIPPED, state: "unmeasured", reason: "no usage in reply" };
+    // No thought count anywhere and a short completion: the seller does not report
+    // thinking (si recomputes usage as prompt plus answer), so nothing to judge.
+    if (usage.reasoning === null &&
+        usage.completion !== null &&
+        usage.completion < min)
+        return {
+            ...SKIPPED,
+            state: "unmeasured",
+            completionTokens: usage.completion,
+            reason: "the reply reports no thought tokens",
+        };
     const thinking = usage.reasoning !== null && usage.reasoning > 0
         ? usage.reasoning
         : usage.completion;
@@ -48,6 +63,13 @@ export function judgeThinkingHonored(usage, min = MIN_ASKED_THINKING_TOKENS) {
         };
     return { state: "thought", ...base };
 }
+/** Gemini's own thought signature, on its native wire or passed through an OpenAI-shape relay. */
+export function carriesThoughtSignature(data) {
+    if (data === null || data === undefined)
+        return false;
+    const text = typeof data === "string" ? data : JSON.stringify(data);
+    return /"thought_?[sS]ignature"\s*:\s*"[A-Za-z0-9+/=_-]{16,}/.test(text);
+}
 async function honoredResult(ctx) {
     const res = await ctx.evidence("askedThinkingReply");
     if (!res)
@@ -68,9 +90,20 @@ export const thinkingHonoredRule = defineRule({
     applies: (ctx) => ctx.facts.thinksWhenAsked && ctx.wire.read.reasoningUsage !== undefined,
     judge: async (ctx) => {
         const r = await honoredResult(ctx);
-        return r.state === "ignored"
-            ? { severity: "fail", reason: `thinking-ignored: ${r.reason}`, data: r }
-            : null;
+        if (r.state !== "ignored")
+            return null;
+        const res = await ctx.evidence("askedThinkingReply");
+        if (res && carriesThoughtSignature(res.data))
+            return {
+                severity: "inconclusive",
+                reason: `thinking-locked: ${r.reason}, but the reply carries Google's thought signature, so the seller caps reasoning on real Gemini`,
+                data: r,
+            };
+        return {
+            severity: "fail",
+            reason: `thinking-ignored: ${r.reason}`,
+            data: r,
+        };
     },
     report: async (ctx) => ({ thinkingHonored: await honoredResult(ctx) }),
 });

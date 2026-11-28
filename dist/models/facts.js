@@ -35,10 +35,23 @@ export const MODEL_FACTS = [
         ],
         thinking: "extended",
     },
+    // Thinking only: their tokenizer verdicts stay on the generation below.
+    {
+        match: [
+            "claude-opus-5*",
+            "claude-sonnet-5*",
+            "claude-haiku-5*",
+            "claude-fable-5*",
+        ],
+        thinking: "adaptive",
+    },
     { match: "*claude*", tokenizer: "claude-v1" },
     // The pro tiers cannot switch thinking off; a pro that answers "ok" with no
     // hidden tokens is a flash (or worse) behind the label.
-    { match: ["gemini-2-5-pro*", "gemini-3-pro*", "gemini-3-1-pro*"], alwaysThinks: true },
+    {
+        match: ["gemini-2-5-pro*", "gemini-3-pro*", "gemini-3-1-pro*"],
+        alwaysThinks: true,
+    },
     // Thought on essentially every honest route in 3 weeks of survey replies
     // (glm-5.3 and -flash 84/84 on our own lanes, kimi 12/13, deepseek-v4-pro and
     // v4.1-flash 8/10, qwen3.8-flash 2/2). Left out because their own routes often

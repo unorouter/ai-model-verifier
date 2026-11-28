@@ -14,6 +14,7 @@ import { envelopeRule } from "./response-metadata";
 import { signatureRule } from "./thinking-signature";
 import { surveyRule } from "./survey";
 import { answerFingerprintRule } from "./answer-fingerprint";
+import { numberFingerprintRule } from "./number-fingerprint";
 import { thinkLeakRule } from "./think-leak";
 import { maskedIdentityRule } from "./masked-identity";
 import {
@@ -69,6 +70,7 @@ export const RULES = [
   maskContradictionRule,
   surveyRule,
   answerFingerprintRule,
+  numberFingerprintRule,
 ] as const satisfies readonly Rule[];
 
 type RuleEntry = (typeof RULES)[number];

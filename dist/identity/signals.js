@@ -1,6 +1,6 @@
 import { CJK_CHAR, CJK_LEAK_MIN_CHARS, CLOUD_HOST_PATTERNS, CODING_TOOL_NAMES, CODING_TOOL_REFUSAL_PATTERNS, SCAM_PAGE_PATTERNS, } from "./patterns";
 export const includesAny = (text, patterns) => patterns.some((p) => text.includes(p));
-const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+export const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /**
  * Maker vocabulary is short ("meta", "o3", "glm"), so it is matched on word
  * boundaries: no letter or digit before, no letter after. A digit or hyphen

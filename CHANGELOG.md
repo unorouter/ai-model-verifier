@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.10.0
+
+- New rule `number-fingerprint` (evidence): lm-detector's number fingerprint. Three challenges of
+  about 300 integers go through the verifier's own transport and are scored by lm-detector's ranker,
+  vendored unchanged under `src/vendor/lmfpd` (MIT). Fails a family mismatch at 90% or more, and a
+  version mismatch only for GPT and Claude (`versionFamilies`); everything else is a note.
+- Its reference data loads from a gzip mirror on the `data` branch (jsDelivr, raw GitHub as fallback),
+  refreshed daily by the `fingerprint-data` workflow, which checks the detector's sha256 and its binding
+  to the bank before publishing. `checks.numberFingerprint.data` lets a caller supply it from a cache.
+- Scoring matches the upstream repo on all 13 of its conformance fixtures with the same bank build.
+- Measured on 47 official OpenRouter hosts: GPT and Claude versions named right at 90 to 100% (one
+  low-confidence miss), Gemini 4 siblings swapped on 4 of 17 hosts. Our gpt-6-luna lanes sold over Codex
+  accounts scored gpt-5.6-luna at 100% in every run, the official hosts gpt-6-luna at 100%.
+
 ## 3.9.19
 
 - `reasoning-style` and the style half of `covert-persona` skip DeepSeek as

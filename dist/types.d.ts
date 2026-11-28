@@ -1,6 +1,7 @@
 import type { ProbeLabel, ProbeSignal } from "./probes/table";
 import type { SurveyLabel } from "./probes/survey";
 import type { FingerprintLabel } from "./probes/answer-fingerprint";
+import type { FingerprintData } from "./engine/number-fingerprint-runner";
 import type { Finding, Reports } from "./rules/types";
 import type { RuleId } from "./rules/table";
 import type { TransportFn, TransportMode } from "./transport";
@@ -32,7 +33,7 @@ export type ProbeOutcome = {
 };
 /** One request of a probe, survey question or fingerprint cell, including the nonce retries; for a caller's own log. */
 export type ProbeAttempt = {
-    label: ProbeLabel | SurveyLabel | `answer-fingerprint:${FingerprintLabel}`;
+    label: ProbeLabel | SurveyLabel | `answer-fingerprint:${FingerprintLabel}` | `number-fingerprint:${number}`;
     attempt: number;
     pass: boolean;
     signal: ProbeSignal;
@@ -67,6 +68,18 @@ export type Checks = {
     answerFingerprint?: boolean | {
         repeats?: number;
         concurrency?: number;
+    };
+    /**
+     * lm-detector's number fingerprint: names the closest model in its reference bank and fails a
+     * confident family mismatch, or a version mismatch for `versionFamilies` (default gpt, claude).
+     * `data` supplies the reference data (a cache), else it is fetched from `dataUrls` (the mirror).
+     */
+    numberFingerprint?: boolean | {
+        data?: () => FingerprintData | Promise<FingerprintData>;
+        dataUrls?: readonly string[];
+        confidence?: number;
+        claimedFloor?: number;
+        versionFamilies?: readonly string[];
     };
 };
 export type VerifyOptions<V extends string = VendorId> = {

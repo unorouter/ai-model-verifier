@@ -172,6 +172,21 @@ dropped: one backend known to be real gave twelve different cutoffs in 34 runs. 
 verdict; over many lanes and weeks it is the record to read a model's usual
 answers from before any rule gets authority over that maker.
 
+The number fingerprint (`number-fingerprint`, opt-in via `checks.numberFingerprint` or `only`)
+is [lm-detector](https://github.com/Ikaleio/lm-detector)'s method: the model writes about 300
+"first instinct" integers three times, and a trained ranker names the closest of the 77 models in
+its reference bank. A persona prompt does not move these number preferences, so it names versions
+the identity probes cannot (gpt-6-luna against gpt-5.6-luna, Gemini 4 Carbon against Flash). It is
+a closed set, so nothing is judged unless the requested model is in the bank. It fails a confident
+(90% or more) family mismatch for any maker, and a confident version mismatch only for GPT and Claude,
+where 47 official OpenRouter hosts were named right at 90 to 100%. Gemini 4 siblings were swapped on
+4 of 17 hosts, so Gemini versions stay a note. The scoring core is vendored unchanged under
+`src/vendor/lmfpd` (MIT, see its LICENSE; `scripts/sync-lmfpd.ts` updates it). The reference data is
+mirrored daily as gzip to this repo's `data` branch by `.github/workflows/fingerprint-data.yml` and
+served by jsDelivr (`https://cdn.jsdelivr.net/gh/unorouter/ai-model-verifier@data/manifest.json`), so
+the rule needs no zstd decoder and no dependency. A caller can pass `data` to serve it from a cache.
+Each run costs three long replies, about 13k output tokens on a thinking model.
+
 ## Tests
 
 `bun test` replays recordings made with the 1.4.1 build (`test/parity`) and a

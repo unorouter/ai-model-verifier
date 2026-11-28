@@ -19,6 +19,7 @@
 import { defineRule } from "./types";
 /** Real signatures run to hundreds of chars; this only rejects a stub. */
 const SIGNATURE_MIN_LEN = 50;
+const SIGNATURE_CHARSET = /^[A-Za-z0-9+/=_-]+$/;
 async function signatureResult(ctx) {
     const empty = { signatureLength: 0, signaturePrefix: null, thinkingChars: 0 };
     const reply = await ctx.evidence("thinkingReply");
@@ -42,8 +43,8 @@ async function signatureResult(ctx) {
     };
     if (!sig)
         return { state: "unsigned", ...base, reason: "no-signature-field" };
-    if (sig.length < SIGNATURE_MIN_LEN)
-        return { state: "unsigned", ...base, reason: "signature-too-short" };
+    if (sig.length < SIGNATURE_MIN_LEN || !SIGNATURE_CHARSET.test(sig))
+        return { state: "forged", ...base, reason: "signature-not-a-signature" };
     if (reply.replayAccepted === undefined)
         return { state: "signed", ...base };
     // A rejection is real evidence (the endpoint checked and refused); an
@@ -57,12 +58,17 @@ async function signatureResult(ctx) {
 }
 export const signatureRule = defineRule({
     id: "signature",
-    layer: "note",
+    layer: "evidence",
     needs: ["thinkingReply"],
     check: "signature",
     applies: (ctx) => ctx.wire.read.thinkingBlock !== undefined,
     judge: async (ctx) => {
         const r = await signatureResult(ctx);
+        if (r.state === "forged")
+            return {
+                severity: "suspect",
+                reason: `signature: the thinking block is signed "${r.signaturePrefix}", which no Anthropic backend issues`,
+            };
         return r.state === "no-thinking"
             ? { severity: "note", reason: `signature: ${r.reason}` }
             : null;

@@ -2,6 +2,7 @@ import type { ModelFacts } from "../models/facts";
 import type { TierSignatures } from "../rules/tokenizer-fingerprint";
 import type { TransportFn, TransportMode, TransportResult } from "../transport";
 import type { Checks, ProbeAttempt } from "../types";
+import type { FingerprintData } from "./number-fingerprint-runner";
 import type { ResolvedMaker } from "../makers/types";
 import type { BuiltRequest, ChatRequest, VendorAdapter, WireCtx } from "../vendors/types";
 export type ResolvedChecks = {
@@ -20,6 +21,13 @@ export type ResolvedChecks = {
     answerFingerprint: {
         repeats: number;
         concurrency: number;
+    } | null;
+    numberFingerprint: {
+        data?: () => FingerprintData | Promise<FingerprintData>;
+        dataUrls?: readonly string[];
+        confidence?: number;
+        claimedFloor?: number;
+        versionFamilies?: readonly string[];
     } | null;
 };
 export declare const DEFAULT_FINGERPRINT_REPEATS = 3;

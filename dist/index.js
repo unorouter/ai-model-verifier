@@ -16,5 +16,7 @@ export { PROBES, PROBE_SIGNALS } from "./probes/table";
 export { SURVEY } from "./probes/survey";
 export { FINGERPRINT_CELLS, classifyAnswer, stripThink, } from "./probes/answer-fingerprint";
 export { compareFingerprints, compareToProfiles, fingerprintClusters, jensenShannon, mergeFingerprints, } from "./rules/answer-fingerprint";
+export { DEFAULT_FINGERPRINT_DATA_URLS, loadFingerprintData, } from "./engine/number-fingerprint-runner";
+export { bankModelId, judgeNumberFingerprint, DEFAULT_FINGERPRINT_CONFIDENCE, DEFAULT_CLAIMED_FLOOR, DEFAULT_VERSION_FAMILIES, } from "./rules/number-fingerprint";
 export { directTransport, browserTransport } from "./transport";
 //# sourceMappingURL=index.js.map

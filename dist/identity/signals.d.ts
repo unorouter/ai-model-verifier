@@ -1,6 +1,7 @@
 import type { ResolvedMaker } from "../makers/types";
 import type { ProbeLabel, ProbeSignal } from "../probes/table";
 export declare const includesAny: (text: string, patterns: readonly string[]) => boolean;
+export declare const escapeRegExp: (s: string) => string;
 /**
  * Maker vocabulary is short ("meta", "o3", "glm"), so it is matched on word
  * boundaries: no letter or digit before, no letter after. A digit or hyphen

@@ -1,8 +1,10 @@
 import { COUNT_PROBE_MAX_TOKENS, DIVERSE_PROMPT, ASKED_THINKING_PROMPT, FLOOR_PROMPT, LONG_PROMPT, SHORT_PROMPT, SIGNATURE_PROMPT, SCRIPT_BASE_PROMPT, SCRIPT_VARIANTS, } from "../probes/prompts";
+import { isTransientError } from "../identity/signals";
 import { callWire, chat, wireCtx } from "./context";
 import { collectProbes } from "./probe-runner";
 import { collectSurvey } from "./survey-runner";
 import { collectAnswerFingerprint, } from "./answer-fingerprint-runner";
+import { collectNumberFingerprint, } from "./number-fingerprint-runner";
 const THINKING_BUDGET_TOKENS = 2000;
 /** Thinking plus answer; too small and an adaptive model skips thinking to fit. */
 const SIGNATURE_MAX_TOKENS = 16000;
@@ -13,6 +15,7 @@ export const EVIDENCE_ORDER = [
     "probes",
     "survey",
     "answerFingerprint",
+    "numberFingerprint",
     "thinkingReply",
     "fixedText",
     "scriptTokens",
@@ -33,21 +36,43 @@ async function collectFixedText(ctx) {
     ]);
     return { short, long, diverse };
 }
+// Long enough together to outlast a per minute window: wusrouter allows 15
+// requests a minute per key and a full run sends about 17.
+const SCRIPT_RETRY_MS = [5000, 20000, 40000];
+const transient = (r) => r.status === null
+    ? isTransientError(r.error ?? "")
+    : isTransientError(`HTTP ${r.status}`);
 async function collectScriptTokens(ctx) {
-    const ask = (prompt) => chat(ctx, {
-        maxTokens: COUNT_PROBE_MAX_TOKENS,
-        messages: [{ role: "user", content: prompt }],
-    });
+    const ask = async (prompt) => {
+        const send = () => chat(ctx, {
+            maxTokens: COUNT_PROBE_MAX_TOKENS,
+            messages: [{ role: "user", content: prompt }],
+        });
+        let res = await send();
+        for (const wait of SCRIPT_RETRY_MS) {
+            if (!transient(res))
+                break;
+            await new Promise((resolve) => setTimeout(resolve, wait));
+            res = await send();
+        }
+        return res;
+    };
     // The anchor first: a relay that caches prefixes then bills every run the same way.
     const base = await ask(SCRIPT_BASE_PROMPT);
     const run = (k) => ask(SCRIPT_BASE_PROMPT + SCRIPT_VARIANTS[k]);
-    const [digits, cjk, spaces, code] = await Promise.all([
-        run("digits"),
-        run("cjk"),
-        run("spaces"),
-        run("code"),
-    ]);
-    return { base, variants: { digits, cjk, spaces, code } };
+    // One at a time: four at once tripped per key rate limits on small relays.
+    const digits = await run("digits");
+    const cjk = await run("cjk");
+    const spaces = await run("spaces");
+    const code = await run("code");
+    const repeat = () => ask(`[${ctx.nonce()}] ${SCRIPT_BASE_PROMPT}${SCRIPT_VARIANTS.cjk}`);
+    const first = await repeat();
+    const second = await repeat();
+    return {
+        base,
+        variants: { digits, cjk, spaces, code },
+        repeats: [first, second],
+    };
 }
 async function collectCountTokens(ctx, store) {
     const count = ctx.wire.ops.countTokens;
@@ -113,6 +138,7 @@ export class EvidenceStore {
     probes;
     survey;
     answerFingerprint;
+    numberFingerprint;
     fixedText;
     scriptTokens;
     countTokens;
@@ -123,6 +149,7 @@ export class EvidenceStore {
         this.probes = memo(() => collectProbes(ctx));
         this.survey = memo(() => collectSurvey(ctx));
         this.answerFingerprint = memo(() => collectAnswerFingerprint(ctx));
+        this.numberFingerprint = memo(() => collectNumberFingerprint(ctx));
         this.fixedText = memo(() => collectFixedText(ctx));
         this.scriptTokens = memo(() => collectScriptTokens(ctx));
         this.countTokens = memo(() => collectCountTokens(ctx, this));
@@ -138,6 +165,8 @@ export class EvidenceStore {
                 return this.survey();
             case "answerFingerprint":
                 return this.answerFingerprint();
+            case "numberFingerprint":
+                return this.numberFingerprint();
             case "fixedText":
                 return this.fixedText();
             case "scriptTokens":

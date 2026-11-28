@@ -31,4 +31,31 @@ export declare const TOKENIZER_FAMILIES: readonly TokenizerFamily[];
 export declare const SCRIPT_TOLERANCE = 1;
 export declare function matchTokenizerFamilies(measured: ScriptVector, families?: readonly TokenizerFamily[]): TokenizerFamily[];
 export declare const knowsMaker: (maker: string, families?: readonly TokenizerFamily[]) => boolean;
+/**
+ * Billed as characters divided by about four on every run: no tokenizer does
+ * that on the Chinese run (the leanest known bills 0.47 a character), so the
+ * provider is computing usage itself and hiding the backend's real counts.
+ * UTIM's "gemini-4-argon" billed 80/32/50/92.
+ */
+export declare function isCharacterEstimate(measured: ScriptVector): boolean;
+/**
+ * The fewest tokens any run could bill: a third of the leanest known family on
+ * that run, and a run's full prompt count includes the anchor on top of it.
+ * wusrouter's "claude-fable-5.1-free" billed 4 for the 300 digit run where the
+ * leanest family bills 34, and its "claude-opus-5.5" billed less for that run
+ * than for the anchor alone.
+ */
+export declare function scriptFloor(k: ScriptVariant, families?: readonly TokenizerFamily[]): number;
+/** Every run whose full prompt count is below what any tokenizer bills for its text alone. */
+export declare function impossibleRuns(counts: Readonly<Record<ScriptVariant, number | null>>): ScriptVariant[];
+/**
+ * A known family's vector multiplied by one constant on every run: usage
+ * scaled up to overbill or down to hide the vocabulary. a7:6314 "claude-sonnet-5-5"
+ * billed Claude's vector times 7.55, kdy1's codex-pro "gpt-6-astra" o200k times
+ * 1.33, ts1's claude-max a Claude relay vector times exactly 2.
+ */
+export declare function matchScaledFamily(measured: ScriptVector, families?: readonly TokenizerFamily[]): {
+    family: TokenizerFamily;
+    factor: number;
+} | null;
 //# sourceMappingURL=tokenizers.d.ts.map

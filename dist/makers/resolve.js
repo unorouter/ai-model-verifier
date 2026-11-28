@@ -24,6 +24,8 @@ export function resolveMaker(makers, id) {
         ...maker,
         cloudModelNames: maker.cloudModelNames ?? [],
         selfConfusions: maker.selfConfusions ?? [],
+        censorsChinaHistory: maker.censorsChinaHistory ??
+            (maker.origin ? maker.origin === "CN" : maker.cjkNative),
         foreign: [...foreign],
     };
 }

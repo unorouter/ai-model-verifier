@@ -4,6 +4,7 @@ import { type RunCtx } from "./context";
 import { type ProbeEval } from "./probe-runner";
 import { type SurveyOutcome } from "./survey-runner";
 import { type FingerprintSample } from "./answer-fingerprint-runner";
+import { type NumberFingerprintSample } from "./number-fingerprint-runner";
 export type FixedTextEvidence = {
     short: TransportResult;
     long: TransportResult;
@@ -13,6 +14,8 @@ export type FixedTextEvidence = {
 export type ScriptTokensEvidence = {
     base: TransportResult;
     variants: Record<ScriptVariant, TransportResult>;
+    /** The Chinese run twice more, each behind its own nonce so no cache can tell them apart. */
+    repeats: [TransportResult, TransportResult];
 };
 export type ThinkingReplyEvidence = {
     res: TransportResult;
@@ -30,6 +33,8 @@ export type EvidenceBag = {
     survey: SurveyOutcome[];
     /** One-word answer counts at temperature 1, for a caller to accumulate. */
     answerFingerprint: FingerprintSample;
+    /** Three number lists scored against lm-detector's reference bank. */
+    numberFingerprint: NumberFingerprintSample;
     fixedText: FixedTextEvidence;
     /** The anchor and the four script runs the tokenizer family is read from. */
     scriptTokens: ScriptTokensEvidence;
@@ -44,11 +49,12 @@ export type EvidenceBag = {
 };
 export type EvidenceKey = keyof EvidenceBag;
 /** Collection order when several keys are needed: probes first, then the extras. */
-export declare const EVIDENCE_ORDER: readonly ["probes", "survey", "answerFingerprint", "thinkingReply", "fixedText", "scriptTokens", "countTokens", "floorReply", "askedThinkingReply"];
+export declare const EVIDENCE_ORDER: readonly ["probes", "survey", "answerFingerprint", "numberFingerprint", "thinkingReply", "fixedText", "scriptTokens", "countTokens", "floorReply", "askedThinkingReply"];
 export declare class EvidenceStore {
     private readonly probes;
     private readonly survey;
     private readonly answerFingerprint;
+    private readonly numberFingerprint;
     private readonly fixedText;
     private readonly scriptTokens;
     private readonly countTokens;
