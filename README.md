@@ -61,7 +61,7 @@ for (const f of run.findings) console.log(f.rule, f.severity, f.reason);
 | --- | --- |
 | Identity | `foreign`, `substituted`, `served-model-mismatch`, `tier-self-report`, `quorum`, `foreign-answers` |
 | Disguise | `masked-identity`, `foreign-self-reference`, `covert-persona`, `reasoning-style`, `mask-contradiction`, `wrapper-leak`, `coding-tool` |
-| Fingerprints | `number-fingerprint`, `tokenizer-family`, `tokenizer-fingerprint`, `answer-fingerprint` |
+| Fingerprints | `number-fingerprint`, `tokenizer-probe`, `tokenizer-family`, `tokenizer-fingerprint`, `answer-fingerprint` |
 | Thinking | `thinking-floor`, `thinking-honored`, `signature`, `think-leak` |
 | Billing | `token-truth`, `usage-present`, `count-tokens`, `input-delta`, `output-bounded` |
 | Fake replies | `fake-200`, `censored-history`, `mux`, `scam`, `cjk-leak` |
@@ -69,7 +69,7 @@ for (const f of run.findings) console.log(f.rule, f.severity, f.reason);
 
 The rule table order is the verdict's precedence. Each rule's file in [`src/rules`](./src/rules) explains what it measures and why it is trusted. The opt-in ones run when named in `checks` or `only`.
 
-The number fingerprint is [lm-detector](https://github.com/Ikaleio/lm-detector)'s method. The model writes about 300 "first instinct" integers three times, and a trained ranker names the closest of the 77 models in its bank. A persona prompt cannot move that, so it tells versions apart (GPT 6 Luna against 5.6 Luna). Its scoring core is vendored in [`src/vendor/lmfpd`](./src/vendor/lmfpd) and the reference data is mirrored daily to the [`data`](https://github.com/unorouter/ai-model-verifier/tree/data) branch.
+Two checks come from [lm-detector](https://github.com/Ikaleio/lm-detector). The number fingerprint has the model write about 300 "first instinct" integers three times, and a trained ranker names the closest of the 77 models in its bank. A persona prompt cannot move that, so it tells versions apart (GPT 6 Luna against 5.6 Luna). The tokenizer probe bills about a dozen short requests and names which of 62 real tokenizers counted them. Their code is vendored in [`src/vendor/lmfpd`](./src/vendor/lmfpd) and the reference data is mirrored daily to the [`data`](https://github.com/unorouter/ai-model-verifier/tree/data) branch. lm-detector itself also ships a web app, a CLI, SDKs in four languages, image prompts and the pipeline that trains its bank.
 
 ## Development
 
@@ -81,7 +81,7 @@ bun run build
 
 ## Credits
 
-The number fingerprint scorer and its reference data come from [Ikaleio/lm-detector](https://github.com/Ikaleio/lm-detector) (MIT).
+The number fingerprint, the tokenizer probe and their reference data come from [Ikaleio/lm-detector](https://github.com/Ikaleio/lm-detector) (MIT).
 
 ## License
 

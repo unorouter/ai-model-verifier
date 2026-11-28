@@ -2,6 +2,7 @@ import type { ProbeLabel, ProbeSignal } from "./probes/table";
 import type { SurveyLabel } from "./probes/survey";
 import type { FingerprintLabel } from "./probes/answer-fingerprint";
 import type { FingerprintData } from "./engine/number-fingerprint-runner";
+import type { TokenizerBank } from "./vendor/lmfpd/tokenizer-bank";
 import type { Finding, Reports } from "./rules/types";
 import type { RuleId } from "./rules/table";
 import type { TransportFn, TransportMode } from "./transport";
@@ -33,7 +34,7 @@ export type ProbeOutcome = {
 };
 /** One request of a probe, survey question or fingerprint cell, including the nonce retries; for a caller's own log. */
 export type ProbeAttempt = {
-    label: ProbeLabel | SurveyLabel | `answer-fingerprint:${FingerprintLabel}` | `number-fingerprint:${number}`;
+    label: ProbeLabel | SurveyLabel | `answer-fingerprint:${FingerprintLabel}` | `number-fingerprint:${number}` | "tokenizer-probe";
     attempt: number;
     pass: boolean;
     signal: ProbeSignal;
@@ -80,6 +81,15 @@ export type Checks = {
         confidence?: number;
         claimedFloor?: number;
         versionFamilies?: readonly string[];
+    };
+    /**
+     * lm-detector's tokenizer probe: about 12 short requests whose billed input names the
+     * tokenizer class behind the lane, checked against the claimed model; never a verdict.
+     * `bank` supplies the tokenizer bank (a cache), else it is fetched from `dataUrls` (the mirror).
+     */
+    tokenizerProbe?: boolean | {
+        bank?: () => TokenizerBank | Promise<TokenizerBank>;
+        dataUrls?: readonly string[];
     };
 };
 export type VerifyOptions<V extends string = VendorId> = {

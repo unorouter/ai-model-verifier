@@ -42,6 +42,11 @@ export function resolveChecks(checks) {
                 ? c.numberFingerprint
                 : {}
             : null,
+        tokenizerProbe: c.tokenizerProbe
+            ? typeof c.tokenizerProbe === "object"
+                ? c.tokenizerProbe
+                : {}
+            : null,
     };
 }
 export const wireCtx = (ctx) => ({

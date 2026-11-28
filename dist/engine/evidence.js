@@ -5,6 +5,7 @@ import { collectProbes } from "./probe-runner";
 import { collectSurvey } from "./survey-runner";
 import { collectAnswerFingerprint, } from "./answer-fingerprint-runner";
 import { collectNumberFingerprint, } from "./number-fingerprint-runner";
+import { collectTokenizerProbe } from "./tokenizer-probe-runner";
 const THINKING_BUDGET_TOKENS = 2000;
 /** Thinking plus answer; too small and an adaptive model skips thinking to fit. */
 const SIGNATURE_MAX_TOKENS = 16000;
@@ -16,6 +17,7 @@ export const EVIDENCE_ORDER = [
     "survey",
     "answerFingerprint",
     "numberFingerprint",
+    "tokenizerProbe",
     "thinkingReply",
     "fixedText",
     "scriptTokens",
@@ -139,6 +141,7 @@ export class EvidenceStore {
     survey;
     answerFingerprint;
     numberFingerprint;
+    tokenizerProbe;
     fixedText;
     scriptTokens;
     countTokens;
@@ -150,6 +153,7 @@ export class EvidenceStore {
         this.survey = memo(() => collectSurvey(ctx));
         this.answerFingerprint = memo(() => collectAnswerFingerprint(ctx));
         this.numberFingerprint = memo(() => collectNumberFingerprint(ctx));
+        this.tokenizerProbe = memo(() => collectTokenizerProbe(ctx));
         this.fixedText = memo(() => collectFixedText(ctx));
         this.scriptTokens = memo(() => collectScriptTokens(ctx));
         this.countTokens = memo(() => collectCountTokens(ctx, this));
@@ -167,6 +171,8 @@ export class EvidenceStore {
                 return this.answerFingerprint();
             case "numberFingerprint":
                 return this.numberFingerprint();
+            case "tokenizerProbe":
+                return this.tokenizerProbe();
             case "fixedText":
                 return this.fixedText();
             case "scriptTokens":

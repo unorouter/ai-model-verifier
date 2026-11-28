@@ -4,6 +4,7 @@ import { signatureRule } from "./thinking-signature";
 import { surveyRule } from "./survey";
 import { answerFingerprintRule } from "./answer-fingerprint";
 import { numberFingerprintRule } from "./number-fingerprint";
+import { tokenizerProbeRule } from "./tokenizer-probe";
 import { thinkLeakRule } from "./think-leak";
 import { maskedIdentityRule } from "./masked-identity";
 import { covertPersonaRule, foreignSelfReferenceRule, reasoningStyleRule, } from "./reasoning-tells";
@@ -54,6 +55,7 @@ export const RULES = [
     surveyRule,
     answerFingerprintRule,
     numberFingerprintRule,
+    tokenizerProbeRule,
 ];
 export const DETECTION_RULES = RULES.filter((r) => r.layer !== "note").map((r) => r.id);
 export const DETECTION_EXCEPTIONS = [

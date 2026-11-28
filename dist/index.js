@@ -18,5 +18,7 @@ export { FINGERPRINT_CELLS, classifyAnswer, stripThink, } from "./probes/answer-
 export { compareFingerprints, compareToProfiles, fingerprintClusters, jensenShannon, mergeFingerprints, } from "./rules/answer-fingerprint";
 export { DEFAULT_FINGERPRINT_DATA_URLS, loadFingerprintData, } from "./engine/number-fingerprint-runner";
 export { bankModelId, judgeNumberFingerprint, DEFAULT_FINGERPRINT_CONFIDENCE, DEFAULT_CLAIMED_FLOOR, DEFAULT_VERSION_FAMILIES, } from "./rules/number-fingerprint";
+export { loadTokenizerBank } from "./engine/tokenizer-probe-runner";
+export { judgeTokenizerProbe, ESTIMATOR_CLASSES } from "./rules/tokenizer-probe";
 export { directTransport, browserTransport } from "./transport";
 //# sourceMappingURL=index.js.map

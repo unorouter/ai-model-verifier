@@ -10,6 +10,8 @@ const FILES = [
   "shared/detector-codec.ts",
   "shared/challenge-browser.js",
   "shared/types.ts",
+  "shared/tokenizer-bank.ts",
+  "shared/tokenizer-posterior.ts",
 ];
 
 const clone = process.argv[2];

@@ -5,6 +5,7 @@ import { type ProbeEval } from "./probe-runner";
 import { type SurveyOutcome } from "./survey-runner";
 import { type FingerprintSample } from "./answer-fingerprint-runner";
 import { type NumberFingerprintSample } from "./number-fingerprint-runner";
+import { type TokenizerProbeSample } from "./tokenizer-probe-runner";
 export type FixedTextEvidence = {
     short: TransportResult;
     long: TransportResult;
@@ -35,6 +36,8 @@ export type EvidenceBag = {
     answerFingerprint: FingerprintSample;
     /** Three number lists scored against lm-detector's reference bank. */
     numberFingerprint: NumberFingerprintSample;
+    /** lm-detector's adaptive probe: the tokenizer class the billed input points to. */
+    tokenizerProbe: TokenizerProbeSample;
     fixedText: FixedTextEvidence;
     /** The anchor and the four script runs the tokenizer family is read from. */
     scriptTokens: ScriptTokensEvidence;
@@ -49,12 +52,13 @@ export type EvidenceBag = {
 };
 export type EvidenceKey = keyof EvidenceBag;
 /** Collection order when several keys are needed: probes first, then the extras. */
-export declare const EVIDENCE_ORDER: readonly ["probes", "survey", "answerFingerprint", "numberFingerprint", "thinkingReply", "fixedText", "scriptTokens", "countTokens", "floorReply", "askedThinkingReply"];
+export declare const EVIDENCE_ORDER: readonly ["probes", "survey", "answerFingerprint", "numberFingerprint", "tokenizerProbe", "thinkingReply", "fixedText", "scriptTokens", "countTokens", "floorReply", "askedThinkingReply"];
 export declare class EvidenceStore {
     private readonly probes;
     private readonly survey;
     private readonly answerFingerprint;
     private readonly numberFingerprint;
+    private readonly tokenizerProbe;
     private readonly fixedText;
     private readonly scriptTokens;
     private readonly countTokens;

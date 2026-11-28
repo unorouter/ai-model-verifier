@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.11.0
+
+- New rule `tokenizer-probe` (note, opt-in via `checks.tokenizerProbe` or `only`): lm-detector's
+  adaptive tokenizer probe. A baseline plus planner-chosen probe texts (9 to 22 short requests) go
+  through the verifier's own transport, and its Bayesian open-set model over 62 tokenizer classes names
+  the class behind the billed input, checks the claimed model against it, and reports drifting hidden
+  input. The bank and posterior are vendored unchanged under `src/vendor/lmfpd`.
+- Never a verdict. Backtested on 60 a7 lanes it agreed with 22 of 25 judgeable tokenizer-family fails and
+  12 of 13 judgeable passes. It treats hidden input as a fixed offset, so multiplied usage reads as
+  unlisted, and an exact OpenAI class on another maker's model is reported as `estimated` (a relay counting
+  usage itself) rather than as a swap.
+- The `data` branch manifest gains `tokenizer` (path, sha256), copied daily from lm-detector's repository
+  and validated before publishing. `checks.tokenizerProbe.bank` lets a caller supply it from a cache.
+
 ## 3.10.0
 
 - New rule `number-fingerprint` (evidence): lm-detector's number fingerprint. Three challenges of

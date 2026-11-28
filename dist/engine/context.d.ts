@@ -3,6 +3,7 @@ import type { TierSignatures } from "../rules/tokenizer-fingerprint";
 import type { TransportFn, TransportMode, TransportResult } from "../transport";
 import type { Checks, ProbeAttempt } from "../types";
 import type { FingerprintData } from "./number-fingerprint-runner";
+import type { TokenizerBank } from "../vendor/lmfpd/tokenizer-bank";
 import type { ResolvedMaker } from "../makers/types";
 import type { BuiltRequest, ChatRequest, VendorAdapter, WireCtx } from "../vendors/types";
 export type ResolvedChecks = {
@@ -28,6 +29,10 @@ export type ResolvedChecks = {
         confidence?: number;
         claimedFloor?: number;
         versionFamilies?: readonly string[];
+    } | null;
+    tokenizerProbe: {
+        bank?: () => TokenizerBank | Promise<TokenizerBank>;
+        dataUrls?: readonly string[];
     } | null;
 };
 export declare const DEFAULT_FINGERPRINT_REPEATS = 3;

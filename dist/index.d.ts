@@ -29,6 +29,11 @@ export type { CompareOptions, CompareResult, CompareVerdict, ProfileVerdict, } f
 export { DEFAULT_FINGERPRINT_DATA_URLS, loadFingerprintData, } from "./engine/number-fingerprint-runner";
 export type { FingerprintData, NumberFingerprintSample, } from "./engine/number-fingerprint-runner";
 export { bankModelId, judgeNumberFingerprint, DEFAULT_FINGERPRINT_CONFIDENCE, DEFAULT_CLAIMED_FLOOR, DEFAULT_VERSION_FAMILIES, } from "./rules/number-fingerprint";
+export { loadTokenizerBank } from "./engine/tokenizer-probe-runner";
+export type { TokenizerProbeSample } from "./engine/tokenizer-probe-runner";
+export { judgeTokenizerProbe, ESTIMATOR_CLASSES } from "./rules/tokenizer-probe";
+export type { TokenizerProbeState } from "./rules/tokenizer-probe";
+export type { TokenizerBank } from "./vendor/lmfpd/tokenizer-bank";
 export type { TransportFn, TransportArgs, TransportResult } from "./transport";
 export { directTransport, browserTransport } from "./transport";
 //# sourceMappingURL=index.d.ts.map

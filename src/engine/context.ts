@@ -4,6 +4,7 @@ import type { TierSignatures } from "../rules/tokenizer-fingerprint";
 import type { TransportFn, TransportMode, TransportResult } from "../transport";
 import type { Checks, ProbeAttempt } from "../types";
 import type { FingerprintData } from "./number-fingerprint-runner";
+import type { TokenizerBank } from "../vendor/lmfpd/tokenizer-bank";
 import type { ResolvedMaker } from "../makers/types";
 import type {
   BuiltRequest,
@@ -26,6 +27,10 @@ export type ResolvedChecks = {
     confidence?: number;
     claimedFloor?: number;
     versionFamilies?: readonly string[];
+  } | null;
+  tokenizerProbe: {
+    bank?: () => TokenizerBank | Promise<TokenizerBank>;
+    dataUrls?: readonly string[];
   } | null;
 };
 
@@ -76,6 +81,11 @@ export function resolveChecks(checks: Checks | undefined): ResolvedChecks {
     numberFingerprint: c.numberFingerprint
       ? typeof c.numberFingerprint === "object"
         ? c.numberFingerprint
+        : {}
+      : null,
+    tokenizerProbe: c.tokenizerProbe
+      ? typeof c.tokenizerProbe === "object"
+        ? c.tokenizerProbe
         : {}
       : null,
   };

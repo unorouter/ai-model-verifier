@@ -23,6 +23,7 @@ import {
   collectNumberFingerprint,
   type NumberFingerprintSample,
 } from "./number-fingerprint-runner";
+import { collectTokenizerProbe, type TokenizerProbeSample } from "./tokenizer-probe-runner";
 
 const THINKING_BUDGET_TOKENS = 2000;
 /** Thinking plus answer; too small and an adaptive model skips thinking to fit. */
@@ -63,6 +64,8 @@ export type EvidenceBag = {
   answerFingerprint: FingerprintSample;
   /** Three number lists scored against lm-detector's reference bank. */
   numberFingerprint: NumberFingerprintSample;
+  /** lm-detector's adaptive probe: the tokenizer class the billed input points to. */
+  tokenizerProbe: TokenizerProbeSample;
   fixedText: FixedTextEvidence;
   /** The anchor and the four script runs the tokenizer family is read from. */
   scriptTokens: ScriptTokensEvidence;
@@ -84,6 +87,7 @@ export const EVIDENCE_ORDER = [
   "survey",
   "answerFingerprint",
   "numberFingerprint",
+  "tokenizerProbe",
   "thinkingReply",
   "fixedText",
   "scriptTokens",
@@ -229,6 +233,7 @@ export class EvidenceStore {
   private readonly survey: () => Promise<SurveyOutcome[]>;
   private readonly answerFingerprint: () => Promise<FingerprintSample>;
   private readonly numberFingerprint: () => Promise<NumberFingerprintSample>;
+  private readonly tokenizerProbe: () => Promise<TokenizerProbeSample>;
   private readonly fixedText: () => Promise<FixedTextEvidence>;
   private readonly scriptTokens: () => Promise<ScriptTokensEvidence>;
   private readonly countTokens: () => Promise<TransportResult | null>;
@@ -241,6 +246,7 @@ export class EvidenceStore {
     this.survey = memo(() => collectSurvey(ctx));
     this.answerFingerprint = memo(() => collectAnswerFingerprint(ctx));
     this.numberFingerprint = memo(() => collectNumberFingerprint(ctx));
+    this.tokenizerProbe = memo(() => collectTokenizerProbe(ctx));
     this.fixedText = memo(() => collectFixedText(ctx));
     this.scriptTokens = memo(() => collectScriptTokens(ctx));
     this.countTokens = memo(() => collectCountTokens(ctx, this));
@@ -260,6 +266,8 @@ export class EvidenceStore {
         return this.answerFingerprint();
       case "numberFingerprint":
         return this.numberFingerprint();
+      case "tokenizerProbe":
+        return this.tokenizerProbe();
       case "fixedText":
         return this.fixedText();
       case "scriptTokens":
