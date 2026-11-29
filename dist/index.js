@@ -20,5 +20,6 @@ export { DEFAULT_FINGERPRINT_DATA_URLS, loadFingerprintData, } from "./engine/nu
 export { bankModelId, judgeNumberFingerprint, DEFAULT_FINGERPRINT_CONFIDENCE, DEFAULT_CLAIMED_FLOOR, DEFAULT_VERSION_FAMILIES, } from "./rules/number-fingerprint";
 export { loadTokenizerBank } from "./engine/tokenizer-probe-runner";
 export { judgeTokenizerProbe, ESTIMATOR_CLASSES } from "./rules/tokenizer-probe";
+export { findMojibake, ENCODING_PROMPT } from "./rules/encoding-mangled";
 export { directTransport, browserTransport } from "./transport";
 //# sourceMappingURL=index.js.map

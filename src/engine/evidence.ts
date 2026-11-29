@@ -23,6 +23,7 @@ import {
   collectNumberFingerprint,
   type NumberFingerprintSample,
 } from "./number-fingerprint-runner";
+import { ENCODING_PROMPT } from "../rules/encoding-mangled";
 import { collectTokenizerProbe, type TokenizerProbeSample } from "./tokenizer-probe-runner";
 
 const THINKING_BUDGET_TOKENS = 2000;
@@ -77,6 +78,8 @@ export type EvidenceBag = {
   floorReply: TransportResult | null;
   /** null unless the model thinks only when asked: the reply to a high-effort request. */
   askedThinkingReply: TransportResult | null;
+  /** A line of emoji, math letters and accents asked back verbatim. */
+  encodingReply: TransportResult;
 };
 
 export type EvidenceKey = keyof EvidenceBag;
@@ -94,6 +97,7 @@ export const EVIDENCE_ORDER = [
   "countTokens",
   "floorReply",
   "askedThinkingReply",
+  "encodingReply",
 ] as const satisfies readonly EvidenceKey[];
 
 const ok = (r: TransportResult) => r.status !== null && r.status < 400;
@@ -240,6 +244,7 @@ export class EvidenceStore {
   private readonly thinkingReply: () => Promise<ThinkingReplyEvidence>;
   private readonly floorReply: () => Promise<TransportResult | null>;
   private readonly askedThinkingReply: () => Promise<TransportResult | null>;
+  private readonly encodingReply: () => Promise<TransportResult>;
 
   constructor(ctx: RunCtx) {
     this.probes = memo(() => collectProbes(ctx));
@@ -253,6 +258,12 @@ export class EvidenceStore {
     this.thinkingReply = memo(() => collectThinkingReply(ctx));
     this.floorReply = memo(() => collectFloorReply(ctx));
     this.askedThinkingReply = memo(() => collectAskedThinkingReply(ctx));
+    this.encodingReply = memo(() =>
+      chat(ctx, {
+        maxTokens: FLOOR_MAX_TOKENS,
+        messages: [{ role: "user", content: ENCODING_PROMPT }],
+      }),
+    );
   }
 
   get<K extends EvidenceKey>(key: K): Promise<EvidenceBag[K]>;
@@ -280,6 +291,8 @@ export class EvidenceStore {
         return this.floorReply();
       case "askedThinkingReply":
         return this.askedThinkingReply();
+      case "encodingReply":
+        return this.encodingReply();
     }
   }
 }

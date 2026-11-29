@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.12.0
+
+- New rule `encoding-mangled` (evidence, runs with `checks.survey` or `only`): one request asks for a line of emoji, math
+  letters and accents back verbatim. A reply with Latin-1 debris (a lead byte followed by a C1 control,
+  the Windows-1252 shapes of emoji and dashes, or the same bytes as literal \u escapes) is suspect: the
+  lane's proxy mangles UTF-8, and users get unreadable replies billed as good ones. A reply that only
+  drops the symbols is a note. `findMojibake` and `ENCODING_PROMPT` are exported.
+
 ## 3.11.0
 
 - New rule `tokenizer-probe` (note, opt-in via `checks.tokenizerProbe` or `only`): lm-detector's

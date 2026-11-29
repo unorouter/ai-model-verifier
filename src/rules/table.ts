@@ -25,6 +25,7 @@ import {
 } from "./reasoning-tells";
 import { maskContradictionRule } from "./mask-contradiction";
 import { fake200Rule } from "./fake-200";
+import { encodingMangledRule } from "./encoding-mangled";
 import { censoredHistoryRule } from "./censored-history";
 import { foreignAnswersRule } from "./foreign-answers";
 import { wrapperLeakRule } from "./wrapper-leak";
@@ -52,6 +53,7 @@ export const RULES = [
   signatureRule,
   foreignAnswersRule,
   fake200Rule,
+  encodingMangledRule,
   censoredHistoryRule,
   codingToolRule,
   scamRule,

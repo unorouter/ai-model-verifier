@@ -64,7 +64,7 @@ for (const f of run.findings) console.log(f.rule, f.severity, f.reason);
 | Fingerprints | `number-fingerprint`, `tokenizer-probe`, `tokenizer-family`, `tokenizer-fingerprint`, `answer-fingerprint` |
 | Thinking | `thinking-floor`, `thinking-honored`, `signature`, `think-leak` |
 | Billing | `token-truth`, `usage-present`, `count-tokens`, `input-delta`, `output-bounded` |
-| Fake replies | `fake-200`, `censored-history`, `mux`, `scam`, `cjk-leak` |
+| Fake replies | `fake-200`, `encoding-mangled`, `censored-history`, `mux`, `scam`, `cjk-leak` |
 | Record only | `envelope`, `throughput`, `survey` |
 
 The rule table order is the verdict's precedence. Each rule's file in [`src/rules`](./src/rules) explains what it measures and why it is trusted. The opt-in ones run when named in `checks` or `only`.

@@ -32,6 +32,7 @@ export { bankModelId, judgeNumberFingerprint, DEFAULT_FINGERPRINT_CONFIDENCE, DE
 export { loadTokenizerBank } from "./engine/tokenizer-probe-runner";
 export type { TokenizerProbeSample } from "./engine/tokenizer-probe-runner";
 export { judgeTokenizerProbe, ESTIMATOR_CLASSES } from "./rules/tokenizer-probe";
+export { findMojibake, ENCODING_PROMPT } from "./rules/encoding-mangled";
 export type { TokenizerProbeState } from "./rules/tokenizer-probe";
 export type { TokenizerBank } from "./vendor/lmfpd/tokenizer-bank";
 export type { TransportFn, TransportArgs, TransportResult } from "./transport";

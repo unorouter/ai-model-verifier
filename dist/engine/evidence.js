@@ -5,6 +5,7 @@ import { collectProbes } from "./probe-runner";
 import { collectSurvey } from "./survey-runner";
 import { collectAnswerFingerprint, } from "./answer-fingerprint-runner";
 import { collectNumberFingerprint, } from "./number-fingerprint-runner";
+import { ENCODING_PROMPT } from "../rules/encoding-mangled";
 import { collectTokenizerProbe } from "./tokenizer-probe-runner";
 const THINKING_BUDGET_TOKENS = 2000;
 /** Thinking plus answer; too small and an adaptive model skips thinking to fit. */
@@ -24,6 +25,7 @@ export const EVIDENCE_ORDER = [
     "countTokens",
     "floorReply",
     "askedThinkingReply",
+    "encodingReply",
 ];
 const ok = (r) => r.status !== null && r.status < 400;
 async function collectFixedText(ctx) {
@@ -148,6 +150,7 @@ export class EvidenceStore {
     thinkingReply;
     floorReply;
     askedThinkingReply;
+    encodingReply;
     constructor(ctx) {
         this.probes = memo(() => collectProbes(ctx));
         this.survey = memo(() => collectSurvey(ctx));
@@ -160,6 +163,10 @@ export class EvidenceStore {
         this.thinkingReply = memo(() => collectThinkingReply(ctx));
         this.floorReply = memo(() => collectFloorReply(ctx));
         this.askedThinkingReply = memo(() => collectAskedThinkingReply(ctx));
+        this.encodingReply = memo(() => chat(ctx, {
+            maxTokens: FLOOR_MAX_TOKENS,
+            messages: [{ role: "user", content: ENCODING_PROMPT }],
+        }));
     }
     get(key) {
         switch (key) {
@@ -185,6 +192,8 @@ export class EvidenceStore {
                 return this.floorReply();
             case "askedThinkingReply":
                 return this.askedThinkingReply();
+            case "encodingReply":
+                return this.encodingReply();
         }
     }
 }

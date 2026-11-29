@@ -49,10 +49,12 @@ export type EvidenceBag = {
     floorReply: TransportResult | null;
     /** null unless the model thinks only when asked: the reply to a high-effort request. */
     askedThinkingReply: TransportResult | null;
+    /** A line of emoji, math letters and accents asked back verbatim. */
+    encodingReply: TransportResult;
 };
 export type EvidenceKey = keyof EvidenceBag;
 /** Collection order when several keys are needed: probes first, then the extras. */
-export declare const EVIDENCE_ORDER: readonly ["probes", "survey", "answerFingerprint", "numberFingerprint", "tokenizerProbe", "thinkingReply", "fixedText", "scriptTokens", "countTokens", "floorReply", "askedThinkingReply"];
+export declare const EVIDENCE_ORDER: readonly ["probes", "survey", "answerFingerprint", "numberFingerprint", "tokenizerProbe", "thinkingReply", "fixedText", "scriptTokens", "countTokens", "floorReply", "askedThinkingReply", "encodingReply"];
 export declare class EvidenceStore {
     private readonly probes;
     private readonly survey;
@@ -65,6 +67,7 @@ export declare class EvidenceStore {
     private readonly thinkingReply;
     private readonly floorReply;
     private readonly askedThinkingReply;
+    private readonly encodingReply;
     constructor(ctx: RunCtx);
     get<K extends EvidenceKey>(key: K): Promise<EvidenceBag[K]>;
 }
