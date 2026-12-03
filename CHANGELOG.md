@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.13.0
+
+- `ergo-*` now resolves to the Amazon maker and `ergo` is an accepted self-name, so
+  the model-name and identity rules judge an Ergo lane against Amazon instead of treating it as unknown.
+- The `ernie` tokenizer family also names Amazon. Ergo 1.0 on Bedrock bills the same digits, CJK, spaces and
+  code vector (301/70/101/150), so a genuine Ergo lane no longer fails `tokenizer-family`.
+
 ## 3.12.0
 
 - New rule `encoding-mangled` (evidence, runs with `checks.survey` or `only`): one request asks for a line of emoji, math
