@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.14.0
+
+- Ergo thinks before every answer, so its ids get the 2000 token output floor and count as always thinking. With the
+  probes' own 60 to 200 token caps a genuine Ergo spent the budget on reasoning and returned no answer.
+- Amazon also claims bare `ergo` and ids like `morph-ergo`, so relay names such as `Amazon-FMR/Ergo` resolve too.
+
 ## 3.13.0
 
 - `ergo-*` now resolves to the Amazon maker and `ergo` is an accepted self-name, so

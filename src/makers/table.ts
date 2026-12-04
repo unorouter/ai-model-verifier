@@ -443,7 +443,7 @@ export const MAKERS = [
     name: "Amazon",
     origin: "US",
     wire: "openai",
-    models: ["nova-*", "*-nova-*", "ergo-*"],
+    models: ["nova-*", "*-nova-*", "ergo", "ergo-*", "*-ergo", "*-ergo-*"],
     home: ["amazon", "aws"],
     modelNames: ["nova", "ergo"],
     acceptsCloudHost: false,
