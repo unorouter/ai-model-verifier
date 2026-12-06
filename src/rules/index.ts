@@ -26,6 +26,7 @@ export {
   fingerprintDrifted,
   judgeTokenizerFingerprint,
   tierForDelta,
+  WRAPPED_DELTA,
 } from "./tokenizer-fingerprint";
 export type {
   TierSignatures,

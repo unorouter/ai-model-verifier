@@ -17,11 +17,19 @@
  * caller who has calibrated a table on a specific endpoint family should pass
  * one, and even then only between-model differences on the same endpoint are
  * evidence.
+ *
+ * One number is evidence on its own: a delta no Claude tokenizer produces.
+ * The fixed text bills 84 to 241 on genuine Claude and up to 609 on relays
+ * that count oddly, while lanes wrapping the model in a hidden prompt or
+ * inventing usage measured 3192 to 40492. `WRAPPED_DELTA` sits between.
  */
 
 import { defineRule, type RuleCtx } from "./types";
 
 export type TierSignatures = Readonly<Record<string, readonly number[]>>;
+
+/** Above this the delta is no Claude tokenizer's count of the fixed text. */
+export const WRAPPED_DELTA = 1000;
 
 /** Empty on purpose; see the module note. Pass your own calibration. */
 export const DEFAULT_TIER_SIGNATURES: TierSignatures = {};
@@ -141,6 +149,12 @@ export const tokenizerFingerprintRule = defineRule({
   judge: async (ctx) => {
     if (ctx.maker.id !== "anthropic" || !ctx.maker.tiers) return null;
     const r = await fingerprintResult(ctx);
+    if (r.state === "measured" && r.delta !== null && r.delta > WRAPPED_DELTA)
+      return {
+        severity: "fail",
+        reason: `tokenizer-fingerprint: delta ${r.delta} is no Claude tokenizer count (genuine bills 84 to 241), a hidden prompt or invented usage`,
+        data: r,
+      };
     const tier = judgeTokenizerFingerprint(ctx.model, r, ctx.maker.tiers);
     return tier
       ? {

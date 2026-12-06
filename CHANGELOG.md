@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.15.0
+
+- `tokenizer-fingerprint` fails a Claude lane whose delta is above `WRAPPED_DELTA` (1000). Genuine Claude bills the
+  fixed text at 84 to 241 and odd relays reached 609, while lanes that wrap the model in a hidden prompt or invent usage
+  measured 3192 to 40492. Tier signatures still ship empty.
+
 ## 3.14.0
 
 - Ergo thinks before every answer, so its ids get the 2000 token output floor and count as always thinking. With the
