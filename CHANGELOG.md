@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.16.0
+
+- New note rule `system-prompt` (runs with `checks.systemPrompt` or `only`): a ~150 token system prompt carrying a fresh
+  nonce and a code word, then "Reply with OK.". Billed input under 40 means the relay drops the system message, over
+  1000 means it prepends its own preamble, and a reply without the code word (rechecked once with a new nonce) means
+  the system message is billed but routed nowhere. A note only until it has a false positive history.
+- New `probeCache(opts)`, a billing observation outside the rule table: a ~6,000 token prompt behind a nonce no one sent
+  before. More than `COLD_CACHE_FLOOR` (max(1024, 5% of input) + 1024) read from cache is rechecked on a second cold
+  nonce and recorded as `cache-read-on-cold`. Pool-rotating relays report odd cache numbers routinely, so this never
+  judges authenticity.
+- `ChatRequest.system` sends a system instruction on every wire (system message, `system` field, `systemInstruction`),
+  and `ProbeUsage.cached` carries the cache reads a reply reports when it reports any.
+
 ## 3.15.0
 
 - `tokenizer-fingerprint` fails a Claude lane whose delta is above `WRAPPED_DELTA` (1000). Genuine Claude bills the

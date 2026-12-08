@@ -32,6 +32,7 @@ export type ResolvedChecks = {
     bank?: () => TokenizerBank | Promise<TokenizerBank>;
     dataUrls?: readonly string[];
   } | null;
+  systemPrompt: boolean;
 };
 
 export const DEFAULT_FINGERPRINT_REPEATS = 3;
@@ -88,6 +89,7 @@ export function resolveChecks(checks: Checks | undefined): ResolvedChecks {
         ? c.tokenizerProbe
         : {}
       : null,
+    systemPrompt: c.systemPrompt === true,
   };
 }
 

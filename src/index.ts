@@ -2,7 +2,7 @@
 // transport and highlight have their own entry points for consumers that only
 // want a piece.
 export * from "./types";
-export { verify, runRules, verifyWith, runRulesWith, callWire } from "./verify";
+export { verify, runRules, probeCache, verifyWith, runRulesWith, callWire } from "./verify";
 export type { Registry } from "./verify";
 export { createVerifier } from "./registry";
 export { defineVendor } from "./vendors/types";
@@ -93,6 +93,11 @@ export type { TokenizerProbeSample } from "./engine/tokenizer-probe-runner";
 export { judgeTokenizerProbe, ESTIMATOR_CLASSES } from "./rules/tokenizer-probe";
 export { findMojibake, ENCODING_PROMPT } from "./rules/encoding-mangled";
 export type { TokenizerProbeState } from "./rules/tokenizer-probe";
+export type { SystemPromptSample } from "./engine/system-prompt-runner";
+export { judgeSystemPrompt, STRIPPED_TOKENS, INJECTED_PREAMBLE_TOKENS } from "./rules/system-prompt";
+export type { SystemPromptState } from "./rules/system-prompt";
+export { cacheProbeState, COLD_CACHE_FLOOR } from "./engine/cache-probe";
+export type { CacheProbeSample, CacheProbeAttempt, CacheProbeState } from "./engine/cache-probe";
 export type { TokenizerBank } from "./vendor/lmfpd/tokenizer-bank";
 export type { TransportFn, TransportArgs, TransportResult } from "./transport";
 export { directTransport, browserTransport } from "./transport";

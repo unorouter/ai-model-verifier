@@ -47,7 +47,7 @@ export type ProbeOutcome = {
 
 /** One request of a probe, survey question or fingerprint cell, including the nonce retries; for a caller's own log. */
 export type ProbeAttempt = {
-  label: ProbeLabel | SurveyLabel | `answer-fingerprint:${FingerprintLabel}` | `number-fingerprint:${number}` | "tokenizer-probe";
+  label: ProbeLabel | SurveyLabel | `answer-fingerprint:${FingerprintLabel}` | `number-fingerprint:${number}` | "tokenizer-probe" | "system-prompt" | "cache-probe";
   attempt: number;
   pass: boolean;
   signal: ProbeSignal;
@@ -100,6 +100,8 @@ export type Checks = {
         bank?: () => TokenizerBank | Promise<TokenizerBank>;
         dataUrls?: readonly string[];
       };
+  /** A ~150 token system prompt with a code word, one request plus a recheck when ignored. */
+  systemPrompt?: boolean;
 };
 
 export type VerifyOptions<V extends string = VendorId> = {

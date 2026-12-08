@@ -19,6 +19,12 @@ export function intOf(v: unknown): number | null {
   return typeof v === "number" && Number.isInteger(v) && v >= 0 ? v : null;
 }
 
+/** A usage cache count as a field to spread, absent when the reply reports none. */
+export function cachedOf(v: unknown): { cached?: number } {
+  const n = intOf(v);
+  return n === null ? {} : { cached: n };
+}
+
 export function strOf(v: unknown): string | null {
   return typeof v === "string" && v !== "" ? v : null;
 }

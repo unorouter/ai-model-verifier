@@ -1,4 +1,4 @@
-import { intOf, rec, strOf } from "../internal/utils";
+import { cachedOf, intOf, rec, strOf } from "../internal/utils";
 import { normalizeBaseUrl } from "./base-url";
 import {
   defineVendor,
@@ -59,6 +59,7 @@ function chat(req: ChatRequest, ctx: WireCtx) {
     max_tokens: req.maxTokens,
     messages: req.messages,
   };
+  if (req.system !== undefined) body["system"] = req.system;
   // The API rejects temperature next to thinking; there is no seed.
   if (req.temperature !== undefined && !req.thinking)
     body["temperature"] = req.temperature;
@@ -125,6 +126,7 @@ function meta(data: unknown): ProbeMeta {
           completion,
           total:
             prompt !== null && completion !== null ? prompt + completion : null,
+          ...cachedOf(u?.cache_read_input_tokens),
         }
       : null,
     finishReason: strOf(d.stop_reason),

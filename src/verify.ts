@@ -1,6 +1,7 @@
 import { callWire, resolveChecks, type RunCtx } from "./engine/context";
 import { EVIDENCE_ORDER, EvidenceStore } from "./engine/evidence";
 import { runHandshake } from "./engine/handshake";
+import { collectCacheProbe, type CacheProbeSample } from "./engine/cache-probe";
 import type { ProbeEval } from "./engine/probe-runner";
 import { foldVerdict } from "./engine/verdict";
 import { hostOf } from "./internal/utils";
@@ -288,6 +289,13 @@ export const verify = (opts: VerifyOptions) =>
 
 export const runRules = (opts: VerifyOptions & { only: readonly RuleId[] }) =>
   runRulesWith(DEFAULT_REGISTRY, opts);
+
+/**
+ * The cache probe on a wire the caller already knows works. A billing observation,
+ * kept out of the rule table: a cache result never says which model answered.
+ */
+export const probeCache = (opts: VerifyOptions): Promise<CacheProbeSample> =>
+  collectCacheProbe(buildCtx(DEFAULT_REGISTRY, opts));
 
 /** One raw request through the run's transport and body extras, for callers with their own probes. */
 export { callWire };

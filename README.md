@@ -60,12 +60,14 @@ for (const f of run.findings) console.log(f.rule, f.severity, f.reason);
 | Area | Rules |
 | --- | --- |
 | Identity | `foreign`, `substituted`, `served-model-mismatch`, `tier-self-report`, `quorum`, `foreign-answers` |
-| Disguise | `masked-identity`, `foreign-self-reference`, `covert-persona`, `reasoning-style`, `mask-contradiction`, `wrapper-leak`, `coding-tool` |
+| Disguise | `masked-identity`, `foreign-self-reference`, `covert-persona`, `reasoning-style`, `mask-contradiction`, `wrapper-leak`, `coding-tool`, `system-prompt` |
 | Fingerprints | `number-fingerprint`, `tokenizer-probe`, `tokenizer-family`, `tokenizer-fingerprint`, `answer-fingerprint` |
 | Thinking | `thinking-floor`, `thinking-honored`, `signature`, `think-leak` |
 | Billing | `token-truth`, `usage-present`, `count-tokens`, `input-delta`, `output-bounded` |
 | Fake replies | `fake-200`, `encoding-mangled`, `censored-history`, `mux`, `scam`, `cjk-leak` |
 | Record only | `envelope`, `throughput`, `survey` |
+
+`probeCache` is a billing observation outside the rule table. It bills a ~6,000 token prompt no one sent before and records the cache reads the reply reports. Relays that rotate through account pools miss caches and report odd cache numbers as a matter of course, so the result never speaks to which model answered.
 
 The rule table order is the verdict's precedence. Each rule's file in [`src/rules`](./src/rules) explains what it measures and why it is trusted. The opt-in ones run when named in `checks` or `only`.
 

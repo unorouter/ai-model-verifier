@@ -4,6 +4,7 @@ import type { SurveyOutcome } from "../engine/survey-runner";
 import type { FingerprintSample } from "../engine/answer-fingerprint-runner";
 import type { NumberFingerprintSample } from "../engine/number-fingerprint-runner";
 import type { TokenizerProbeSample } from "../engine/tokenizer-probe-runner";
+import type { SystemPromptSample } from "../engine/system-prompt-runner";
 import type { ResponseMetadata } from "./response-metadata";
 import type { SignatureResult } from "./thinking-signature";
 import type { ThinkingFloorResult } from "./thinking-floor";
@@ -53,6 +54,7 @@ export type Reports = {
   answerFingerprint?: FingerprintSample;
   numberFingerprint?: NumberFingerprintSample;
   tokenizerProbe?: TokenizerProbeSample;
+  systemPrompt?: SystemPromptSample;
 };
 
 export type CheckKey = keyof ResolvedChecks;

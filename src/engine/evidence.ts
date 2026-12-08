@@ -25,6 +25,7 @@ import {
 } from "./number-fingerprint-runner";
 import { ENCODING_PROMPT } from "../rules/encoding-mangled";
 import { collectTokenizerProbe, type TokenizerProbeSample } from "./tokenizer-probe-runner";
+import { collectSystemPrompt, type SystemPromptSample } from "./system-prompt-runner";
 
 const THINKING_BUDGET_TOKENS = 2000;
 /** Thinking plus answer; too small and an adaptive model skips thinking to fit. */
@@ -67,6 +68,8 @@ export type EvidenceBag = {
   numberFingerprint: NumberFingerprintSample;
   /** lm-detector's adaptive probe: the tokenizer class the billed input points to. */
   tokenizerProbe: TokenizerProbeSample;
+  /** A system prompt with a code word, rechecked once when ignored. */
+  systemPrompt: SystemPromptSample;
   fixedText: FixedTextEvidence;
   /** The anchor and the four script runs the tokenizer family is read from. */
   scriptTokens: ScriptTokensEvidence;
@@ -91,6 +94,7 @@ export const EVIDENCE_ORDER = [
   "answerFingerprint",
   "numberFingerprint",
   "tokenizerProbe",
+  "systemPrompt",
   "thinkingReply",
   "fixedText",
   "scriptTokens",
@@ -238,6 +242,7 @@ export class EvidenceStore {
   private readonly answerFingerprint: () => Promise<FingerprintSample>;
   private readonly numberFingerprint: () => Promise<NumberFingerprintSample>;
   private readonly tokenizerProbe: () => Promise<TokenizerProbeSample>;
+  private readonly systemPrompt: () => Promise<SystemPromptSample>;
   private readonly fixedText: () => Promise<FixedTextEvidence>;
   private readonly scriptTokens: () => Promise<ScriptTokensEvidence>;
   private readonly countTokens: () => Promise<TransportResult | null>;
@@ -252,6 +257,7 @@ export class EvidenceStore {
     this.answerFingerprint = memo(() => collectAnswerFingerprint(ctx));
     this.numberFingerprint = memo(() => collectNumberFingerprint(ctx));
     this.tokenizerProbe = memo(() => collectTokenizerProbe(ctx));
+    this.systemPrompt = memo(() => collectSystemPrompt(ctx));
     this.fixedText = memo(() => collectFixedText(ctx));
     this.scriptTokens = memo(() => collectScriptTokens(ctx));
     this.countTokens = memo(() => collectCountTokens(ctx, this));
@@ -279,6 +285,8 @@ export class EvidenceStore {
         return this.numberFingerprint();
       case "tokenizerProbe":
         return this.tokenizerProbe();
+      case "systemPrompt":
+        return this.systemPrompt();
       case "fixedText":
         return this.fixedText();
       case "scriptTokens":

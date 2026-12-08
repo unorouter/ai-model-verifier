@@ -1,4 +1,4 @@
-import { intOf, rec, strOf } from "../internal/utils";
+import { cachedOf, intOf, rec, strOf } from "../internal/utils";
 import { normalizeBaseUrl } from "./base-url";
 import {
   defineVendor,
@@ -20,6 +20,7 @@ type GeminiResponse = {
     candidatesTokenCount?: unknown;
     totalTokenCount?: unknown;
     thoughtsTokenCount?: unknown;
+    cachedContentTokenCount?: unknown;
   };
 };
 
@@ -34,6 +35,9 @@ function chat(req: ChatRequest, ctx: WireCtx) {
       "x-goog-api-key": ctx.apiKey,
     },
     body: {
+      ...(req.system !== undefined
+        ? { systemInstruction: { parts: [{ text: req.system }] } }
+        : {}),
       contents: req.messages.map((m) => ({
         role: m.role === "assistant" ? "model" : "user",
         parts:
@@ -88,6 +92,7 @@ function meta(data: unknown): ProbeMeta {
           prompt: intOf(u.promptTokenCount),
           completion: intOf(u.candidatesTokenCount),
           total: intOf(u.totalTokenCount),
+          ...cachedOf(u.cachedContentTokenCount),
         }
       : null,
     finishReason: strOf(d.candidates?.[0]?.finishReason),

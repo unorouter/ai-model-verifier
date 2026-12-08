@@ -1,4 +1,4 @@
-import { intOf, rec, strOf } from "../internal/utils";
+import { cachedOf, intOf, rec, strOf } from "../internal/utils";
 import { normalizeBaseUrl } from "./base-url";
 import {
   defineVendor,
@@ -24,6 +24,7 @@ type OpenAIChatResponse = {
     prompt_tokens?: unknown;
     completion_tokens?: unknown;
     total_tokens?: unknown;
+    prompt_tokens_details?: { cached_tokens?: unknown } | null;
     completion_tokens_details?: { reasoning_tokens?: unknown } | null;
   };
 };
@@ -49,7 +50,10 @@ function chat(req: ChatRequest, ctx: WireCtx) {
     body: {
       model: req.model,
       ...limit,
-      messages: req.messages,
+      messages:
+        req.system === undefined
+          ? req.messages
+          : [{ role: "system", content: req.system }, ...req.messages],
       ...(req.reasoningEffort ? { reasoning_effort: req.reasoningEffort } : {}),
       ...(req.temperature !== undefined
         ? { temperature: req.temperature }
@@ -99,6 +103,11 @@ function meta(data: unknown): ProbeMeta {
           prompt: intOf(u.prompt_tokens),
           completion: intOf(u.completion_tokens),
           total: intOf(u.total_tokens),
+          ...cachedOf(
+            u.prompt_tokens_details && typeof u.prompt_tokens_details === "object"
+              ? u.prompt_tokens_details.cached_tokens
+              : null,
+          ),
         }
       : null,
     finishReason: strOf(d.choices?.[0]?.finish_reason),

@@ -16,6 +16,7 @@ import { surveyRule } from "./survey";
 import { answerFingerprintRule } from "./answer-fingerprint";
 import { numberFingerprintRule } from "./number-fingerprint";
 import { tokenizerProbeRule } from "./tokenizer-probe";
+import { systemPromptRule } from "./system-prompt";
 import { thinkLeakRule } from "./think-leak";
 import { maskedIdentityRule } from "./masked-identity";
 import {
@@ -75,6 +76,7 @@ export const RULES = [
   answerFingerprintRule,
   numberFingerprintRule,
   tokenizerProbeRule,
+  systemPromptRule,
 ] as const satisfies readonly Rule[];
 
 type RuleEntry = (typeof RULES)[number];
