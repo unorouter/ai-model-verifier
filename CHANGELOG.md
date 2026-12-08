@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.17.0
+
+- New `probeKnowledge(opts)`, an observation outside the rule table: four real events of different years and one invented
+  event, each answered KNOWN or UNKNOWN. A reply that knows the invented event is `fabricated-known`, the mark of a
+  persona wrapper that injects its own world knowledge or a stand in that agrees with anything. Real events are for the
+  caller to compare with reference lanes of the same model. It never asks which model answers.
+- New `probeToolShape(opts)`, an observation outside the rule table: one fixed request with two tools on the lane's own
+  wire, recording how the reply calls them (count, order, argument key order, compact or spaced argument JSON, call id
+  style) as a `fingerprint` the caller compares with reference lanes. Tool call shape misjudges honest lanes with an
+  account line far less often than text probes.
+- `ProbeUsage.cacheWrite` carries the cache writes an Anthropic wire reply reports, and cache probe attempts record it,
+  so a caller can see a fixed read/write split.
+
 ## 3.16.0
 
 - New note rule `system-prompt` (runs with `checks.systemPrompt` or `only`): a ~150 token system prompt carrying a fresh

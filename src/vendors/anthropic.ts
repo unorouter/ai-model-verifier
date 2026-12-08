@@ -1,4 +1,4 @@
-import { cachedOf, intOf, rec, strOf } from "../internal/utils";
+import { cachedOf, cacheWriteOf, intOf, rec, strOf } from "../internal/utils";
 import { normalizeBaseUrl } from "./base-url";
 import {
   defineVendor,
@@ -127,6 +127,7 @@ function meta(data: unknown): ProbeMeta {
           total:
             prompt !== null && completion !== null ? prompt + completion : null,
           ...cachedOf(u?.cache_read_input_tokens),
+          ...cacheWriteOf(u?.cache_creation_input_tokens),
         }
       : null,
     finishReason: strOf(d.stop_reason),

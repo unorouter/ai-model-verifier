@@ -25,6 +25,11 @@ export function cachedOf(v: unknown): { cached?: number } {
   return n === null ? {} : { cached: n };
 }
 
+export function cacheWriteOf(v: unknown): { cacheWrite?: number } {
+  const n = intOf(v);
+  return n === null ? {} : { cacheWrite: n };
+}
+
 export function strOf(v: unknown): string | null {
   return typeof v === "string" && v !== "" ? v : null;
 }

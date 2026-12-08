@@ -7,7 +7,7 @@ export const failure = (res: { error: string | null; status: number | null }) =>
 /** One request whose billed input is the measurement, reported to onProbe. */
 export async function ask(
   ctx: RunCtx,
-  label: "system-prompt" | "cache-probe",
+  label: "system-prompt" | "cache-probe" | "knowledge-probe",
   attempt: number,
   req: Omit<ChatRequest, "model">,
 ): Promise<{ meta: ProbeMeta | null; text: string | null; prompt: number | null; error: string | null }> {

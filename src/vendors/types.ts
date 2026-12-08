@@ -9,6 +9,8 @@ export type ProbeUsage = {
   total: number | null;
   /** Input tokens the reply says were read from a prompt cache. */
   cached?: number;
+  /** Input tokens the reply says were written to a prompt cache (Anthropic wire). */
+  cacheWrite?: number;
 };
 
 export type ChatMessage = {

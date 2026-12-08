@@ -36,6 +36,8 @@ export type CacheProbeAttempt = {
   prompt: number | null;
   /** Cache reads the reply reports; null when the wire reports none at all. */
   cached: number | null;
+  /** Cache writes the reply reports (Anthropic wire only). */
+  cacheWrite?: number;
 };
 
 export type CacheProbeState =
@@ -70,7 +72,13 @@ async function coldAttempt(ctx: RunCtx, attempt: number): Promise<CacheProbeAtte
     maxTokens: PROBE_MAX_TOKENS,
     messages: [{ role: "user", content: coldPrompt(ctx.nonce()) }],
   });
-  return { prompt: r.prompt, cached: r.meta?.usage?.cached ?? null, error: r.error };
+  const write = r.meta?.usage?.cacheWrite;
+  return {
+    prompt: r.prompt,
+    cached: r.meta?.usage?.cached ?? null,
+    ...(write !== undefined ? { cacheWrite: write } : {}),
+    error: r.error,
+  };
 }
 
 export async function collectCacheProbe(ctx: RunCtx): Promise<CacheProbeSample> {

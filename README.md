@@ -67,6 +67,8 @@ for (const f of run.findings) console.log(f.rule, f.severity, f.reason);
 | Fake replies | `fake-200`, `encoding-mangled`, `censored-history`, `mux`, `scam`, `cjk-leak` |
 | Record only | `envelope`, `throughput`, `survey` |
 
+`probeKnowledge` and `probeToolShape` are observations outside the rule table too: a few real events plus one invented event (a reply that knows the invented one is `fabricated-known`), and the shape of the tool calls a fixed two tool request gets. Both are compared with reference lanes of the same model by the caller and never judge a lane alone.
+
 `probeCache` is a billing observation outside the rule table. It bills a ~6,000 token prompt no one sent before and records the cache reads the reply reports. Relays that rotate through account pools miss caches and report odd cache numbers as a matter of course, so the result never speaks to which model answered.
 
 The rule table order is the verdict's precedence. Each rule's file in [`src/rules`](./src/rules) explains what it measures and why it is trusted. The opt-in ones run when named in `checks` or `only`.

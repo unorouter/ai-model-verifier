@@ -47,7 +47,7 @@ export type ProbeOutcome = {
 
 /** One request of a probe, survey question or fingerprint cell, including the nonce retries; for a caller's own log. */
 export type ProbeAttempt = {
-  label: ProbeLabel | SurveyLabel | `answer-fingerprint:${FingerprintLabel}` | `number-fingerprint:${number}` | "tokenizer-probe" | "system-prompt" | "cache-probe";
+  label: ProbeLabel | SurveyLabel | `answer-fingerprint:${FingerprintLabel}` | `number-fingerprint:${number}` | "tokenizer-probe" | "system-prompt" | "cache-probe" | "knowledge-probe" | "tool-shape-probe";
   attempt: number;
   pass: boolean;
   signal: ProbeSignal;

@@ -2,6 +2,8 @@ import { callWire, resolveChecks, type RunCtx } from "./engine/context";
 import { EVIDENCE_ORDER, EvidenceStore } from "./engine/evidence";
 import { runHandshake } from "./engine/handshake";
 import { collectCacheProbe, type CacheProbeSample } from "./engine/cache-probe";
+import { collectKnowledgeProbe, type KnowledgeSample } from "./engine/knowledge-probe";
+import { collectToolShapeProbe, type ToolShapeSample } from "./engine/tool-shape-probe";
 import type { ProbeEval } from "./engine/probe-runner";
 import { foldVerdict } from "./engine/verdict";
 import { hostOf } from "./internal/utils";
@@ -296,6 +298,14 @@ export const runRules = (opts: VerifyOptions & { only: readonly RuleId[] }) =>
  */
 export const probeCache = (opts: VerifyOptions): Promise<CacheProbeSample> =>
   collectCacheProbe(buildCtx(DEFAULT_REGISTRY, opts));
+
+/** Real and invented events, for comparison with reference lanes of the model. Never a verdict. */
+export const probeKnowledge = (opts: VerifyOptions): Promise<KnowledgeSample> =>
+  collectKnowledgeProbe(buildCtx(DEFAULT_REGISTRY, opts));
+
+/** Tool call shape, for comparison with reference lanes of the model. Never a verdict. */
+export const probeToolShape = (opts: VerifyOptions): Promise<ToolShapeSample> =>
+  collectToolShapeProbe(buildCtx(DEFAULT_REGISTRY, opts));
 
 /** One raw request through the run's transport and body extras, for callers with their own probes. */
 export { callWire };

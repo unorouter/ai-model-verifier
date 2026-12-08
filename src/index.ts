@@ -2,7 +2,7 @@
 // transport and highlight have their own entry points for consumers that only
 // want a piece.
 export * from "./types";
-export { verify, runRules, probeCache, verifyWith, runRulesWith, callWire } from "./verify";
+export { verify, runRules, probeCache, probeKnowledge, probeToolShape, verifyWith, runRulesWith, callWire } from "./verify";
 export type { Registry } from "./verify";
 export { createVerifier } from "./registry";
 export { defineVendor } from "./vendors/types";
@@ -98,6 +98,9 @@ export { judgeSystemPrompt, STRIPPED_TOKENS, INJECTED_PREAMBLE_TOKENS } from "./
 export type { SystemPromptState } from "./rules/system-prompt";
 export { cacheProbeState, COLD_CACHE_FLOOR } from "./engine/cache-probe";
 export type { CacheProbeSample, CacheProbeAttempt, CacheProbeState } from "./engine/cache-probe";
+export type { KnowledgeSample, KnowledgeAnswer, KnowledgeState } from "./engine/knowledge-probe";
+export { KNOWLEDGE_ITEMS } from "./engine/knowledge-probe";
+export type { ToolShapeSample, ToolCallShape } from "./engine/tool-shape-probe";
 export type { TokenizerBank } from "./vendor/lmfpd/tokenizer-bank";
 export type { TransportFn, TransportArgs, TransportResult } from "./transport";
 export { directTransport, browserTransport } from "./transport";
