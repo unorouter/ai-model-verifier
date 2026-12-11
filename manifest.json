@@ -1,0 +1,27 @@
+{
+  "schema": "ai-model-verifier-fingerprint-v1",
+  "upstream": {
+    "source": "https://lm.ikale.io/data/",
+    "tokenizer_source": "https://raw.githubusercontent.com/Ikaleio/lm-detector/main/data/tokenizer_bank.json",
+    "data_schema": "lmfpd-data-v1",
+    "detector_schema": "shared-detector-v2"
+  },
+  "built_at": "2026-12-11T19:13:40.366Z",
+  "models": 84,
+  "bundle": {
+    "path": "bundle.b1c96934f6ff701c.json",
+    "sha256": "b1c96934f6ff701c379e4b71cb091c08e1326a7b1f1d96152aa2143702db3f01"
+  },
+  "detector": {
+    "path": "detector.0dd5c242c23eeda1.bin.gz",
+    "sha256": "0dd5c242c23eeda1b936e200faaf665e54fca95e2787065127c005e6dd346236",
+    "bytes": 6950756,
+    "gz_bytes": 5690147
+  },
+  "tokenizer": {
+    "path": "tokenizer.6dbf15a693deabfc.json",
+    "sha256": "6dbf15a693deabfc36c4dfab9da64e9cdeee518f54eecf9cc69567ff5af26723",
+    "generated_at": "2026-09-30",
+    "classes": 62
+  }
+}
