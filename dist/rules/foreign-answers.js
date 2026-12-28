@@ -11,8 +11,8 @@
  * Sonnet 5.5 scored three (Seoul 3 of 3, lion 2 of 3), and every failed lane it
  * flagged had already failed on identity or censorship.
  */
-import { ANSWER_REFERENCE, answerReferenceGroup, } from "../models/answer-reference";
-import { defineRule } from "./types";
+import { ANSWER_REFERENCE, answerReferenceGroup, } from "../models/answer-reference.js";
+import { defineRule } from "./types.js";
 /** A reference cell thinner than this is not trusted to say "never". */
 const MIN_REFERENCE_SAMPLES = 300;
 const FAIL_POINTS = 2;

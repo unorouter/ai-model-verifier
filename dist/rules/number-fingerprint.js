@@ -10,7 +10,7 @@
  * versions were named right at 90 to 100%, Gemini 4 siblings were swapped on 4 of
  * 17 hosts (once at 90%), so Gemini and the rest are judged by family only.
  */
-import { defineRule } from "./types";
+import { defineRule } from "./types.js";
 export const DEFAULT_FINGERPRINT_CONFIDENCE = 0.9;
 /** Below this the requested model is not in contention at all. */
 export const DEFAULT_CLAIMED_FLOOR = 0.05;

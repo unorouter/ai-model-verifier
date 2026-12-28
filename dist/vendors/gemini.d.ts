@@ -1,4 +1,4 @@
-import { type ChatRequest, type ProbeMeta, type ReasoningUsage, type WireCtx } from "./types";
+import { type ChatRequest, type ProbeMeta, type ReasoningUsage, type WireCtx } from "./types.js";
 declare function chat(req: ChatRequest, ctx: WireCtx): {
     url: string;
     headers: {
@@ -6,6 +6,11 @@ declare function chat(req: ChatRequest, ctx: WireCtx): {
         "x-goog-api-key": string;
     };
     body: {
+        systemInstruction?: {
+            parts: {
+                text: string;
+            }[];
+        } | undefined;
         contents: {
             role: string;
             parts: readonly unknown[];

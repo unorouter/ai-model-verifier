@@ -13,8 +13,8 @@
  * all bill 101/61/101/120, so those entries name every maker and only rule out
  * the others.
  */
-import type { MakerId } from "../makers/table";
-import { type ScriptVariant } from "../probes/prompts";
+import type { MakerId } from "../makers/table.js";
+import { type ScriptVariant } from "../probes/prompts.js";
 export type ScriptVector = Readonly<Record<ScriptVariant, number>>;
 export type TokenizerFamily = {
     id: string;

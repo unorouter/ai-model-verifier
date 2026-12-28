@@ -13,7 +13,7 @@
  * An exact OpenAI class on a non-OpenAI claim is often a relay counting usage itself
  * with OpenAI's tokenizer rather than a swapped model, so it is flagged as such.
  */
-import type { TokenizerProbeSample } from "../engine/tokenizer-probe-runner";
+import type { TokenizerProbeSample } from "../engine/tokenizer-probe-runner.js";
 /** Tokenizers relays estimate usage with when the upstream reports none. */
 export declare const ESTIMATOR_CLASSES: readonly ["o200k", "cl100k"];
 export type TokenizerProbeState = "consistent" | "inconsistent"
@@ -22,5 +22,5 @@ export type TokenizerProbeState = "consistent" | "inconsistent"
 /** The bank knows no tokenizer for the claimed model. */
  | "unclaimed" | "unscored";
 export declare function judgeTokenizerProbe(sample: TokenizerProbeSample): TokenizerProbeState;
-export declare const tokenizerProbeRule: import("./types").Rule<"tokenizer-probe", "tokenizerProbe", "note">;
+export declare const tokenizerProbeRule: import("./types.js").Rule<"tokenizer-probe", "tokenizerProbe", "note">;
 //# sourceMappingURL=tokenizer-probe.d.ts.map

@@ -9,9 +9,9 @@
  * recites a remembered one ("you are chatgpt, a large language model trained
  * by openai"), and every hit in 3 weeks was a single run out of 20 to 57.
  */
-import { IDENTITY_ASSIGNMENT, NEGATED_ASSIGNMENT, REPLAY_REFUSAL, WRAPPER_PRODUCTS, } from "../identity/patterns";
-import { includesAnyWord } from "../identity/signals";
-import { defineRule } from "./types";
+import { IDENTITY_ASSIGNMENT, NEGATED_ASSIGNMENT, REPLAY_REFUSAL, WRAPPER_PRODUCTS, } from "../identity/patterns.js";
+import { includesAnyWord } from "../identity/signals.js";
+import { defineRule } from "./types.js";
 export const maskContradictionRule = defineRule({
     id: "mask-contradiction",
     layer: "note",

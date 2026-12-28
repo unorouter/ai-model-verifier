@@ -1,5 +1,5 @@
-import { buildChat, callWire, type RunCtx } from "./context";
-import { isRecord } from "../internal/utils";
+import { buildChat, callWire, type RunCtx } from "./context.js";
+import { isRecord } from "../internal/utils.js";
 
 /**
  * Tool call shape, an observation and never a verdict on its own: one fixed request

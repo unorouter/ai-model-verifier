@@ -1,6 +1,6 @@
-import { intOf, rec, strOf } from "../internal/utils";
-import { normalizeBaseUrl } from "./base-url";
-import { defineVendor, } from "./types";
+import { cachedOf, cacheWriteOf, intOf, rec, strOf } from "../internal/utils.js";
+import { normalizeBaseUrl } from "./base-url.js";
+import { defineVendor, } from "./types.js";
 // Anthropic refuses a browser preflight unless the caller opts in with this
 // header, and every relay that reimplements their API inherits the rule. The
 // header is meaningless to endpoints that do not check it, so it goes on every
@@ -28,6 +28,8 @@ function chat(req, ctx) {
         max_tokens: req.maxTokens,
         messages: req.messages,
     };
+    if (req.system !== undefined)
+        body["system"] = req.system;
     // The API rejects temperature next to thinking; there is no seed.
     if (req.temperature !== undefined && !req.thinking)
         body["temperature"] = req.temperature;
@@ -90,6 +92,8 @@ function meta(data) {
                 prompt,
                 completion,
                 total: prompt !== null && completion !== null ? prompt + completion : null,
+                ...cachedOf(u?.cache_read_input_tokens),
+                ...cacheWriteOf(u?.cache_creation_input_tokens),
             }
             : null,
         finishReason: strOf(d.stop_reason),

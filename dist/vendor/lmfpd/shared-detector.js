@@ -2,7 +2,7 @@
 // Vendored from https://github.com/Ikaleio/lm-detector/blob/643587185bf9c54b0c94ec6b2bed600f764177ec/shared/shared-detector.ts
 // MIT License, see ./LICENSE. Do not edit: run scripts/sync-lmfpd.ts.
 import { countNumbers, hellingerFeature, orderedBlockFeature, parseNumbers } from './fingerprint-core.js';
-import { positionalDecision } from './positional';
+import { positionalDecision } from './positional.js';
 const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 const mean = (a) => a.reduce((sum, x) => sum + x, 0) / a.length;
 const norm = (a) => { const n = Math.max(Math.sqrt(dot(a, a)), 1e-12); return a.map(x => x / n); };

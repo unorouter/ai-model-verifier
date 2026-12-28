@@ -45,5 +45,5 @@ export type SignatureResult = {
     replayVerified?: boolean;
     reason?: string;
 };
-export declare const signatureRule: import("./types").Rule<"signature", "thinkingReply", "evidence">;
+export declare const signatureRule: import("./types.js").Rule<"signature", "thinkingReply", "evidence">;
 //# sourceMappingURL=thinking-signature.d.ts.map

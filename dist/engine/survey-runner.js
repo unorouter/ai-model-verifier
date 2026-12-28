@@ -1,7 +1,7 @@
-import { echoesNonce } from "../probes/prompts";
-import { SURVEY, stripNonce, } from "../probes/survey";
-import { buildChat, callWire } from "./context";
-import { errorBodyOf } from "./probe-runner";
+import { echoesNonce } from "../probes/prompts.js";
+import { SURVEY, stripNonce, } from "../probes/survey.js";
+import { buildChat, callWire } from "./context.js";
+import { errorBodyOf } from "./probe-runner.js";
 const ANSWER_CAP = 2000;
 const capThought = (t) => t === null ? null : t.length > ANSWER_CAP ? `${t.slice(0, ANSWER_CAP)}...` : t;
 async function ask(ctx, q) {

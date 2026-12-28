@@ -1,7 +1,7 @@
-import { assertTokenizerBank, wrapProbe } from "../vendor/lmfpd/tokenizer-bank";
-import { nextProbes, probingDone, tokenizerPosterior, tokenizerVerdict, TOKENIZER_MODEL, } from "../vendor/lmfpd/tokenizer-posterior";
-import { buildChat, callWire } from "./context";
-import { DEFAULT_FINGERPRINT_DATA_URLS } from "./number-fingerprint-runner";
+import { assertTokenizerBank, wrapProbe } from "../vendor/lmfpd/tokenizer-bank.js";
+import { nextProbes, probingDone, tokenizerPosterior, tokenizerVerdict, TOKENIZER_MODEL, } from "../vendor/lmfpd/tokenizer-posterior.js";
+import { buildChat, callWire } from "./context.js";
+import { DEFAULT_FINGERPRINT_DATA_URLS } from "./number-fingerprint-runner.js";
 /** The billed input is all that is read; lm-detector asks Messages for 16 output tokens too. */
 const PROBE_OUTPUT_TOKENS = 16;
 const CONCURRENCY = 4;

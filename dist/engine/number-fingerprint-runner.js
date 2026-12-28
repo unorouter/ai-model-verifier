@@ -1,8 +1,8 @@
 import { generateChallenges } from "../vendor/lmfpd/challenge-browser.js";
-import { decodeDetector } from "../vendor/lmfpd/detector-codec";
+import { decodeDetector } from "../vendor/lmfpd/detector-codec.js";
 import { parseNumbers } from "../vendor/lmfpd/fingerprint-core.js";
-import { analyzeSharedOutputs, supportsSharedDetector, } from "../vendor/lmfpd/shared-detector";
-import { buildChat, mergeBodyExtras } from "./context";
+import { analyzeSharedOutputs, supportsSharedDetector, } from "../vendor/lmfpd/shared-detector.js";
+import { buildChat, mergeBodyExtras } from "./context.js";
 /** The mirror the daily workflow publishes (gzip, so no zstd decoder is needed anywhere). */
 export const DEFAULT_FINGERPRINT_DATA_URLS = [
     "https://cdn.jsdelivr.net/gh/unorouter/ai-model-verifier@data/",

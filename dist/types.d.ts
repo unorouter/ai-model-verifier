@@ -1,15 +1,15 @@
-import type { ProbeLabel, ProbeSignal } from "./probes/table";
-import type { SurveyLabel } from "./probes/survey";
-import type { FingerprintLabel } from "./probes/answer-fingerprint";
-import type { FingerprintData } from "./engine/number-fingerprint-runner";
-import type { TokenizerBank } from "./vendor/lmfpd/tokenizer-bank";
-import type { Finding, Reports } from "./rules/types";
-import type { RuleId } from "./rules/table";
-import type { TransportFn, TransportMode } from "./transport";
-import type { MakerId } from "./makers/table";
-import type { VendorId } from "./vendors/table";
-import type { BuiltRequest, ProbeUsage, ReasoningUsage } from "./vendors/types";
-import type { TierSignatures } from "./rules/tokenizer-fingerprint";
+import type { ProbeLabel, ProbeSignal } from "./probes/table.js";
+import type { SurveyLabel } from "./probes/survey.js";
+import type { FingerprintLabel } from "./probes/answer-fingerprint.js";
+import type { FingerprintData } from "./engine/number-fingerprint-runner.js";
+import type { TokenizerBank } from "./vendor/lmfpd/tokenizer-bank.js";
+import type { Finding, Reports } from "./rules/types.js";
+import type { RuleId } from "./rules/table.js";
+import type { TransportFn, TransportMode } from "./transport.js";
+import type { MakerId } from "./makers/table.js";
+import type { VendorId } from "./vendors/table.js";
+import type { BuiltRequest, ProbeUsage, ReasoningUsage } from "./vendors/types.js";
+import type { TierSignatures } from "./rules/tokenizer-fingerprint.js";
 export type { ProbeUsage, ProbeLabel, ProbeSignal, SurveyLabel, FingerprintLabel, TransportMode, VendorId, RuleId, };
 export type VerifyVerdict = "genuine" | "suspicious" | "unverified";
 export type ProbeOutcome = {
@@ -34,7 +34,7 @@ export type ProbeOutcome = {
 };
 /** One request of a probe, survey question or fingerprint cell, including the nonce retries; for a caller's own log. */
 export type ProbeAttempt = {
-    label: ProbeLabel | SurveyLabel | `answer-fingerprint:${FingerprintLabel}` | `number-fingerprint:${number}` | "tokenizer-probe";
+    label: ProbeLabel | SurveyLabel | `answer-fingerprint:${FingerprintLabel}` | `number-fingerprint:${number}` | "tokenizer-probe" | "system-prompt" | "cache-probe" | "knowledge-probe" | "tool-shape-probe";
     attempt: number;
     pass: boolean;
     signal: ProbeSignal;
@@ -91,6 +91,8 @@ export type Checks = {
         bank?: () => TokenizerBank | Promise<TokenizerBank>;
         dataUrls?: readonly string[];
     };
+    /** A ~150 token system prompt with a code word, one request plus a recheck when ignored. */
+    systemPrompt?: boolean;
 };
 export type VerifyOptions<V extends string = VendorId> = {
     /** Wire format the endpoint is sold on. */

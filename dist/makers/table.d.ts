@@ -1,4 +1,4 @@
-import type { Maker } from "./types";
+import type { Maker } from "./types.js";
 export declare const MAKERS: readonly [{
     readonly id: "anthropic";
     readonly name: "Anthropic";
@@ -349,9 +349,9 @@ export declare const MAKERS: readonly [{
     readonly name: "Amazon";
     readonly origin: "US";
     readonly wire: "openai";
-    readonly models: readonly ["nova-*", "*-nova-*"];
+    readonly models: readonly ["nova-*", "*-nova-*", "ergo", "ergo-*", "*-ergo", "*-ergo-*"];
     readonly home: readonly ["amazon", "aws"];
-    readonly modelNames: readonly ["nova"];
+    readonly modelNames: readonly ["nova", "ergo"];
     readonly acceptsCloudHost: false;
     readonly tiers: null;
     readonly cjkNative: false;

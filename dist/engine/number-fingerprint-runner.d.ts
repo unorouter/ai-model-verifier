@@ -1,6 +1,6 @@
-import { type SharedDetector } from "../vendor/lmfpd/shared-detector";
-import type { Analysis, Bank } from "../vendor/lmfpd/types";
-import { type RunCtx } from "./context";
+import { type SharedDetector } from "../vendor/lmfpd/shared-detector.js";
+import type { Analysis, Bank } from "../vendor/lmfpd/types.js";
+import { type RunCtx } from "./context.js";
 /** The mirror the daily workflow publishes (gzip, so no zstd decoder is needed anywhere). */
 export declare const DEFAULT_FINGERPRINT_DATA_URLS: readonly ["https://cdn.jsdelivr.net/gh/unorouter/ai-model-verifier@data/", "https://raw.githubusercontent.com/unorouter/ai-model-verifier/data/"];
 export type FingerprintData = {

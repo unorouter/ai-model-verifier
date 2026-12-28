@@ -15,7 +15,7 @@
  * little thought there means effort capped by the seller (gg's cheap Argon
  * group, 8 tokens at high), not another model: inconclusive, not suspicious.
  */
-import { defineRule } from "./types";
+import { defineRule } from "./types.js";
 /** A third of the lowest genuine high-effort count, room for shorter thoughts. */
 export const MIN_ASKED_THINKING_TOKENS = 100;
 const SKIPPED = {

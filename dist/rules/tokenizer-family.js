@@ -26,9 +26,9 @@
  * Runs that never answered are inconclusive rather than silent: the probes
  * alone call any good persona prompt genuine.
  */
-import { isTransientError } from "../identity/signals";
-import { impossibleRuns, isCharacterEstimate, knowsMaker, matchScaledFamily, matchTokenizerFamilies, TOKENIZER_FAMILIES, } from "../models/tokenizers";
-import { defineRule } from "./types";
+import { isTransientError } from "../identity/signals.js";
+import { impossibleRuns, isCharacterEstimate, knowsMaker, matchScaledFamily, matchTokenizerFamilies, TOKENIZER_FAMILIES, } from "../models/tokenizers.js";
+import { defineRule } from "./types.js";
 /** The leanest known family's count for the Chinese text alone; a whole nonce copy cannot bill less. */
 const REPEAT_FLOOR = Math.min(...TOKENIZER_FAMILIES.map((f) => f.vector.cjk));
 /** Judge one measured vector against the claimed maker. Pure. */

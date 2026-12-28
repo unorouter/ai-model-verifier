@@ -13,5 +13,5 @@
  * "claude-特殊渠道" answered "i can't discuss that" while billing Claude's
  * vector to the token.
  */
-export declare const censoredHistoryRule: import("./types").Rule<"censored-history", "scriptTokens" | "survey", "evidence">;
+export declare const censoredHistoryRule: import("./types.js").Rule<"censored-history", "scriptTokens" | "survey", "evidence">;
 //# sourceMappingURL=censored-history.d.ts.map

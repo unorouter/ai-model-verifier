@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Vendored from https://github.com/Ikaleio/lm-detector/blob/643587185bf9c54b0c94ec6b2bed600f764177ec/shared/detector-codec.ts
 // MIT License, see ./LICENSE. Do not edit: run scripts/sync-lmfpd.ts.
-import type { SharedDetector } from './shared-detector'
+import type { SharedDetector } from './shared-detector.js'
 
 /**
  * Reads `data/shared_detector.bin`, the one detector file shared by the CLI, the website and the evaluation scripts.

@@ -2,8 +2,8 @@
 // Vendored from https://github.com/Ikaleio/lm-detector/blob/643587185bf9c54b0c94ec6b2bed600f764177ec/shared/shared-detector.ts
 // MIT License, see ./LICENSE. Do not edit: run scripts/sync-lmfpd.ts.
 import { countNumbers, hellingerFeature, orderedBlockFeature, parseNumbers } from './fingerprint-core.js'
-import { positionalDecision, type PositionalHead } from './positional'
-import type { Analysis, Bank, Output } from './types'
+import { positionalDecision, type PositionalHead } from './positional.js'
+import type { Analysis, Bank, Output } from './types.js'
 
 type Vector = number[]
 type Matrix = Vector[]

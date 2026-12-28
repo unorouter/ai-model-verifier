@@ -1,6 +1,6 @@
-import { intOf, rec, strOf } from "../internal/utils";
-import { normalizeBaseUrl } from "./base-url";
-import { defineVendor, } from "./types";
+import { cachedOf, intOf, rec, strOf } from "../internal/utils.js";
+import { normalizeBaseUrl } from "./base-url.js";
+import { defineVendor, } from "./types.js";
 function chat(req, ctx) {
     const min = ctx.facts.minOutputTokens;
     // Thinking models need room for hidden thought. OpenAI's own refuse
@@ -21,7 +21,9 @@ function chat(req, ctx) {
         body: {
             model: req.model,
             ...limit,
-            messages: req.messages,
+            messages: req.system === undefined
+                ? req.messages
+                : [{ role: "system", content: req.system }, ...req.messages],
             ...(req.reasoningEffort ? { reasoning_effort: req.reasoningEffort } : {}),
             ...(req.temperature !== undefined
                 ? { temperature: req.temperature }
@@ -73,6 +75,9 @@ function meta(data) {
                 prompt: intOf(u.prompt_tokens),
                 completion: intOf(u.completion_tokens),
                 total: intOf(u.total_tokens),
+                ...cachedOf(u.prompt_tokens_details && typeof u.prompt_tokens_details === "object"
+                    ? u.prompt_tokens_details.cached_tokens
+                    : null),
             }
             : null,
         finishReason: strOf(d.choices?.[0]?.finish_reason),

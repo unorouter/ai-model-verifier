@@ -17,5 +17,5 @@ export type ForeignAnswer = {
     count: number;
     of: number;
 };
-export declare const foreignAnswersRule: import("./types").Rule<"foreign-answers", "answerFingerprint", "evidence">;
+export declare const foreignAnswersRule: import("./types.js").Rule<"foreign-answers", "answerFingerprint", "evidence">;
 //# sourceMappingURL=foreign-answers.d.ts.map

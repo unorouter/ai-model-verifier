@@ -8,11 +8,11 @@
  * the mask named only the identity sold, no hidden backend.
  */
 
-import { escapeRegExp } from "../identity/signals";
-import type { RunCtx } from "../engine/context";
-import type { ProbeEval } from "../engine/probe-runner";
-import type { SurveyOutcome } from "../engine/survey-runner";
-import { defineRule } from "./types";
+import { escapeRegExp } from "../identity/signals.js";
+import type { RunCtx } from "../engine/context.js";
+import type { ProbeEval } from "../engine/probe-runner.js";
+import type { SurveyOutcome } from "../engine/survey-runner.js";
+import { defineRule } from "./types.js";
 
 type Thought = { label: string; text: string };
 

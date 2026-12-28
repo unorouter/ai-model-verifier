@@ -1,12 +1,13 @@
-import { COUNT_PROBE_MAX_TOKENS, DIVERSE_PROMPT, ASKED_THINKING_PROMPT, FLOOR_PROMPT, LONG_PROMPT, SHORT_PROMPT, SIGNATURE_PROMPT, SCRIPT_BASE_PROMPT, SCRIPT_VARIANTS, } from "../probes/prompts";
-import { isTransientError } from "../identity/signals";
-import { callWire, chat, wireCtx } from "./context";
-import { collectProbes } from "./probe-runner";
-import { collectSurvey } from "./survey-runner";
-import { collectAnswerFingerprint, } from "./answer-fingerprint-runner";
-import { collectNumberFingerprint, } from "./number-fingerprint-runner";
-import { ENCODING_PROMPT } from "../rules/encoding-mangled";
-import { collectTokenizerProbe } from "./tokenizer-probe-runner";
+import { COUNT_PROBE_MAX_TOKENS, DIVERSE_PROMPT, ASKED_THINKING_PROMPT, FLOOR_PROMPT, LONG_PROMPT, SHORT_PROMPT, SIGNATURE_PROMPT, SCRIPT_BASE_PROMPT, SCRIPT_VARIANTS, } from "../probes/prompts.js";
+import { isTransientError } from "../identity/signals.js";
+import { callWire, chat, wireCtx } from "./context.js";
+import { collectProbes } from "./probe-runner.js";
+import { collectSurvey } from "./survey-runner.js";
+import { collectAnswerFingerprint, } from "./answer-fingerprint-runner.js";
+import { collectNumberFingerprint, } from "./number-fingerprint-runner.js";
+import { ENCODING_PROMPT } from "../rules/encoding-mangled.js";
+import { collectTokenizerProbe } from "./tokenizer-probe-runner.js";
+import { collectSystemPrompt } from "./system-prompt-runner.js";
 const THINKING_BUDGET_TOKENS = 2000;
 /** Thinking plus answer; too small and an adaptive model skips thinking to fit. */
 const SIGNATURE_MAX_TOKENS = 16000;
@@ -19,6 +20,7 @@ export const EVIDENCE_ORDER = [
     "answerFingerprint",
     "numberFingerprint",
     "tokenizerProbe",
+    "systemPrompt",
     "thinkingReply",
     "fixedText",
     "scriptTokens",
@@ -144,6 +146,7 @@ export class EvidenceStore {
     answerFingerprint;
     numberFingerprint;
     tokenizerProbe;
+    systemPrompt;
     fixedText;
     scriptTokens;
     countTokens;
@@ -157,6 +160,7 @@ export class EvidenceStore {
         this.answerFingerprint = memo(() => collectAnswerFingerprint(ctx));
         this.numberFingerprint = memo(() => collectNumberFingerprint(ctx));
         this.tokenizerProbe = memo(() => collectTokenizerProbe(ctx));
+        this.systemPrompt = memo(() => collectSystemPrompt(ctx));
         this.fixedText = memo(() => collectFixedText(ctx));
         this.scriptTokens = memo(() => collectScriptTokens(ctx));
         this.countTokens = memo(() => collectCountTokens(ctx, this));
@@ -180,6 +184,8 @@ export class EvidenceStore {
                 return this.numberFingerprint();
             case "tokenizerProbe":
                 return this.tokenizerProbe();
+            case "systemPrompt":
+                return this.systemPrompt();
             case "fixedText":
                 return this.fixedText();
             case "scriptTokens":

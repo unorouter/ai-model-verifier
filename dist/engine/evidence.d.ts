@@ -1,11 +1,12 @@
-import { type ScriptVariant } from "../probes/prompts";
-import type { TransportResult } from "../transport";
-import { type RunCtx } from "./context";
-import { type ProbeEval } from "./probe-runner";
-import { type SurveyOutcome } from "./survey-runner";
-import { type FingerprintSample } from "./answer-fingerprint-runner";
-import { type NumberFingerprintSample } from "./number-fingerprint-runner";
-import { type TokenizerProbeSample } from "./tokenizer-probe-runner";
+import { type ScriptVariant } from "../probes/prompts.js";
+import type { TransportResult } from "../transport.js";
+import { type RunCtx } from "./context.js";
+import { type ProbeEval } from "./probe-runner.js";
+import { type SurveyOutcome } from "./survey-runner.js";
+import { type FingerprintSample } from "./answer-fingerprint-runner.js";
+import { type NumberFingerprintSample } from "./number-fingerprint-runner.js";
+import { type TokenizerProbeSample } from "./tokenizer-probe-runner.js";
+import { type SystemPromptSample } from "./system-prompt-runner.js";
 export type FixedTextEvidence = {
     short: TransportResult;
     long: TransportResult;
@@ -38,6 +39,8 @@ export type EvidenceBag = {
     numberFingerprint: NumberFingerprintSample;
     /** lm-detector's adaptive probe: the tokenizer class the billed input points to. */
     tokenizerProbe: TokenizerProbeSample;
+    /** A system prompt with a code word, rechecked once when ignored. */
+    systemPrompt: SystemPromptSample;
     fixedText: FixedTextEvidence;
     /** The anchor and the four script runs the tokenizer family is read from. */
     scriptTokens: ScriptTokensEvidence;
@@ -54,13 +57,14 @@ export type EvidenceBag = {
 };
 export type EvidenceKey = keyof EvidenceBag;
 /** Collection order when several keys are needed: probes first, then the extras. */
-export declare const EVIDENCE_ORDER: readonly ["probes", "survey", "answerFingerprint", "numberFingerprint", "tokenizerProbe", "thinkingReply", "fixedText", "scriptTokens", "countTokens", "floorReply", "askedThinkingReply", "encodingReply"];
+export declare const EVIDENCE_ORDER: readonly ["probes", "survey", "answerFingerprint", "numberFingerprint", "tokenizerProbe", "systemPrompt", "thinkingReply", "fixedText", "scriptTokens", "countTokens", "floorReply", "askedThinkingReply", "encodingReply"];
 export declare class EvidenceStore {
     private readonly probes;
     private readonly survey;
     private readonly answerFingerprint;
     private readonly numberFingerprint;
     private readonly tokenizerProbe;
+    private readonly systemPrompt;
     private readonly fixedText;
     private readonly scriptTokens;
     private readonly countTokens;

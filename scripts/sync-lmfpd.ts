@@ -1,5 +1,5 @@
 // Copies lm-detector's pure scoring core into src/vendor/lmfpd from a local clone,
-// unchanged except for a provenance header, so an update is one command and a diff.
+// unchanged except for a provenance header and import endings, so an update is one command and a diff.
 // usage: bun scripts/sync-lmfpd.ts <path-to-lm-detector-clone>
 import { $ } from "bun";
 
@@ -21,7 +21,8 @@ const out = new URL("../src/vendor/lmfpd/", import.meta.url).pathname;
 await $`mkdir -p ${out}`;
 
 for (const file of FILES) {
-  const source = await Bun.file(`${clone}/${file}`).text();
+  // Node needs the file ending on a relative import, upstream leaves it out.
+  const source = (await Bun.file(`${clone}/${file}`).text()).replace(/(from ["'])(\.\/[\w-]+)(["'])/g, "$1$2.js$3");
   const name = file.split("/").pop() ?? file;
   // Upstream builds without noUncheckedIndexedAccess; the typed wrapper is ours, so the copy is not checked.
   const header = `${name.endsWith(".ts") ? "// @ts-nocheck\n" : ""}// Vendored from https://github.com/Ikaleio/lm-detector/blob/${commit}/${file}\n// MIT License, see ./LICENSE. Do not edit: run scripts/sync-lmfpd.ts.\n`;

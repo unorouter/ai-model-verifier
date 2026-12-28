@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.17.1
+
+- The published build imports in Node.js. Relative imports carry their file ending, and the type check now uses
+  `NodeNext` resolution so a missing one fails the build. Fixes #1.
+
 ## 3.17.0
 
 - New `probeKnowledge(opts)`, an observation outside the rule table: four real events of different years and one invented

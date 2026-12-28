@@ -1,13 +1,13 @@
 import { generateChallenges } from "../vendor/lmfpd/challenge-browser.js";
-import { decodeDetector } from "../vendor/lmfpd/detector-codec";
+import { decodeDetector } from "../vendor/lmfpd/detector-codec.js";
 import { parseNumbers } from "../vendor/lmfpd/fingerprint-core.js";
 import {
   analyzeSharedOutputs,
   supportsSharedDetector,
   type SharedDetector,
-} from "../vendor/lmfpd/shared-detector";
-import type { Analysis, Bank, Output } from "../vendor/lmfpd/types";
-import { buildChat, mergeBodyExtras, type RunCtx } from "./context";
+} from "../vendor/lmfpd/shared-detector.js";
+import type { Analysis, Bank, Output } from "../vendor/lmfpd/types.js";
+import { buildChat, mergeBodyExtras, type RunCtx } from "./context.js";
 
 /** The mirror the daily workflow publishes (gzip, so no zstd decoder is needed anywhere). */
 export const DEFAULT_FINGERPRINT_DATA_URLS = [

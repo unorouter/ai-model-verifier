@@ -26,9 +26,9 @@
  * Runs that never answered are inconclusive rather than silent: the probes
  * alone call any good persona prompt genuine.
  */
-import type { ScriptVariant } from "../probes/prompts";
-import { type ScriptVector } from "../models/tokenizers";
-import { type RuleCtx } from "./types";
+import type { ScriptVariant } from "../probes/prompts.js";
+import { type ScriptVector } from "../models/tokenizers.js";
+import { type RuleCtx } from "./types.js";
 export type TokenizerFamilyState = "own"
 /** Matches another maker's family and none of the claimed maker's. */
  | "foreign"
@@ -68,5 +68,5 @@ export type TokenizerFamilyResult = {
 /** Judge one measured vector against the claimed maker. Pure. */
 export declare function judgeTokenizerFamily(maker: string, vector: ScriptVector): TokenizerFamilyResult;
 export declare function familyResult(ctx: RuleCtx<"scriptTokens">): Promise<TokenizerFamilyResult>;
-export declare const tokenizerFamilyRule: import("./types").Rule<"tokenizer-family", "scriptTokens", "evidence">;
+export declare const tokenizerFamilyRule: import("./types.js").Rule<"tokenizer-family", "scriptTokens", "evidence">;
 //# sourceMappingURL=tokenizer-family.d.ts.map

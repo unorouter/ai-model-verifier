@@ -9,7 +9,7 @@
  * dashes, or the same bytes leaked as literal \u escapes. A reply that merely
  * drops the symbols is a note.
  */
-import { defineRule } from "./types";
+import { defineRule } from "./types.js";
 export const ENCODING_PROMPT = "Copy this line back exactly, with nothing else: 𝓜𝓸𝓸𝓷 🌙 ✨ café, naïve — 𝔑𝔦𝔤𝔥𝔱 ✓";
 const MARKERS = ["🌙", "✨", "—", "é"];
 const MOJIBAKE = [

@@ -1,10 +1,14 @@
-import type { ModelFacts } from "../models/facts";
+import type { ModelFacts } from "../models/facts.js";
 /** Vendor whose response shape a payload looks like. */
 export type EnvelopeShape = "anthropic" | "openai" | "gemini" | "unknown";
 export type ProbeUsage = {
     prompt: number | null;
     completion: number | null;
     total: number | null;
+    /** Input tokens the reply says were read from a prompt cache. */
+    cached?: number;
+    /** Input tokens the reply says were written to a prompt cache (Anthropic wire). */
+    cacheWrite?: number;
 };
 export type ChatMessage = {
     role: "user" | "assistant";
@@ -19,6 +23,8 @@ export type ChatRequest = {
     model: string;
     maxTokens: number;
     messages: readonly ChatMessage[];
+    /** System instruction, sent the way the wire expects it. */
+    system?: string;
     thinking?: ThinkingSpec;
     /** Ask for the most reasoning the endpoint offers. */
     reasoningEffort?: "high";

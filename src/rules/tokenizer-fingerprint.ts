@@ -24,7 +24,7 @@
  * inventing usage measured 3192 to 40492. `WRAPPED_DELTA` sits between.
  */
 
-import { defineRule, type RuleCtx } from "./types";
+import { defineRule, type RuleCtx } from "./types.js";
 
 export type TierSignatures = Readonly<Record<string, readonly number[]>>;
 

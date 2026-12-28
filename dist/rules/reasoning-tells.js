@@ -7,8 +7,8 @@
  * comply." style of OpenAI's reasoning models. masked-identity missed both:
  * the mask named only the identity sold, no hidden backend.
  */
-import { escapeRegExp } from "../identity/signals";
-import { defineRule } from "./types";
+import { escapeRegExp } from "../identity/signals.js";
+import { defineRule } from "./types.js";
 function thoughts(ctx, probes, survey) {
     const out = [];
     for (const p of probes) {

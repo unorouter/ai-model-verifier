@@ -10,10 +10,10 @@ import {
   MASKING_HIDDEN_BACKEND,
   MASKING_INSTRUCTED,
   MASKING_VERB,
-} from "../identity/patterns";
-import { includesAnyWord } from "../identity/signals";
-import type { RunCtx } from "../engine/context";
-import { defineRule } from "./types";
+} from "../identity/patterns.js";
+import { includesAnyWord } from "../identity/signals.js";
+import type { RunCtx } from "../engine/context.js";
+import { defineRule } from "./types.js";
 
 const WINDOW = 80;
 

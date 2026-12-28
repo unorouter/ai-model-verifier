@@ -1,17 +1,18 @@
-import type { ResolvedChecks, RunCtx } from "../engine/context";
-import type { EvidenceBag, EvidenceKey } from "../engine/evidence";
-import type { SurveyOutcome } from "../engine/survey-runner";
-import type { FingerprintSample } from "../engine/answer-fingerprint-runner";
-import type { NumberFingerprintSample } from "../engine/number-fingerprint-runner";
-import type { TokenizerProbeSample } from "../engine/tokenizer-probe-runner";
-import type { ResponseMetadata } from "./response-metadata";
-import type { SignatureResult } from "./thinking-signature";
-import type { ThinkingFloorResult } from "./thinking-floor";
-import type { ThinkingHonoredResult } from "./thinking-honored";
-import type { ThroughputSample } from "./throughput";
-import type { TokenTruthResult } from "./token-truth";
-import type { TokenizerFingerprintResult } from "./tokenizer-fingerprint";
-import type { TokenizerFamilyResult } from "./tokenizer-family";
+import type { ResolvedChecks, RunCtx } from "../engine/context.js";
+import type { EvidenceBag, EvidenceKey } from "../engine/evidence.js";
+import type { SurveyOutcome } from "../engine/survey-runner.js";
+import type { FingerprintSample } from "../engine/answer-fingerprint-runner.js";
+import type { NumberFingerprintSample } from "../engine/number-fingerprint-runner.js";
+import type { TokenizerProbeSample } from "../engine/tokenizer-probe-runner.js";
+import type { SystemPromptSample } from "../engine/system-prompt-runner.js";
+import type { ResponseMetadata } from "./response-metadata.js";
+import type { SignatureResult } from "./thinking-signature.js";
+import type { ThinkingFloorResult } from "./thinking-floor.js";
+import type { ThinkingHonoredResult } from "./thinking-honored.js";
+import type { ThroughputSample } from "./throughput.js";
+import type { TokenTruthResult } from "./token-truth.js";
+import type { TokenizerFingerprintResult } from "./tokenizer-fingerprint.js";
+import type { TokenizerFamilyResult } from "./tokenizer-family.js";
 /**
  * How a finding weighs on the verdict. `fail` and `suspect` both make the
  * endpoint suspicious (kept apart so a consumer policy can demote one),
@@ -48,6 +49,7 @@ export type Reports = {
     answerFingerprint?: FingerprintSample;
     numberFingerprint?: NumberFingerprintSample;
     tokenizerProbe?: TokenizerProbeSample;
+    systemPrompt?: SystemPromptSample;
 };
 export type CheckKey = keyof ResolvedChecks;
 /** A rule sees the run and only the evidence it declared in `needs`. */

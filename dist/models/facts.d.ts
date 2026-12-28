@@ -7,8 +7,8 @@
  * so a narrow entry (opus-4-7 thinks adaptively) sits above the broad one
  * (every claude belongs to anthropic) and both apply.
  */
-import { type MakerId } from "../makers/table";
-import type { Maker } from "../makers/types";
+import { type MakerId } from "../makers/table.js";
+import type { Maker } from "../makers/types.js";
 export type ThinkingMode = "adaptive" | "extended" | "none";
 export type TokenizerGeneration = "claude-v1" | "claude-v2";
 export type ModelFacts<M extends string = MakerId> = {
@@ -47,7 +47,7 @@ export declare const MODEL_FACTS: readonly [{
     readonly match: readonly ["gemini-2-5-pro*", "gemini-3-pro*", "gemini-3-1-pro*"];
     readonly alwaysThinks: true;
 }, {
-    readonly match: readonly ["glm-5-3*", "kimi-k2-6*", "kimi-k2-7*", "kimi-k3*", "deepseek-v4-pro*", "deepseek-v4-1-flash*", "qwen3-8-flash*"];
+    readonly match: readonly ["glm-5-3*", "kimi-k2-6*", "kimi-k2-7*", "kimi-k3*", "deepseek-v4-pro*", "deepseek-v4-1-flash*", "qwen3-8-flash*", "ergo*", "*-ergo*"];
     readonly alwaysThinks: true;
 }, {
     readonly match: "gemini-4*";
@@ -56,7 +56,7 @@ export declare const MODEL_FACTS: readonly [{
     readonly match: readonly ["gemini-2-5*", "gemini-3*", "gemini-4*"];
     readonly minOutputTokens: 2000;
 }, {
-    readonly match: readonly ["glm-5*", "kimi-k2-6*", "kimi-k2-7*", "kimi-k3*", "deepseek-v4*", "minimax-m2-5*", "minimax-m2-7*", "minimax-m3*", "mimo-v2-5*", "qwen3-8*", "hy4*"];
+    readonly match: readonly ["glm-5*", "kimi-k2-6*", "kimi-k2-7*", "kimi-k3*", "deepseek-v4*", "minimax-m2-5*", "minimax-m2-7*", "minimax-m3*", "mimo-v2-5*", "qwen3-8*", "hy4*", "ergo*", "*-ergo*"];
     readonly minOutputTokens: 2000;
 }, {
     readonly match: readonly ["gpt-5*", "o1*", "o2*", "o3*", "o4*", "o5*", "o6*", "o7*", "o8*", "o9*"];

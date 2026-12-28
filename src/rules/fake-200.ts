@@ -6,8 +6,8 @@
  * runs with the survey, whose sensitive question is the one that trips filters.
  */
 
-import { PLATFORM_REFUSAL } from "../identity/patterns";
-import { defineRule } from "./types";
+import { PLATFORM_REFUSAL } from "../identity/patterns.js";
+import { defineRule } from "./types.js";
 
 const QUOTE = 120;
 

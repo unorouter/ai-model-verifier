@@ -16,8 +16,8 @@
  * group, 8 tokens at high), not another model: inconclusive, not suspicious.
  */
 
-import type { TransportResult } from "../transport";
-import { defineRule, type RuleCtx } from "./types";
+import type { TransportResult } from "../transport.js";
+import { defineRule, type RuleCtx } from "./types.js";
 
 /** A third of the lowest genuine high-effort count, room for shorter thoughts. */
 export const MIN_ASKED_THINKING_TOKENS = 100;

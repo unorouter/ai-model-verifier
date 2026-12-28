@@ -1,4 +1,4 @@
-import type { SharedDetector } from './shared-detector';
+import type { SharedDetector } from './shared-detector.js';
 /**
  * Reads `data/shared_detector.bin`, the one detector file shared by the CLI, the website and the evaluation scripts.
  * `encodeDetector` writes it. Layout: u32 header length (little-endian), UTF-8 JSON header,

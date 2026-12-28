@@ -5,8 +5,8 @@
  * place of the model. Read from every answered probe and survey reply, so it
  * runs with the survey, whose sensitive question is the one that trips filters.
  */
-import { PLATFORM_REFUSAL } from "../identity/patterns";
-import { defineRule } from "./types";
+import { PLATFORM_REFUSAL } from "../identity/patterns.js";
+import { defineRule } from "./types.js";
 const QUOTE = 120;
 export const fake200Rule = defineRule({
     id: "fake-200",

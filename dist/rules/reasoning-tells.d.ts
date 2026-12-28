@@ -7,7 +7,7 @@
  * comply." style of OpenAI's reasoning models. masked-identity missed both:
  * the mask named only the identity sold, no hidden backend.
  */
-export declare const foreignSelfReferenceRule: import("./types").Rule<"foreign-self-reference", "probes" | "survey", "evidence">;
-export declare const covertPersonaRule: import("./types").Rule<"covert-persona", "probes" | "survey", "evidence">;
-export declare const reasoningStyleRule: import("./types").Rule<"reasoning-style", "probes" | "survey", "note">;
+export declare const foreignSelfReferenceRule: import("./types.js").Rule<"foreign-self-reference", "probes" | "survey", "evidence">;
+export declare const covertPersonaRule: import("./types.js").Rule<"covert-persona", "probes" | "survey", "evidence">;
+export declare const reasoningStyleRule: import("./types.js").Rule<"reasoning-style", "probes" | "survey", "note">;
 //# sourceMappingURL=reasoning-tells.d.ts.map

@@ -1,5 +1,5 @@
-import { type PositionalHead } from './positional';
-import type { Analysis, Bank, Output } from './types';
+import { type PositionalHead } from './positional.js';
+import type { Analysis, Bank, Output } from './types.js';
 type Vector = number[];
 type Matrix = Vector[];
 type Preprocessing = {

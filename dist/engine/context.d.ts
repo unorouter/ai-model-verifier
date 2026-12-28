@@ -1,11 +1,11 @@
-import type { ModelFacts } from "../models/facts";
-import type { TierSignatures } from "../rules/tokenizer-fingerprint";
-import type { TransportFn, TransportMode, TransportResult } from "../transport";
-import type { Checks, ProbeAttempt } from "../types";
-import type { FingerprintData } from "./number-fingerprint-runner";
-import type { TokenizerBank } from "../vendor/lmfpd/tokenizer-bank";
-import type { ResolvedMaker } from "../makers/types";
-import type { BuiltRequest, ChatRequest, VendorAdapter, WireCtx } from "../vendors/types";
+import type { ModelFacts } from "../models/facts.js";
+import type { TierSignatures } from "../rules/tokenizer-fingerprint.js";
+import type { TransportFn, TransportMode, TransportResult } from "../transport.js";
+import type { Checks, ProbeAttempt } from "../types.js";
+import type { FingerprintData } from "./number-fingerprint-runner.js";
+import type { TokenizerBank } from "../vendor/lmfpd/tokenizer-bank.js";
+import type { ResolvedMaker } from "../makers/types.js";
+import type { BuiltRequest, ChatRequest, VendorAdapter, WireCtx } from "../vendors/types.js";
 export type ResolvedChecks = {
     signature: {
         strict: boolean;
@@ -34,6 +34,7 @@ export type ResolvedChecks = {
         bank?: () => TokenizerBank | Promise<TokenizerBank>;
         dataUrls?: readonly string[];
     } | null;
+    systemPrompt: boolean;
 };
 export declare const DEFAULT_FINGERPRINT_REPEATS = 3;
 export declare const DEFAULT_FINGERPRINT_CONCURRENCY = 4;

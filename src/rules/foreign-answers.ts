@@ -15,8 +15,8 @@
 import {
   ANSWER_REFERENCE,
   answerReferenceGroup,
-} from "../models/answer-reference";
-import { defineRule } from "./types";
+} from "../models/answer-reference.js";
+import { defineRule } from "./types.js";
 
 /** A reference cell thinner than this is not trusted to say "never". */
 const MIN_REFERENCE_SAMPLES = 300;

@@ -1,4 +1,4 @@
-import type { ProbeSignal } from "../probes/table";
+import type { ProbeSignal } from "../probes/table.js";
 import {
   cjkLeakRule,
   codingToolRule,
@@ -9,34 +9,34 @@ import {
   servedModelMismatchRule,
   substitutedRule,
   tierSelfReportRule,
-} from "./probe-ladder";
-import { envelopeRule } from "./response-metadata";
-import { signatureRule } from "./thinking-signature";
-import { surveyRule } from "./survey";
-import { answerFingerprintRule } from "./answer-fingerprint";
-import { numberFingerprintRule } from "./number-fingerprint";
-import { tokenizerProbeRule } from "./tokenizer-probe";
-import { systemPromptRule } from "./system-prompt";
-import { thinkLeakRule } from "./think-leak";
-import { maskedIdentityRule } from "./masked-identity";
+} from "./probe-ladder.js";
+import { envelopeRule } from "./response-metadata.js";
+import { signatureRule } from "./thinking-signature.js";
+import { surveyRule } from "./survey.js";
+import { answerFingerprintRule } from "./answer-fingerprint.js";
+import { numberFingerprintRule } from "./number-fingerprint.js";
+import { tokenizerProbeRule } from "./tokenizer-probe.js";
+import { systemPromptRule } from "./system-prompt.js";
+import { thinkLeakRule } from "./think-leak.js";
+import { maskedIdentityRule } from "./masked-identity.js";
 import {
   covertPersonaRule,
   foreignSelfReferenceRule,
   reasoningStyleRule,
-} from "./reasoning-tells";
-import { maskContradictionRule } from "./mask-contradiction";
-import { fake200Rule } from "./fake-200";
-import { encodingMangledRule } from "./encoding-mangled";
-import { censoredHistoryRule } from "./censored-history";
-import { foreignAnswersRule } from "./foreign-answers";
-import { wrapperLeakRule } from "./wrapper-leak";
-import { thinkingFloorRule } from "./thinking-floor";
-import { thinkingHonoredRule } from "./thinking-honored";
-import { throughputRule } from "./throughput";
-import { tokenTruthRule } from "./token-truth";
-import { tokenizerFingerprintRule } from "./tokenizer-fingerprint";
-import { tokenizerFamilyRule } from "./tokenizer-family";
-import type { Rule } from "./types";
+} from "./reasoning-tells.js";
+import { maskContradictionRule } from "./mask-contradiction.js";
+import { fake200Rule } from "./fake-200.js";
+import { encodingMangledRule } from "./encoding-mangled.js";
+import { censoredHistoryRule } from "./censored-history.js";
+import { foreignAnswersRule } from "./foreign-answers.js";
+import { wrapperLeakRule } from "./wrapper-leak.js";
+import { thinkingFloorRule } from "./thinking-floor.js";
+import { thinkingHonoredRule } from "./thinking-honored.js";
+import { throughputRule } from "./throughput.js";
+import { tokenTruthRule } from "./token-truth.js";
+import { tokenizerFingerprintRule } from "./tokenizer-fingerprint.js";
+import { tokenizerFamilyRule } from "./tokenizer-family.js";
+import type { Rule } from "./types.js";
 
 /**
  * Precedence is this order: the first finding that is not a note decides the

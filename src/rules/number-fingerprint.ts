@@ -11,8 +11,8 @@
  * 17 hosts (once at 90%), so Gemini and the rest are judged by family only.
  */
 
-import type { NumberFingerprintSample } from "../engine/number-fingerprint-runner";
-import { defineRule } from "./types";
+import type { NumberFingerprintSample } from "../engine/number-fingerprint-runner.js";
+import { defineRule } from "./types.js";
 
 export const DEFAULT_FINGERPRINT_CONFIDENCE = 0.9;
 /** Below this the requested model is not in contention at all. */

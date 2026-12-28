@@ -17,8 +17,15 @@
  * caller who has calibrated a table on a specific endpoint family should pass
  * one, and even then only between-model differences on the same endpoint are
  * evidence.
+ *
+ * One number is evidence on its own: a delta no Claude tokenizer produces.
+ * The fixed text bills 84 to 241 on genuine Claude and up to 609 on relays
+ * that count oddly, while lanes wrapping the model in a hidden prompt or
+ * inventing usage measured 3192 to 40492. `WRAPPED_DELTA` sits between.
  */
 export type TierSignatures = Readonly<Record<string, readonly number[]>>;
+/** Above this the delta is no Claude tokenizer's count of the fixed text. */
+export declare const WRAPPED_DELTA = 1000;
 /** Empty on purpose; see the module note. Pass your own calibration. */
 export declare const DEFAULT_TIER_SIGNATURES: TierSignatures;
 export type TokenizerFingerprintState = "measured" | "unmeasured";
@@ -44,5 +51,5 @@ export declare function tierForDelta(delta: number, signatures?: TierSignatures)
 export declare function judgeTokenizerFingerprint(requestedModel: string, result: TokenizerFingerprintResult, tiers: readonly string[]): string | null;
 /** True when two measurements of the same lane disagree: the backend changed. */
 export declare function fingerprintDrifted(prior: number | null | undefined, current: TokenizerFingerprintResult): boolean;
-export declare const tokenizerFingerprintRule: import("./types").Rule<"tokenizer-fingerprint", "fixedText", "evidence">;
+export declare const tokenizerFingerprintRule: import("./types.js").Rule<"tokenizer-fingerprint", "fixedText", "evidence">;
 //# sourceMappingURL=tokenizer-fingerprint.d.ts.map

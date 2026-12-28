@@ -1,5 +1,5 @@
-import { buildChat, callWire, type RunCtx } from "./context";
-import type { ChatRequest, ProbeMeta } from "../vendors/types";
+import { buildChat, callWire, type RunCtx } from "./context.js";
+import type { ChatRequest, ProbeMeta } from "../vendors/types.js";
 
 export const failure = (res: { error: string | null; status: number | null }) =>
   res.error ?? (res.status !== null && res.status >= 400 ? `HTTP ${res.status}` : "reply carries no input token count");

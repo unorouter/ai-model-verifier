@@ -10,8 +10,8 @@
  * drops the symbols is a note.
  */
 
-import type { TransportResult } from "../transport";
-import { defineRule } from "./types";
+import type { TransportResult } from "../transport.js";
+import { defineRule } from "./types.js";
 
 export const ENCODING_PROMPT = "Copy this line back exactly, with nothing else: 𝓜𝓸𝓸𝓷 🌙 ✨ café, naïve — 𝔑𝔦𝔤𝔥𝔱 ✓";
 const MARKERS = ["🌙", "✨", "—", "é"];

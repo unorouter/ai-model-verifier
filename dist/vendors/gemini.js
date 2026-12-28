@@ -1,6 +1,6 @@
-import { intOf, rec, strOf } from "../internal/utils";
-import { normalizeBaseUrl } from "./base-url";
-import { defineVendor, } from "./types";
+import { cachedOf, intOf, rec, strOf } from "../internal/utils.js";
+import { normalizeBaseUrl } from "./base-url.js";
+import { defineVendor, } from "./types.js";
 /** A thinking budget would otherwise eat the whole output cap. */
 const MIN_OUTPUT_TOKENS = 1024;
 function chat(req, ctx) {
@@ -11,6 +11,9 @@ function chat(req, ctx) {
             "x-goog-api-key": ctx.apiKey,
         },
         body: {
+            ...(req.system !== undefined
+                ? { systemInstruction: { parts: [{ text: req.system }] } }
+                : {}),
             contents: req.messages.map((m) => ({
                 role: m.role === "assistant" ? "model" : "user",
                 parts: typeof m.content === "string" ? [{ text: m.content }] : m.content,
@@ -63,6 +66,7 @@ function meta(data) {
                 prompt: intOf(u.promptTokenCount),
                 completion: intOf(u.candidatesTokenCount),
                 total: intOf(u.totalTokenCount),
+                ...cachedOf(u.cachedContentTokenCount),
             }
             : null,
         finishReason: strOf(d.candidates?.[0]?.finishReason),

@@ -1,4 +1,4 @@
-import { errMessage, rec } from "./internal/utils";
+import { errMessage, rec } from "./internal/utils.js";
 // CORS block and dead host both surface as an opaque TypeError
 // (whatwg/fetch#1123). no-cors strips Authorization, so this proves reachability
 // ONLY and its opaque response must never be inspected.

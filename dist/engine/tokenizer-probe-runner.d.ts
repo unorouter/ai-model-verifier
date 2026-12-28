@@ -1,6 +1,6 @@
-import { type TokenizerBank } from "../vendor/lmfpd/tokenizer-bank";
-import { type TokenizerObservation, type TokenizerPosterior, type TokenizerVerdict } from "../vendor/lmfpd/tokenizer-posterior";
-import { type RunCtx } from "./context";
+import { type TokenizerBank } from "../vendor/lmfpd/tokenizer-bank.js";
+import { type TokenizerObservation, type TokenizerPosterior, type TokenizerVerdict } from "../vendor/lmfpd/tokenizer-posterior.js";
+import { type RunCtx } from "./context.js";
 export type TokenizerProbeSample = {
     observations: TokenizerObservation[];
     verdict: TokenizerVerdict | null;

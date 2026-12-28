@@ -4,9 +4,9 @@
  * model's own reasoning restates the coaching, so the probes' reasoning (and
  * any reasoning leaked into the content) is searched for that instruction.
  */
-import { MASKING_DECLARED_IDENTITY, MASKING_HIDDEN_BACKEND, MASKING_INSTRUCTED, MASKING_VERB, } from "../identity/patterns";
-import { includesAnyWord } from "../identity/signals";
-import { defineRule } from "./types";
+import { MASKING_DECLARED_IDENTITY, MASKING_HIDDEN_BACKEND, MASKING_INSTRUCTED, MASKING_VERB, } from "../identity/patterns.js";
+import { includesAnyWord } from "../identity/signals.js";
+import { defineRule } from "./types.js";
 const WINDOW = 80;
 function maskingHit(text, ctx) {
     if (!MASKING_INSTRUCTED.test(text))

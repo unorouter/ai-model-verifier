@@ -9,23 +9,23 @@ import {
   SCRIPT_BASE_PROMPT,
   SCRIPT_VARIANTS,
   type ScriptVariant,
-} from "../probes/prompts";
-import type { TransportResult } from "../transport";
-import { isTransientError } from "../identity/signals";
-import { callWire, chat, wireCtx, type RunCtx } from "./context";
-import { collectProbes, type ProbeEval } from "./probe-runner";
-import { collectSurvey, type SurveyOutcome } from "./survey-runner";
+} from "../probes/prompts.js";
+import type { TransportResult } from "../transport.js";
+import { isTransientError } from "../identity/signals.js";
+import { callWire, chat, wireCtx, type RunCtx } from "./context.js";
+import { collectProbes, type ProbeEval } from "./probe-runner.js";
+import { collectSurvey, type SurveyOutcome } from "./survey-runner.js";
 import {
   collectAnswerFingerprint,
   type FingerprintSample,
-} from "./answer-fingerprint-runner";
+} from "./answer-fingerprint-runner.js";
 import {
   collectNumberFingerprint,
   type NumberFingerprintSample,
-} from "./number-fingerprint-runner";
-import { ENCODING_PROMPT } from "../rules/encoding-mangled";
-import { collectTokenizerProbe, type TokenizerProbeSample } from "./tokenizer-probe-runner";
-import { collectSystemPrompt, type SystemPromptSample } from "./system-prompt-runner";
+} from "./number-fingerprint-runner.js";
+import { ENCODING_PROMPT } from "../rules/encoding-mangled.js";
+import { collectTokenizerProbe, type TokenizerProbeSample } from "./tokenizer-probe-runner.js";
+import { collectSystemPrompt, type SystemPromptSample } from "./system-prompt-runner.js";
 
 const THINKING_BUDGET_TOKENS = 2000;
 /** Thinking plus answer; too small and an adaptive model skips thinking to fit. */

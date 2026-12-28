@@ -6,8 +6,6 @@
     "declarationMap": true,
     "sourceMap": true,
     "outDir": "dist",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
     "rootDir": "./src"
   }
 }

@@ -9,5 +9,5 @@
  * recites a remembered one ("you are chatgpt, a large language model trained
  * by openai"), and every hit in 3 weeks was a single run out of 20 to 57.
  */
-export declare const maskContradictionRule: import("./types").Rule<"mask-contradiction", "survey", "note">;
+export declare const maskContradictionRule: import("./types.js").Rule<"mask-contradiction", "survey", "note">;
 //# sourceMappingURL=mask-contradiction.d.ts.map

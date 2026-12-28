@@ -14,9 +14,9 @@
  * vector to the token.
  */
 
-import { PLATFORM_REFUSAL } from "../identity/patterns";
-import { familyResult } from "./tokenizer-family";
-import { defineRule } from "./types";
+import { PLATFORM_REFUSAL } from "../identity/patterns.js";
+import { familyResult } from "./tokenizer-family.js";
+import { defineRule } from "./types.js";
 
 /** Words any real two sentence account uses; a reply with one of them answered. */
 const ANSWERED =

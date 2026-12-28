@@ -1,4 +1,4 @@
-import type { TokenizerBank } from './tokenizer-bank';
+import type { TokenizerBank } from './tokenizer-bank.js';
 /** One answered request. `probe` is null for the baseline, which sends only the wrapper. */
 export interface TokenizerObservation {
     probe: string | null;

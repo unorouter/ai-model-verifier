@@ -8,8 +8,8 @@
  * A note only: no false positive history yet.
  */
 
-import type { SystemPromptSample } from "../engine/system-prompt-runner";
-import { defineRule } from "./types";
+import type { SystemPromptSample } from "../engine/system-prompt-runner.js";
+import { defineRule } from "./types.js";
 
 /** Billed input below which the ~150 token system prompt never reached the model. */
 export const STRIPPED_TOKENS = 40;

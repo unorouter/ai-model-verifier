@@ -1,4 +1,4 @@
-import { errMessage, rec } from "./internal/utils";
+import { errMessage, rec } from "./internal/utils.js";
 
 export type TransportMode = "direct" | "server";
 

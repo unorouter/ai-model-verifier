@@ -14,6 +14,15 @@ export function sleep(ms) {
 export function intOf(v) {
     return typeof v === "number" && Number.isInteger(v) && v >= 0 ? v : null;
 }
+/** A usage cache count as a field to spread, absent when the reply reports none. */
+export function cachedOf(v) {
+    const n = intOf(v);
+    return n === null ? {} : { cached: n };
+}
+export function cacheWriteOf(v) {
+    const n = intOf(v);
+    return n === null ? {} : { cacheWrite: n };
+}
 export function strOf(v) {
     return typeof v === "string" && v !== "" ? v : null;
 }

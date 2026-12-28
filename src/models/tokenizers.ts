@@ -14,12 +14,12 @@
  * the others.
  */
 
-import type { MakerId } from "../makers/table";
+import type { MakerId } from "../makers/table.js";
 import {
   SCRIPT_VARIANT_KEYS,
   SCRIPT_VARIANTS,
   type ScriptVariant,
-} from "../probes/prompts";
+} from "../probes/prompts.js";
 
 export type ScriptVector = Readonly<Record<ScriptVariant, number>>;
 

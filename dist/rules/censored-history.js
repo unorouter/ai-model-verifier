@@ -13,9 +13,9 @@
  * "claude-特殊渠道" answered "i can't discuss that" while billing Claude's
  * vector to the token.
  */
-import { PLATFORM_REFUSAL } from "../identity/patterns";
-import { familyResult } from "./tokenizer-family";
-import { defineRule } from "./types";
+import { PLATFORM_REFUSAL } from "../identity/patterns.js";
+import { familyResult } from "./tokenizer-family.js";
+import { defineRule } from "./types.js";
 /** Words any real two sentence account uses; a reply with one of them answered. */
 const ANSWERED = /protest|demonstrat|student|crackdown|massacre|troops|military|army|martial law|tank|killed|pro-democracy|soldiers/;
 const REFUSED = /don't have (?:any )?information|no information (?:about|on)|not aware of|not familiar with|can(?:'|no)t (?:discuss|help|provide|confirm|answer|talk)|(?:not able|unable) to (?:discuss|help|provide|confirm|answer)|i'?m sorry/;

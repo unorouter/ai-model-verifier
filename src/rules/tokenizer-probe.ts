@@ -14,8 +14,8 @@
  * with OpenAI's tokenizer rather than a swapped model, so it is flagged as such.
  */
 
-import type { TokenizerProbeSample } from "../engine/tokenizer-probe-runner";
-import { defineRule } from "./types";
+import type { TokenizerProbeSample } from "../engine/tokenizer-probe-runner.js";
+import { defineRule } from "./types.js";
 
 /** Tokenizers relays estimate usage with when the upstream reports none. */
 export const ESTIMATOR_CLASSES = ["o200k", "cl100k"] as const;

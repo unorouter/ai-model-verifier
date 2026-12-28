@@ -4,25 +4,25 @@ export {
   globMatches,
   normalizeModelId,
   resolveModelFacts,
-} from "./facts";
+} from "./facts.js";
 export type {
   FactsEntry,
   ModelFacts,
   ThinkingMode,
   TokenizerGeneration,
-} from "./facts";
+} from "./facts.js";
 export {
   CURATED_MODELS,
   makerForModel,
   vendorForRow,
   wireForModel,
-} from "./catalog";
-export { detectSubstitution, modelsMatch } from "./substitution";
-export { detectServedModelMismatch, detectTierMismatch, tierOf } from "./tiers";
+} from "./catalog.js";
+export { detectSubstitution, modelsMatch } from "./substitution.js";
+export { detectServedModelMismatch, detectTierMismatch, tierOf } from "./tiers.js";
 export {
   TOKENIZER_FAMILIES,
   SCRIPT_TOLERANCE,
   matchTokenizerFamilies,
   knowsMaker,
-} from "./tokenizers";
-export type { TokenizerFamily, ScriptVector } from "./tokenizers";
+} from "./tokenizers.js";
+export type { TokenizerFamily, ScriptVector } from "./tokenizers.js";

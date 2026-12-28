@@ -15,9 +15,9 @@ import {
   NEGATED_ASSIGNMENT,
   REPLAY_REFUSAL,
   WRAPPER_PRODUCTS,
-} from "../identity/patterns";
-import { includesAnyWord } from "../identity/signals";
-import { defineRule } from "./types";
+} from "../identity/patterns.js";
+import { includesAnyWord } from "../identity/signals.js";
+import { defineRule } from "./types.js";
 
 export const maskContradictionRule = defineRule({
   id: "mask-contradiction",

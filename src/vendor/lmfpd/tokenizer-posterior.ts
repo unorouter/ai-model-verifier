@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Vendored from https://github.com/Ikaleio/lm-detector/blob/643587185bf9c54b0c94ec6b2bed600f764177ec/shared/tokenizer-posterior.ts
 // MIT License, see ./LICENSE. Do not edit: run scripts/sync-lmfpd.ts.
-import type { TokenizerBank } from './tokenizer-bank'
+import type { TokenizerBank } from './tokenizer-bank.js'
 
 /** One answered request. `probe` is null for the baseline, which sends only the wrapper. */
 export interface TokenizerObservation { probe: string | null; tokens: number; responseModel?: string }

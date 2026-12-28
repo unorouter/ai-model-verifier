@@ -1,5 +1,5 @@
-import type { RunCtx } from "./context";
-import { ask } from "./usage-probe";
+import type { RunCtx } from "./context.js";
+import { ask } from "./usage-probe.js";
 
 /**
  * Cache probe, a billing observation and never an authenticity signal: relays that

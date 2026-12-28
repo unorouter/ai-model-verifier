@@ -13,7 +13,7 @@
  * An exact OpenAI class on a non-OpenAI claim is often a relay counting usage itself
  * with OpenAI's tokenizer rather than a swapped model, so it is flagged as such.
  */
-import { defineRule } from "./types";
+import { defineRule } from "./types.js";
 /** Tokenizers relays estimate usage with when the upstream reports none. */
 export const ESTIMATOR_CLASSES = ["o200k", "cl100k"];
 export function judgeTokenizerProbe(sample) {

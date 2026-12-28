@@ -5,5 +5,5 @@
  * place of the model. Read from every answered probe and survey reply, so it
  * runs with the survey, whose sensitive question is the one that trips filters.
  */
-export declare const fake200Rule: import("./types").Rule<"fake-200", "probes" | "survey", "evidence">;
+export declare const fake200Rule: import("./types.js").Rule<"fake-200", "probes" | "survey", "evidence">;
 //# sourceMappingURL=fake-200.d.ts.map

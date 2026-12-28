@@ -1,12 +1,12 @@
-import { cachedOf, intOf, rec, strOf } from "../internal/utils";
-import { normalizeBaseUrl } from "./base-url";
+import { cachedOf, intOf, rec, strOf } from "../internal/utils.js";
+import { normalizeBaseUrl } from "./base-url.js";
 import {
   defineVendor,
   type ChatRequest,
   type ProbeMeta,
   type ReasoningUsage,
   type WireCtx,
-} from "./types";
+} from "./types.js";
 
 type GeminiResponse = {
   error?: unknown;

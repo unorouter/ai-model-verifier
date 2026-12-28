@@ -38,5 +38,5 @@ export declare function judgeThinkingHonored(usage: {
 } | null, min?: number): ThinkingHonoredResult;
 /** Gemini's own thought signature, on its native wire or passed through an OpenAI-shape relay. */
 export declare function carriesThoughtSignature(data: unknown): boolean;
-export declare const thinkingHonoredRule: import("./types").Rule<"thinking-honored", "askedThinkingReply", "evidence">;
+export declare const thinkingHonoredRule: import("./types.js").Rule<"thinking-honored", "askedThinkingReply", "evidence">;
 //# sourceMappingURL=thinking-honored.d.ts.map

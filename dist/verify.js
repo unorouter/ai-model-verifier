@@ -1,15 +1,18 @@
-import { callWire, resolveChecks } from "./engine/context";
-import { EVIDENCE_ORDER, EvidenceStore } from "./engine/evidence";
-import { runHandshake } from "./engine/handshake";
-import { foldVerdict } from "./engine/verdict";
-import { hostOf } from "./internal/utils";
-import { normalizeModelId, resolveModelFacts, } from "./models/facts";
-import { MAKERS } from "./makers/table";
-import { resolveMaker } from "./makers/resolve";
-import { makeNonce } from "./probes/prompts";
-import { RULES } from "./rules/table";
-import { browserTransport, directTransport } from "./transport";
-import { VENDORS, vendorFor } from "./vendors/table";
+import { callWire, resolveChecks } from "./engine/context.js";
+import { EVIDENCE_ORDER, EvidenceStore } from "./engine/evidence.js";
+import { runHandshake } from "./engine/handshake.js";
+import { collectCacheProbe } from "./engine/cache-probe.js";
+import { collectKnowledgeProbe } from "./engine/knowledge-probe.js";
+import { collectToolShapeProbe } from "./engine/tool-shape-probe.js";
+import { foldVerdict } from "./engine/verdict.js";
+import { hostOf } from "./internal/utils.js";
+import { normalizeModelId, resolveModelFacts, } from "./models/facts.js";
+import { MAKERS } from "./makers/table.js";
+import { resolveMaker } from "./makers/resolve.js";
+import { makeNonce } from "./probes/prompts.js";
+import { RULES } from "./rules/table.js";
+import { browserTransport, directTransport } from "./transport.js";
+import { VENDORS, vendorFor } from "./vendors/table.js";
 const DEFAULT_TIMEOUT_MS = 30_000;
 export const DEFAULT_REGISTRY = {
     vendors: VENDORS,
@@ -200,6 +203,15 @@ export async function runRulesWith(registry, opts) {
 }
 export const verify = (opts) => verifyWith(DEFAULT_REGISTRY, opts);
 export const runRules = (opts) => runRulesWith(DEFAULT_REGISTRY, opts);
+/**
+ * The cache probe on a wire the caller already knows works. A billing observation,
+ * kept out of the rule table: a cache result never says which model answered.
+ */
+export const probeCache = (opts) => collectCacheProbe(buildCtx(DEFAULT_REGISTRY, opts));
+/** Real and invented events, for comparison with reference lanes of the model. Never a verdict. */
+export const probeKnowledge = (opts) => collectKnowledgeProbe(buildCtx(DEFAULT_REGISTRY, opts));
+/** Tool call shape, for comparison with reference lanes of the model. Never a verdict. */
+export const probeToolShape = (opts) => collectToolShapeProbe(buildCtx(DEFAULT_REGISTRY, opts));
 /** One raw request through the run's transport and body extras, for callers with their own probes. */
 export { callWire };
 //# sourceMappingURL=verify.js.map

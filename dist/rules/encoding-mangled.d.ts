@@ -11,5 +11,5 @@
  */
 export declare const ENCODING_PROMPT = "Copy this line back exactly, with nothing else: \uD835\uDCDC\uD835\uDCF8\uD835\uDCF8\uD835\uDCF7 \uD83C\uDF19 \u2728 caf\u00E9, na\u00EFve \u2014 \uD835\uDD11\uD835\uDD26\uD835\uDD24\uD835\uDD25\uD835\uDD31 \u2713";
 export declare function findMojibake(text: string): string | null;
-export declare const encodingMangledRule: import("./types").Rule<"encoding-mangled", "encodingReply", "evidence">;
+export declare const encodingMangledRule: import("./types.js").Rule<"encoding-mangled", "encodingReply", "evidence">;
 //# sourceMappingURL=encoding-mangled.d.ts.map

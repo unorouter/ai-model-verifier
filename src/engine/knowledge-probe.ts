@@ -1,5 +1,5 @@
-import type { RunCtx } from "./context";
-import { ask } from "./usage-probe";
+import type { RunCtx } from "./context.js";
+import { ask } from "./usage-probe.js";
 
 /**
  * Knowledge probe, an observation and never a verdict on its own: it asks about a

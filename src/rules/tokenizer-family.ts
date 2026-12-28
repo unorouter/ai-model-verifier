@@ -27,8 +27,8 @@
  * alone call any good persona prompt genuine.
  */
 
-import type { ScriptVariant } from "../probes/prompts";
-import { isTransientError } from "../identity/signals";
+import type { ScriptVariant } from "../probes/prompts.js";
+import { isTransientError } from "../identity/signals.js";
 import {
   impossibleRuns,
   isCharacterEstimate,
@@ -37,8 +37,8 @@ import {
   matchTokenizerFamilies,
   TOKENIZER_FAMILIES,
   type ScriptVector,
-} from "../models/tokenizers";
-import { defineRule, type RuleCtx } from "./types";
+} from "../models/tokenizers.js";
+import { defineRule, type RuleCtx } from "./types.js";
 
 export type TokenizerFamilyState =
   | "own"
