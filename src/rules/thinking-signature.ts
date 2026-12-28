@@ -1,6 +1,8 @@
 /**
  * Anthropic thinking signature.
  *
+ * Ported from veridrop (AGPL-3.0) `thinking_signature.py`.
+ *
  * Claude attaches a server-generated `signature` to every thinking block. A
  * relay serving some other model cannot produce one, so this is the only
  * evidence here that does not rest on asking the model who it is: identity and

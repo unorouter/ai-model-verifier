@@ -87,6 +87,8 @@ bun run build
 
 The number fingerprint, the tokenizer probe and their reference data come from [Ikaleio/lm-detector](https://github.com/Ikaleio/lm-detector) (MIT).
 
+The token accounting and thinking signature checks are ported from [canarybyte/veridrop](https://github.com/canarybyte/veridrop) (AGPL-3.0).
+
 ## License
 
 [AGPL-3.0-only](./LICENSE)
