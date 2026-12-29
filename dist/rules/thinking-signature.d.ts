@@ -7,7 +7,8 @@
  * signs.
  *
  * Measured 2026-12-29 on 16 Claude models, on Anthropic, Bedrock, Vertex and
- * Azure, through OpenRouter: 497 to 2612 characters, base64 that can carry dots.
+ * Azure: base64 of 400 to 2700 characters. OpenRouter adds its own routing tag
+ * behind a dot, so only the part before it is judged.
  *
  * With `strict` the block is handed back. A relay re-issues that turn to its own
  * backend instead of forwarding it: a real block and one with 308 random bytes

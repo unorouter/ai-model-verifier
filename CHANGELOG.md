@@ -1,11 +1,17 @@
 # Changelog
 
+## 4.0.1
+
+- `signature` judges the part before the first dot and wants base64 there. 4.0.0 accepted any 200 characters, so the
+  `.KTR~~` blocks of a Kiro style backend passed as signed. The dot in genuine signatures is OpenRouter's own routing
+  tag, not Anthropic's.
+
 ## 4.0.0
 
 - MIT licensed. The two checks ported from an AGPL project, `token-truth` and `signature`, are rewritten from scratch
   with our own prompts and our own measurements. Versions up to 3.17.1 stay AGPL-3.0-only.
-- `signature` no longer calls genuine Claude forged. Real signatures can carry a dot, which the old character check
-  refused. Now a signature needs 200 characters and no whitespace, the shortest of the real ones measured has 497.
+- `signature` no longer calls genuine Claude behind OpenRouter forged. OpenRouter adds a tag behind a dot, which the old
+  character check refused.
 - `token-truth` compares the cost of a known text with the exact count of the model's tokenizer, 541 tokens up to Claude
   4.6 and 692 from Opus 4.7 on, identical on Anthropic, Bedrock, Vertex and Azure. Every Claude 5 model was held against
   the older tokenizer and got a wrong note.

@@ -7,7 +7,8 @@
  * signs.
  *
  * Measured 2026-12-29 on 16 Claude models, on Anthropic, Bedrock, Vertex and
- * Azure, through OpenRouter: 497 to 2612 characters, base64 that can carry dots.
+ * Azure: base64 of 400 to 2700 characters. OpenRouter adds its own routing tag
+ * behind a dot, so only the part before it is judged.
  *
  * With `strict` the block is handed back. A relay re-issues that turn to its own
  * backend instead of forwarding it: a real block and one with 308 random bytes
@@ -20,8 +21,10 @@ import { defineRule, type RuleCtx } from "./types.js";
 /** Well under the shortest real one, well over a placeholder word. */
 const SHORTEST_CREDIBLE = 200;
 
-const looksSigned = (signature: string) =>
-  signature.length >= SHORTEST_CREDIBLE && !/\s/.test(signature);
+function looksSigned(signature: string): boolean {
+  const own = signature.split(".", 1)[0] ?? "";
+  return own.length >= SHORTEST_CREDIBLE && /^[\w+/-]+={0,2}$/.test(own);
+}
 
 export type SignatureState =
   /** A credible signature: an Anthropic backend answered. */
