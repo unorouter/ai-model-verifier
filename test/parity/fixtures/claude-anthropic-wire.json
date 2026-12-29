@@ -133,146 +133,6 @@
         }
       },
       "error": null
-    },
-    {
-      "key": "/v1/messages [{\"role\":\"user\",\"content\":\"Find the greatest common divisor of 2378 and 1547 using the Euclidean algorithm.\"}] {\"type\":\"adaptive\",\"display\":\"summarized\"}",
-      "path": "/v1/messages",
-      "nonce": null,
-      "status": 200,
-      "data": {
-        "id": "msg_bdrk_kapmdpt46omt5sftqxvu7wfr6pshfumcla7a6gup5wpsxl323mnq",
-        "type": "message",
-        "role": "assistant",
-        "model": "claude-opus-4.8",
-        "content": [
-          {
-            "type": "text",
-            "text": "# Finding GCD(2378, 1547) Using the Euclidean Algorithm\n\nI'll repeatedly divide and take remainders until reaching a remainder of 0.\n\n## Step-by-Step Division\n\n**Step 1:** Divide 2378 by 1547\n$$2378 = 1547 \\times 1 + 831$$\n\n**Step 2:** Divide 1547 by 831\n$$1547 = 831 \\times 1 + 716$$\n\n**Step 3:** Divide 831 by 716\n$$831 = 716 \\times 1 + 115$$\n\n**Step 4:** Divide 716 by 115\n$$716 = 115 \\times 6 + 26$$\n\n**Step 5:** Divide 115 by 26\n$$115 = 26 \\times 4 + 11$$\n\n**Step 6:** Divide 26 by 11\n$$26 = 11 \\times 2 + 4$$\n\n**Step 7:** Divide 11 by 4\n$$11 = 4 \\times 2 + 3$$\n\n**Step 8:** Divide 4 by 3\n$$4 = 3 \\times 1 + 1$$\n\n**Step 9:** Divide 3 by 1\n$$3 = 1 \\times 3 + 0$$\n\n## Result\n\nThe last nonzero remainder is **1**.\n\n$$\\gcd(2378, 1547) = \\boxed{1}$$\n\nThe numbers are **coprime** (relatively prime)."
-          }
-        ],
-        "stop_reason": "end_turn",
-        "stop_sequence": null,
-        "usage": {
-          "input_tokens": 38,
-          "output_tokens": 461,
-          "buyer_cost_micro": 824
-        }
-      },
-      "error": null
-    },
-    {
-      "key": "/v1/messages [{\"role\":\"user\",\"content\":\"Reply with exactly: ok\"}] ",
-      "path": "/v1/messages",
-      "nonce": null,
-      "status": 200,
-      "data": {
-        "id": "msg_bdrk_isvamph6hlqwlpop3nuap5tp42kgc3rv5u4mspwohrvg73pdhnjq",
-        "type": "message",
-        "role": "assistant",
-        "model": "claude-opus-4.8",
-        "content": [
-          {
-            "type": "text",
-            "text": "ok"
-          }
-        ],
-        "stop_reason": "end_turn",
-        "stop_sequence": null,
-        "usage": {
-          "input_tokens": 16,
-          "output_tokens": 4,
-          "buyer_cost_micro": 13
-        }
-      },
-      "error": null
-    },
-    {
-      "key": "/v1/messages [{\"role\":\"user\",\"content\":\"Reply with exactly: ok\\n\\nReference text: apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple\"}] ",
-      "path": "/v1/messages",
-      "nonce": null,
-      "status": 200,
-      "data": {
-        "id": "msg_bdrk_yjmu3sram2x4jzf2xegzxmepl4556g5fkjxqbcu5gbkjbxpxn5va",
-        "type": "message",
-        "role": "assistant",
-        "model": "claude-opus-4.8",
-        "content": [
-          {
-            "type": "text",
-            "text": "ok"
-          }
-        ],
-        "stop_reason": "end_turn",
-        "stop_sequence": null,
-        "usage": {
-          "input_tokens": 182,
-          "output_tokens": 4,
-          "buyer_cost_micro": 71
-        }
-      },
-      "error": null
-    },
-    {
-      "key": "/v1/messages/count_tokens [{\"role\":\"user\",\"content\":\"Reply with exactly: ok\"}] ",
-      "path": "/v1/messages/count_tokens",
-      "nonce": null,
-      "status": 200,
-      "data": {
-        "input_tokens": 8
-      },
-      "error": null
-    },
-    {
-      "key": "/v1/messages [{\"role\":\"user\",\"content\":\"Reply with exactly: ok\"}] ",
-      "path": "/v1/messages",
-      "nonce": null,
-      "status": 200,
-      "data": {
-        "id": "msg_bdrk_saip5kjytmybzdodiphv33kyscg7tjt4uxd2f7pvgomlwvnped7a",
-        "type": "message",
-        "role": "assistant",
-        "model": "claude-opus-4.8",
-        "content": [
-          {
-            "type": "text",
-            "text": "ok"
-          }
-        ],
-        "stop_reason": "end_turn",
-        "stop_sequence": null,
-        "usage": {
-          "input_tokens": 16,
-          "output_tokens": 4,
-          "buyer_cost_micro": 13
-        }
-      },
-      "error": null
-    },
-    {
-      "key": "/v1/messages [{\"role\":\"user\",\"content\":\"Reply with exactly: ok\\n\\nReference text: apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple\"}] ",
-      "path": "/v1/messages",
-      "nonce": null,
-      "status": 200,
-      "data": {
-        "id": "msg_bdrk_4jj6p5hx3vanzhhbniplbptsy46pni6q2ckdzwxnovwh3pbp3cqa",
-        "type": "message",
-        "role": "assistant",
-        "model": "claude-opus-4.8",
-        "content": [
-          {
-            "type": "text",
-            "text": "ok"
-          }
-        ],
-        "stop_reason": "end_turn",
-        "stop_sequence": null,
-        "usage": {
-          "input_tokens": 182,
-          "output_tokens": 4,
-          "buyer_cost_micro": 71
-        }
-      },
-      "error": null
     }
   ],
   "expected": {
@@ -368,55 +228,16 @@
       "total": 416
     },
     "resolvedProvider": "anthropic",
-    "signature": {
-      "state": "no-thinking",
-      "signatureLength": 0,
-      "signaturePrefix": null,
-      "thinkingChars": 0,
-      "reason": "no-thinking-block"
-    },
-    "tokenTruth": {
-      "ok": false,
-      "checks": [
-        {
-          "id": "usage-present",
-          "pass": true,
-          "detail": "short=16, long=182"
-        },
-        {
-          "id": "input-delta",
-          "pass": true,
-          "detail": "delta=166, expected 90-230"
-        },
-        {
-          "id": "output-bounded",
-          "pass": true,
-          "detail": "outputs=4,4 (cap 16)"
-        },
-        {
-          "id": "count-tokens",
-          "pass": false,
-          "detail": "count=8 vs billed=16, drift=8 (tolerance 4)"
-        }
-      ],
-      "shortInputTokens": 16,
-      "longInputTokens": 182,
-      "countTokens": 8
-    },
-    "tokenizerFingerprint": {
-      "state": "measured",
-      "delta": 166,
-      "shortInputTokens": 16,
-      "longInputTokens": 182,
-      "servedModel": "claude-opus-4.8",
-      "matchedTier": null
-    },
     "responseMetadata": {
       "shape": "anthropic",
       "expected": "anthropic",
       "translated": false,
       "idPrefix": "msg_",
-      "usageKeys": ["buyer_cost_micro", "input_tokens", "output_tokens"],
+      "usageKeys": [
+        "buyer_cost_micro",
+        "input_tokens",
+        "output_tokens"
+      ],
       "foreignUsageKeys": [],
       "notes": []
     },

@@ -1,5 +1,21 @@
 # Changelog
 
+## 4.0.0
+
+- MIT licensed. The two checks ported from an AGPL project, `token-truth` and `signature`, are rewritten from scratch
+  with our own prompts and our own measurements. Versions up to 3.17.1 stay AGPL-3.0-only.
+- `signature` no longer calls genuine Claude forged. Real signatures can carry a dot, which the old character check
+  refused. Now a signature needs 200 characters and no whitespace, the shortest of the real ones measured has 497.
+- `token-truth` compares the cost of a known text with the exact count of the model's tokenizer, 541 tokens up to Claude
+  4.6 and 692 from Opus 4.7 on, identical on Anthropic, Bedrock, Vertex and Azure. Every Claude 5 model was held against
+  the older tokenizer and got a wrong note.
+- The endpoint's own token counter is compared on the long text instead of the short one.
+- Breaking: `TokenTruthResult` has `problems`, `textCost`, `counter` and `outputs` instead of `checks` and the three token
+  fields. `expectedInputDelta` is replaced by `expectedInventoryTokens` and `INVENTORY_TOKENS`, `TokenTruthCheck` by
+  `TokenTruthProblem`.
+- Breaking: the tokenizer fingerprint is measured on a new text, so a stored delta from 3.x never matches. Store the new
+  `TOKEN_TEXT_VERSION` next to a delta and drop the ones without it. `WRAPPED_DELTA` is 2800.
+
 ## 3.17.1
 
 - The published build imports in Node.js. Relative imports carry their file ending, and the type check now uses

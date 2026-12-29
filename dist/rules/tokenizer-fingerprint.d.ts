@@ -11,21 +11,21 @@
  *
  * What it is NOT good for: naming the tier from the number alone. Opus 4.6,
  * Sonnet 4.6 and Haiku 4.5 share one tokenizer, so they bill the same delta on
- * the same path, and relays count differently from each other (77, 90, 134,
- * 160, 211 and 609 were all seen for one text on lanes echoing one model name)
+ * the same path, and relays count differently from each other (up to four times
+ * the genuine count was seen for one text on lanes echoing one model name)
  * or invent usage outright. A signature table therefore ships EMPTY: only a
  * caller who has calibrated a table on a specific endpoint family should pass
  * one, and even then only between-model differences on the same endpoint are
  * evidence.
  *
  * One number is evidence on its own: a delta no Claude tokenizer produces.
- * The fixed text bills 84 to 241 on genuine Claude and up to 609 on relays
- * that count oddly, while lanes wrapping the model in a hidden prompt or
- * inventing usage measured 3192 to 40492. `WRAPPED_DELTA` sits between.
+ * The inventory text bills 541 or 692 on genuine Claude, and `WRAPPED_DELTA`
+ * stays above four times that, while lanes wrapping the model in a hidden prompt
+ * or inventing usage measured 3192 to 40492 on a far shorter text.
  */
 export type TierSignatures = Readonly<Record<string, readonly number[]>>;
 /** Above this the delta is no Claude tokenizer's count of the fixed text. */
-export declare const WRAPPED_DELTA = 1000;
+export declare const WRAPPED_DELTA = 2800;
 /** Empty on purpose; see the module note. Pass your own calibration. */
 export declare const DEFAULT_TIER_SIGNATURES: TierSignatures;
 export type TokenizerFingerprintState = "measured" | "unmeasured";

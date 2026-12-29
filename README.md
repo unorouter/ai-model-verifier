@@ -7,7 +7,7 @@
 [![npm](https://img.shields.io/npm/v/ai-model-verifier?logo=npm&color=cb3837)](https://www.npmjs.com/package/ai-model-verifier)
 [![Tester](https://img.shields.io/badge/Web-unorouter.com-0ea5e9)](https://unorouter.com/ai-api-model-tester)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-22c55e)](./package.json)
-[![License](https://img.shields.io/badge/license-AGPL--3.0-6366f1)](./LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-6366f1)](./LICENSE)
 
 </div>
 
@@ -63,7 +63,7 @@ for (const f of run.findings) console.log(f.rule, f.severity, f.reason);
 | Disguise | `masked-identity`, `foreign-self-reference`, `covert-persona`, `reasoning-style`, `mask-contradiction`, `wrapper-leak`, `coding-tool`, `system-prompt` |
 | Fingerprints | `number-fingerprint`, `tokenizer-probe`, `tokenizer-family`, `tokenizer-fingerprint`, `answer-fingerprint` |
 | Thinking | `thinking-floor`, `thinking-honored`, `signature`, `think-leak` |
-| Billing | `token-truth`, `usage-present`, `count-tokens`, `input-delta`, `output-bounded` |
+| Billing | `token-truth` (`text-cost`, `counter-disagrees`, `output-cap`) |
 | Fake replies | `fake-200`, `encoding-mangled`, `censored-history`, `mux`, `scam`, `cjk-leak` |
 | Record only | `envelope`, `throughput`, `survey` |
 
@@ -87,8 +87,8 @@ bun run build
 
 The number fingerprint, the tokenizer probe and their reference data come from [Ikaleio/lm-detector](https://github.com/Ikaleio/lm-detector) (MIT).
 
-The token accounting and thinking signature checks are ported from [canarybyte/veridrop](https://github.com/canarybyte/veridrop) (AGPL-3.0).
+Up to 3.17.1 the token accounting and thinking signature checks were ported from [canarybyte/veridrop](https://github.com/canarybyte/veridrop), prior work worth a look. 4.0.0 replaced both with our own.
 
 ## License
 
-[AGPL-3.0-only](./LICENSE)
+[MIT](./LICENSE) from 4.0.0 on. Versions up to 3.17.1 stay AGPL-3.0-only.

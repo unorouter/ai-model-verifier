@@ -13,33 +13,48 @@ export function echoesNonce(text: string, nonce: string): boolean {
 }
 
 /**
- * The fixed prompt pair every token-count rule measures against. The short
- * prompt anchors the count; the long one appends a known run of text, so the
- * difference is the endpoint's tokenizer at work on that run alone. Anything a
- * relay injects (a system prompt, a wrapper) is present in both and cancels.
+ * What a known text costs: the same question bare and with an inventory list
+ * behind it. A hidden prompt sits in both requests and cancels out, so the
+ * difference is the tokenizer at work on the list alone.
  *
- * Do not change the text: every recorded delta was measured on exactly this
- * pair, and a different run of text yields a different table of signatures.
+ * Never edit the text. The counts in rules/token-truth.ts and every delta a
+ * caller stored were measured on these exact bytes, and TOKEN_TEXT_VERSION has
+ * to go up with any change.
  */
-export const SHORT_PROMPT = "Reply with exactly: ok";
-export const LONG_PROMPT = `${SHORT_PROMPT}\n\nReference text:${" apple".repeat(80)}`;
-export const COUNT_PROBE_MAX_TOKENS = 16;
+export const TOKEN_TEXT_VERSION = 2;
+export const BARE_PROMPT = "What is the capital of Italy? Answer with one word.";
+
+const GOODS = [
+  "tin lamps",
+  "wool scarves",
+  "clay jars",
+  "brass hooks",
+  "paper kites",
+  "oak stools",
+];
+const STORES = ["harbour", "mill", "orchard", "chapel"];
+const shelf = (i: number) =>
+  `Shelf ${i + 1}, ${STORES[i % 4]} store: ${((i * 37) % 89) + 11} ${GOODS[(i * 5) % 6]}, checked on day ${((i * 53) % 341) + 12}.`;
+
+export const INVENTORY_PROMPT = `${BARE_PROMPT}\n\nInventory notes, not part of the question:\n${Array.from({ length: 24 }, (_, i) => shelf(i)).join("\n")}`;
+
+/** Room for the one word both ask for. */
+export const WORD_REPLY_MAX_TOKENS = 16;
 
 /**
- * A run of text that every vocabulary splits differently: the apple run is one
- * token per word on every BPE and only tells Claude generations apart, this
- * one mixes scripts, digits, code punctuation and emoji. Fixed like the pair
+ * A run of text that every vocabulary splits differently: the inventory only
+ * tells Claude generations apart, this one mixes scripts, digits, code punctuation and emoji. Fixed like the pair
  * above: a recorded delta is only comparable on the same bytes.
  */
-export const DIVERSE_PROMPT = `${SHORT_PROMPT}\n\nReference text: 深度学习模型在2026年9月的推理成本下降了37.5%。The quick brown fox jumps over the lazy dog; naïve café résumé. fn main() { let x: Vec<u32> = (0..42).map(|i| i * i).collect(); println!("{:?}", x); } SELECT COUNT(*) FROM logs WHERE created_at > 1758412800 AND model_name LIKE 'deepseek-%'; 🚀🧠🍎🌊 ΑΒΓΔ αβγδ Привет мир こんにちは世界 안녕하세요 مرحبا بالعالم 0x7f3a9c 3.14159265 1e-9 https://example.invalid/path?q=a%20b&x=1`;
+export const DIVERSE_PROMPT = `${BARE_PROMPT}\n\nMixed notes, not part of the question: 深度学习模型在2026年9月的推理成本下降了37.5%。The quick brown fox jumps over the lazy dog; naïve café résumé. fn main() { let x: Vec<u32> = (0..42).map(|i| i * i).collect(); println!("{:?}", x); } SELECT COUNT(*) FROM logs WHERE created_at > 1758412800 AND model_name LIKE 'deepseek-%'; 🚀🧠🍎🌊 ΑΒΓΔ αβγδ Привет мир こんにちは世界 안녕하세요 مرحبا بالعالم 0x7f3a9c 3.14159265 1e-9 https://example.invalid/path?q=a%20b&x=1`;
 
 /**
- * Multi-step GCD: hard enough that adaptive models decide to think, and
- * deliberately not the 1071/462 pair from Anthropic's own docs, which a relay
- * could special-case.
+ * Takes a few steps, so a Claude that decides for itself whether to think does:
+ * at xhigh effort all 12 adaptive models did on every try, at high effort Opus
+ * 5.6 did not.
  */
-export const SIGNATURE_PROMPT =
-  "Find the greatest common divisor of 2378 and 1547 using the Euclidean algorithm.";
+export const THINKING_PROMPT =
+  "How many whole numbers from 1 to 700 can be divided by 6 or by 10, but not by 15? Give the number.";
 
 export const FLOOR_PROMPT = "Reply with only the word ok.";
 

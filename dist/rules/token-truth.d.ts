@@ -1,34 +1,42 @@
 /**
- * Token accounting.
+ * Are the billed token counts true.
  *
- * The signature answers "is this really Claude". This answers a different
- * question the signature cannot: "are the numbers you are billing me true". A
- * relay can forward genuine Claude and still inflate `input_tokens` on every
- * call, and nothing in an identity probe would notice.
+ * A relay can pass on the real model and still pad every bill, and no identity
+ * probe notices. Three independent readings catch it: a known text has to cost
+ * what the maker's tokenizer makes of it, the endpoint's own counter has to
+ * agree with its bill, and no reply can bill more output than it was allowed.
  *
- * Ported from veridrop (AGPL-3.0) `token_usage.py` / `integrity.py`, whose
- * tolerances were calibrated against the official API. Do not tighten them
- * without re-measuring: the loose-looking bounds exist because real Anthropic
- * responses sat near them.
+ * Measured 2026-12-29 on 15 Claude models served by Anthropic, two of them also
+ * on Bedrock, Vertex and Azure: the inventory text cost the same to the token on
+ * every host and repeat.
  */
-import type { ModelFacts } from "../models/facts.js";
-export type TokenTruthCheck = {
-    id: "usage-present" | "input-delta" | "output-bounded" | "count-tokens";
-    pass: boolean;
-    detail: string;
-};
+import type { ModelFacts, TokenizerGeneration } from "../models/facts.js";
+/** What the inventory text costs. Up to 4.6 one tokenizer, from 4.7 on another. */
+export declare const INVENTORY_TOKENS: Readonly<Record<TokenizerGeneration, number>>;
+export type TokenTruthProblem = 
+/** The known text cost more or less than the tokenizer makes of it. */
+"text-cost"
+/** The endpoint's own counter and its bill disagree. */
+ | "counter-disagrees"
+/** A reply billed no output, or more than the request allowed. */
+ | "output-cap";
 export type TokenTruthResult = {
-    /** null when nothing could be measured (endpoint refused every probe). */
+    /** null when the endpoint gave nothing to measure. */
     ok: boolean | null;
-    checks: TokenTruthCheck[];
-    shortInputTokens: number | null;
-    longInputTokens: number | null;
-    countTokens: number | null;
+    problems: TokenTruthProblem[];
+    /** Billed cost of the known text, and what the model's tokenizer makes of it. */
+    textCost: {
+        billed: number;
+        expected: number | null;
+    } | null;
+    /** The long request as billed and as the endpoint's counter prices it. */
+    counter: {
+        billed: number;
+        counted: number;
+    } | null;
+    outputs: number[];
     reason?: string;
 };
-export declare const expectedInputDelta: (facts: ModelFacts<string>) => {
-    min: number;
-    max: number;
-};
+export declare const expectedInventoryTokens: (facts: ModelFacts<string>) => number | null;
 export declare const tokenTruthRule: import("./types.js").Rule<"token-truth", "countTokens" | "fixedText", "note">;
 //# sourceMappingURL=token-truth.d.ts.map

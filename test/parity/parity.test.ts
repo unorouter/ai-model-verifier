@@ -25,10 +25,7 @@ type OldResult = {
   resolvedProvider: string;
   probesPassed: number;
   connectivityError: string | null;
-  signature?: { state: string };
-  tokenTruth?: { checks: unknown; ok: boolean | null };
   thinkingFloor?: { state: string };
-  tokenizerFingerprint?: { delta: number | null; state: string };
   responseMetadata?: { notes: string[] };
   throughput?: { tokensPerSecond: number } | null;
 };
@@ -120,23 +117,9 @@ describe("parity with 1.4.1 recordings", () => {
           expect(result.reasons).toEqual(old.reasons);
       }
 
-      expect(result.signature?.state).toBe(old.signature?.state);
-      expect(result.tokenTruth?.ok).toBe(old.tokenTruth?.ok);
-      expect(result.tokenTruth?.checks).toEqual(old.tokenTruth?.checks);
       expect(result.thinkingFloor?.state).toBe(old.thinkingFloor?.state);
-      // 3.4 measures the tokenizer on every maker; a recording made when only
-      // Claude was measured has no fixed text for the others, so the rule
-      // reports unmeasured there.
-      if (old.tokenizerFingerprint) {
-        expect(result.tokenizerFingerprint?.state).toBe(
-          old.tokenizerFingerprint.state,
-        );
-        expect(result.tokenizerFingerprint?.delta).toBe(
-          old.tokenizerFingerprint.delta,
-        );
-      } else {
-        expect(result.tokenizerFingerprint?.state).toBe("unmeasured");
-      }
+      // 4.0 asks its own texts, which 1.4.1 never recorded.
+      expect(result.tokenizerFingerprint?.state).toBe("unmeasured");
       expect(result.responseMetadata?.notes).toEqual(
         old.responseMetadata?.notes,
       );

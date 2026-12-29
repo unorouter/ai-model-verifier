@@ -1,62 +1,59 @@
 /**
- * Anthropic thinking signature.
+ * Is a Claude thinking block signed.
  *
- * Ported from veridrop (AGPL-3.0) `thinking_signature.py`.
+ * Anthropic signs the thinking it returns. Another model behind the name has
+ * nothing to sign with, so a signature is evidence that does not depend on what
+ * the model says about itself. It never says which Claude answered: every tier
+ * signs.
  *
- * Claude attaches a server-generated `signature` to every thinking block. A
- * relay serving some other model cannot produce one, so this is the only
- * evidence here that does not rest on asking the model who it is: identity and
- * behaviour probes can be coached with a system prompt, a signature cannot.
+ * Measured 2026-12-29 on 16 Claude models, on Anthropic, Bedrock, Vertex and
+ * Azure, through OpenRouter: 497 to 2612 characters, base64 that can carry dots.
  *
- * What it does NOT prove: which tier answered. Sonnet returns a perfectly valid
- * signature when sold as Opus, so a pass here still needs the tier checks.
- *
- * The `strict` replay (hand the block back so the vendor re-validates it) was
- * built and measured: it does not work through a relay. A genuine block and the
- * same block with 308 bytes of random base64 in place of the signature both
- * came back 200 from two live upstreams, because a relay re-issues the turn to
- * its own backend rather than passing our block through. It stays off by
- * default and only tells you the endpoint accepts a thinking block.
+ * With `strict` the block is handed back. A relay re-issues that turn to its own
+ * backend instead of forwarding it: a real block and one with 308 random bytes
+ * for a signature both came back 200 from two live upstreams. So only a refusal
+ * means something.
  */
 import { defineRule } from "./types.js";
-/** Real signatures run to hundreds of chars; this only rejects a stub. */
-const SIGNATURE_MIN_LEN = 50;
-const SIGNATURE_CHARSET = /^[A-Za-z0-9+/=_-]+$/;
-async function signatureResult(ctx) {
-    const empty = { signatureLength: 0, signaturePrefix: null, thinkingChars: 0 };
+/** Well under the shortest real one, well over a placeholder word. */
+const SHORTEST_CREDIBLE = 200;
+const looksSigned = (signature) => signature.length >= SHORTEST_CREDIBLE && !/\s/.test(signature);
+async function readSignature(ctx) {
+    const without = (state, reason) => ({
+        state,
+        signatureLength: 0,
+        signaturePrefix: null,
+        thinkingChars: 0,
+        reason,
+    });
     const reply = await ctx.evidence("thinkingReply");
     if (!reply)
-        return { state: "skipped", ...empty, reason: "model-has-no-thinking-mode" };
-    const res = reply.res;
-    if (res.status === null || res.status >= 400)
-        return {
-            state: "skipped",
-            ...empty,
-            reason: `probe-failed:${res.status ?? "network"}`,
-        };
-    const found = ctx.wire.read.thinkingBlock?.(res.data) ?? null;
-    if (!found)
-        return { state: "no-thinking", ...empty, reason: "no-thinking-block" };
-    const sig = found.signature;
-    const base = {
-        signatureLength: sig.length,
-        signaturePrefix: sig ? sig.slice(0, 32) : null,
-        thinkingChars: found.chars,
+        return without("skipped", "model-has-no-thinking-mode");
+    const status = reply.res.status;
+    if (status === null || status >= 400)
+        return without("skipped", `probe-failed:${status ?? "network"}`);
+    const thought = ctx.wire.read.thinkingBlock?.(reply.res.data);
+    if (!thought)
+        return without("no-thinking", "no-thinking-block");
+    const facts = {
+        signatureLength: thought.signature.length,
+        signaturePrefix: thought.signature.slice(0, 32) || null,
+        thinkingChars: thought.chars,
     };
-    if (!sig)
-        return { state: "unsigned", ...base, reason: "no-signature-field" };
-    if (sig.length < SIGNATURE_MIN_LEN || !SIGNATURE_CHARSET.test(sig))
-        return { state: "forged", ...base, reason: "signature-not-a-signature" };
+    if (!thought.signature)
+        return { state: "unsigned", ...facts, reason: "no-signature-field" };
+    if (!looksSigned(thought.signature))
+        return { state: "forged", ...facts, reason: "signature-not-a-signature" };
     if (reply.replayAccepted === undefined)
-        return { state: "signed", ...base };
-    // A rejection is real evidence (the endpoint checked and refused); an
-    // acceptance is not, so it never upgrades the state on its own.
-    return {
-        state: reply.replayAccepted ? "signed" : "unsigned",
-        ...base,
-        replayVerified: reply.replayAccepted,
-        ...(reply.replayAccepted ? {} : { reason: "signature-rejected-on-replay" }),
-    };
+        return { state: "signed", ...facts };
+    return reply.replayAccepted
+        ? { state: "signed", ...facts, replayVerified: true }
+        : {
+            state: "unsigned",
+            ...facts,
+            replayVerified: false,
+            reason: "signature-rejected-on-replay",
+        };
 }
 export const signatureRule = defineRule({
     id: "signature",
@@ -65,16 +62,16 @@ export const signatureRule = defineRule({
     check: "signature",
     applies: (ctx) => ctx.wire.read.thinkingBlock !== undefined,
     judge: async (ctx) => {
-        const r = await signatureResult(ctx);
+        const r = await readSignature(ctx);
         if (r.state === "forged")
             return {
                 severity: "suspect",
                 reason: `signature: the thinking block is signed "${r.signaturePrefix}", which no Anthropic backend issues`,
             };
-        return r.state === "no-thinking"
-            ? { severity: "note", reason: `signature: ${r.reason}` }
-            : null;
+        if (r.state === "no-thinking")
+            return { severity: "note", reason: `signature: ${r.reason}` };
+        return null;
     },
-    report: async (ctx) => ({ signature: await signatureResult(ctx) }),
+    report: async (ctx) => ({ signature: await readSignature(ctx) }),
 });
 //# sourceMappingURL=thinking-signature.js.map

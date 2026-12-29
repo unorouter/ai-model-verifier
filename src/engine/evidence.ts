@@ -1,11 +1,11 @@
 import {
-  COUNT_PROBE_MAX_TOKENS,
+  BARE_PROMPT,
   DIVERSE_PROMPT,
   ASKED_THINKING_PROMPT,
   FLOOR_PROMPT,
-  LONG_PROMPT,
-  SHORT_PROMPT,
-  SIGNATURE_PROMPT,
+  INVENTORY_PROMPT,
+  THINKING_PROMPT,
+  WORD_REPLY_MAX_TOKENS,
   SCRIPT_BASE_PROMPT,
   SCRIPT_VARIANTS,
   type ScriptVariant,
@@ -27,9 +27,10 @@ import { ENCODING_PROMPT } from "../rules/encoding-mangled.js";
 import { collectTokenizerProbe, type TokenizerProbeSample } from "./tokenizer-probe-runner.js";
 import { collectSystemPrompt, type SystemPromptSample } from "./system-prompt-runner.js";
 
-const THINKING_BUDGET_TOKENS = 2000;
-/** Thinking plus answer; too small and an adaptive model skips thinking to fit. */
-const SIGNATURE_MAX_TOKENS = 16000;
+/** The least the Messages API takes. */
+const THINKING_BUDGET_TOKENS = 1024;
+/** Thought and answer together; the longest of 28 genuine replies billed 1207. */
+const THINKING_MAX_TOKENS = 6000;
 /** Room for the thoughts plus the word; too small truncates thinking and reads as a fake. */
 const FLOOR_MAX_TOKENS = 2048;
 
@@ -73,7 +74,7 @@ export type EvidenceBag = {
   fixedText: FixedTextEvidence;
   /** The anchor and the four script runs the tokenizer family is read from. */
   scriptTokens: ScriptTokensEvidence;
-  /** null when the wire has no count endpoint or the short reply had no usage. */
+  /** null when the wire has no count endpoint or the long reply had no usage. */
   countTokens: TransportResult | null;
   /** null when the model has no thinking mode to ask for. */
   thinkingReply: ThinkingReplyEvidence;
@@ -109,12 +110,12 @@ const ok = (r: TransportResult) => r.status !== null && r.status < 400;
 async function collectFixedText(ctx: RunCtx): Promise<FixedTextEvidence> {
   const ask = (prompt: string) =>
     chat(ctx, {
-      maxTokens: COUNT_PROBE_MAX_TOKENS,
+      maxTokens: WORD_REPLY_MAX_TOKENS,
       messages: [{ role: "user", content: prompt }],
     });
   const [short, long, diverse] = await Promise.all([
-    ask(SHORT_PROMPT),
-    ask(LONG_PROMPT),
+    ask(BARE_PROMPT),
+    ask(INVENTORY_PROMPT),
     ask(DIVERSE_PROMPT),
   ]);
   return { short, long, diverse };
@@ -133,7 +134,7 @@ async function collectScriptTokens(ctx: RunCtx): Promise<ScriptTokensEvidence> {
   const ask = async (prompt: string) => {
     const send = () =>
       chat(ctx, {
-        maxTokens: COUNT_PROBE_MAX_TOKENS,
+        maxTokens: WORD_REPLY_MAX_TOKENS,
         messages: [{ role: "user", content: prompt }],
       });
     let res = await send();
@@ -170,15 +171,15 @@ async function collectCountTokens(
 ): Promise<TransportResult | null> {
   const count = ctx.wire.ops.countTokens;
   if (!count) return null;
-  const { short } = await store.get("fixedText");
-  if (!ok(short) || ctx.wire.read.meta(short.data).usage?.prompt == null)
+  const { long } = await store.get("fixedText");
+  if (!ok(long) || ctx.wire.read.meta(long.data).usage?.prompt == null)
     return null;
   return callWire(
     ctx,
     count(
       {
         model: ctx.model,
-        messages: [{ role: "user", content: SHORT_PROMPT }],
+        messages: [{ role: "user", content: INVENTORY_PROMPT }],
       },
       wireCtx(ctx),
     ),
@@ -190,11 +191,9 @@ async function collectThinkingReply(
 ): Promise<ThinkingReplyEvidence> {
   const kind = ctx.facts.thinking;
   if (kind === "none") return null;
-  const messages = [{ role: "user" as const, content: SIGNATURE_PROMPT }];
-  // Non-streaming on purpose: streaming an adaptive model silently drops the
-  // thinking block, so a real Claude would look unsigned.
+  const messages = [{ role: "user" as const, content: THINKING_PROMPT }];
   const res = await chat(ctx, {
-    maxTokens: SIGNATURE_MAX_TOKENS,
+    maxTokens: THINKING_MAX_TOKENS,
     messages,
     thinking: { kind, budgetTokens: THINKING_BUDGET_TOKENS },
   });

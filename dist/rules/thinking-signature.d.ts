@@ -1,49 +1,40 @@
 /**
- * Anthropic thinking signature.
+ * Is a Claude thinking block signed.
  *
- * Ported from veridrop (AGPL-3.0) `thinking_signature.py`.
+ * Anthropic signs the thinking it returns. Another model behind the name has
+ * nothing to sign with, so a signature is evidence that does not depend on what
+ * the model says about itself. It never says which Claude answered: every tier
+ * signs.
  *
- * Claude attaches a server-generated `signature` to every thinking block. A
- * relay serving some other model cannot produce one, so this is the only
- * evidence here that does not rest on asking the model who it is: identity and
- * behaviour probes can be coached with a system prompt, a signature cannot.
+ * Measured 2026-12-29 on 16 Claude models, on Anthropic, Bedrock, Vertex and
+ * Azure, through OpenRouter: 497 to 2612 characters, base64 that can carry dots.
  *
- * What it does NOT prove: which tier answered. Sonnet returns a perfectly valid
- * signature when sold as Opus, so a pass here still needs the tier checks.
- *
- * The `strict` replay (hand the block back so the vendor re-validates it) was
- * built and measured: it does not work through a relay. A genuine block and the
- * same block with 308 bytes of random base64 in place of the signature both
- * came back 200 from two live upstreams, because a relay re-issues the turn to
- * its own backend rather than passing our block through. It stays off by
- * default and only tells you the endpoint accepts a thinking block.
+ * With `strict` the block is handed back. A relay re-issues that turn to its own
+ * backend instead of forwarding it: a real block and one with 308 random bytes
+ * for a signature both came back 200 from two live upstreams. So only a refusal
+ * means something.
  */
 export type SignatureState = 
-/** Signed thinking block: a genuine Anthropic path answered. */
+/** A credible signature: an Anthropic backend answered. */
 "signed"
 /**
- * Thought, but no signature. Expected when the lane crosses an
- * OpenAI-shaped hop, which has no field to carry one, so this is
- * unprovable rather than fake. Never a hard fail on its own.
+ * It thought but nothing is signed. Normal behind an OpenAI shaped hop, which
+ * has no field for a signature, so this is unprovable and not fake.
  */
  | "unsigned"
-/** Thinking was requested and no block came back at all. */
+/** Thinking was asked for and none came back. */
  | "no-thinking"
-/**
- * A signature field that holds no signature ("dummysig"): something
- * invented the block, since the Messages wire passes real ones through and
- * an OpenAI hop leaves the field out entirely.
- */
+/** The signature field holds something no Anthropic backend writes ("dummysig"). */
  | "forged"
-/** Model or endpoint cannot be asked; carries no evidence either way. */
+/** The model or endpoint could not be asked. */
  | "skipped";
 export type SignatureResult = {
     state: SignatureState;
     signatureLength: number;
-    /** First 32 chars, for the report; never the whole signature. */
+    /** The first 32 characters, never the whole signature. */
     signaturePrefix: string | null;
     thinkingChars: number;
-    /** Only set when the replay check actually ran. */
+    /** Only set when the block was handed back. */
     replayVerified?: boolean;
     reason?: string;
 };

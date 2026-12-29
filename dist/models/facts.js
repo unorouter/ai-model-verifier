@@ -19,11 +19,7 @@ export function globMatches(name, pattern) {
     return new RegExp(`^${p.split("*").map(escapeRegExp).join(".*")}$`).test(name);
 }
 export const MODEL_FACTS = [
-    {
-        match: ["claude-opus-4-7*", "claude-opus-4-8*"],
-        thinking: "adaptive",
-        tokenizer: "claude-v2",
-    },
+    { match: ["claude-opus-4-7*", "claude-opus-4-8*"], thinking: "adaptive" },
     {
         match: [
             "claude-opus-4-6*",
@@ -34,8 +30,8 @@ export const MODEL_FACTS = [
             "claude-haiku-4-5*",
         ],
         thinking: "extended",
+        tokenizer: "claude-v1",
     },
-    // Thinking only: their tokenizer verdicts stay on the generation below.
     {
         match: [
             "claude-opus-5*",
@@ -45,7 +41,9 @@ export const MODEL_FACTS = [
         ],
         thinking: "adaptive",
     },
-    { match: "*claude*", tokenizer: "claude-v1" },
+    { match: "claude-3*", tokenizer: "claude-v1" },
+    // Every model from Opus 4.7 on counts alike, so an unknown newer one does too.
+    { match: "*claude*", tokenizer: "claude-v2" },
     // The pro tiers cannot switch thinking off; a pro that answers "ok" with no
     // hidden tokens is a flash (or worse) behind the label.
     {

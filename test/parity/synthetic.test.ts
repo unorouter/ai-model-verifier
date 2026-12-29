@@ -37,7 +37,7 @@ const nonceIn = (prompt: string) =>
   prompt.match(/\[([a-f0-9]{8})\]/)?.[1] ?? "";
 const isHandshake = (b: Body) => promptOf(b) === "hi";
 const isFixedText = (b: Body) =>
-  promptOf(b).startsWith("Reply with exactly: ok");
+  promptOf(b).startsWith("What is the capital of Italy?");
 const isFloor = (b: Body) => promptOf(b) === "Reply with only the word ok.";
 
 /** A well behaved Anthropic-shaped endpoint; `answer` overrides a probe's text. */
@@ -65,11 +65,11 @@ function anthropicWire(opts: {
     if (isHandshake(b)) return reply("hi");
     if (isFixedText(b))
       return reply(
-        "ok",
-        prompt.length > 30
-          ? (opts.tokens?.long ?? 110)
-          : (opts.tokens?.short ?? 20),
-        2,
+        "Rome",
+        prompt.length > 60
+          ? (opts.tokens?.long ?? 560)
+          : (opts.tokens?.short ?? 19),
+        4,
       );
     const custom = opts.answer?.(prompt, nonce);
     if (custom === null)
@@ -293,12 +293,12 @@ describe("evidence rules", () => {
       ...base,
       vendor: "anthropic",
       model: "claude-opus-4-6",
-      transport: anthropicWire({ tokens: { short: 20, long: 110 } }),
-      checks: { tokenizerFingerprint: { signatures: { haiku: [90] } } },
+      transport: anthropicWire({ tokens: { short: 19, long: 560 } }),
+      checks: { tokenizerFingerprint: { signatures: { haiku: [541] } } },
     });
-    expect(r.tokenizerFingerprint?.delta).toBe(90);
+    expect(r.tokenizerFingerprint?.delta).toBe(541);
     expect(r.reasons).toEqual([
-      "tokenizer-fingerprint: delta 90 is the haiku signature, requested claude-opus-4-6",
+      "tokenizer-fingerprint: delta 541 is the haiku signature, requested claude-opus-4-6",
     ]);
   });
 
@@ -344,7 +344,7 @@ describe("runRules", () => {
       seen.every((b) => JSON.stringify(b["provider"]) === '["bedrock"]'),
     ).toBe(true);
     expect(run.probes).toEqual([]);
-    expect(run.reports.tokenizerFingerprint?.delta).toBe(90);
+    expect(run.reports.tokenizerFingerprint?.delta).toBe(541);
   });
 
   test("the ladder on a known wire reports probes and findings without a handshake", async () => {

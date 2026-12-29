@@ -33,16 +33,19 @@ export declare function globMatches(name: string, pattern: string): boolean;
 export declare const MODEL_FACTS: readonly [{
     readonly match: readonly ["claude-opus-4-7*", "claude-opus-4-8*"];
     readonly thinking: "adaptive";
-    readonly tokenizer: "claude-v2";
 }, {
     readonly match: readonly ["claude-opus-4-6*", "claude-opus-4-5*", "claude-opus-4-1*", "claude-sonnet-4-6*", "claude-sonnet-4-5*", "claude-haiku-4-5*"];
     readonly thinking: "extended";
+    readonly tokenizer: "claude-v1";
 }, {
     readonly match: readonly ["claude-opus-5*", "claude-sonnet-5*", "claude-haiku-5*", "claude-fable-5*"];
     readonly thinking: "adaptive";
 }, {
-    readonly match: "*claude*";
+    readonly match: "claude-3*";
     readonly tokenizer: "claude-v1";
+}, {
+    readonly match: "*claude*";
+    readonly tokenizer: "claude-v2";
 }, {
     readonly match: readonly ["gemini-2-5-pro*", "gemini-3-pro*", "gemini-3-1-pro*"];
     readonly alwaysThinks: true;

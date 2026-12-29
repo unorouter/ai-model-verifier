@@ -60,12 +60,15 @@ export function fixtureKey(path: string, body: unknown): string {
 }
 
 /**
- * Requests a later build makes that 1.4.1 never did (the diverse tokenizer
- * text, the fixed text on non-Claude makers) have no recording and come back
- * as a transport error, the way a refusing relay would; anything else
- * unrecorded is a harness bug and throws.
+ * Requests a later build makes that 1.4.1 never did (the known texts and the
+ * thinking question) have no recording and come back as a transport error, the
+ * way a refusing relay would; anything else unrecorded is a harness bug and
+ * throws.
  */
-const UNRECORDED_OK = ["Reference text: 深度学习", "Reply with exactly: ok"];
+const UNRECORDED_OK = [
+  "What is the capital of Italy?",
+  "How many whole numbers from 1 to 700",
+];
 
 export function replayTransport(fixture: Fixture): TransportFn {
   const used = new Set<Exchange>();

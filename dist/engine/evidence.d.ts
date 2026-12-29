@@ -44,7 +44,7 @@ export type EvidenceBag = {
     fixedText: FixedTextEvidence;
     /** The anchor and the four script runs the tokenizer family is read from. */
     scriptTokens: ScriptTokensEvidence;
-    /** null when the wire has no count endpoint or the short reply had no usage. */
+    /** null when the wire has no count endpoint or the long reply had no usage. */
     countTokens: TransportResult | null;
     /** null when the model has no thinking mode to ask for. */
     thinkingReply: ThinkingReplyEvidence;

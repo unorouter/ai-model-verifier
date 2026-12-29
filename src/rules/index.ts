@@ -34,8 +34,8 @@ export type {
   TokenizerFingerprintState,
 } from "./tokenizer-fingerprint.js";
 export type { SignatureResult, SignatureState } from "./thinking-signature.js";
-export { expectedInputDelta } from "./token-truth.js";
-export type { TokenTruthCheck, TokenTruthResult } from "./token-truth.js";
+export { expectedInventoryTokens, INVENTORY_TOKENS } from "./token-truth.js";
+export type { TokenTruthProblem, TokenTruthResult } from "./token-truth.js";
 export { readResponseMetadata } from "./response-metadata.js";
 export type { ResponseMetadata } from "./response-metadata.js";
 export { compareThroughput, sampleThroughput } from "./throughput.js";
@@ -72,3 +72,4 @@ export {
   judgeSystemPrompt,
 } from "./system-prompt.js";
 export type { SystemPromptState } from "./system-prompt.js";
+export { TOKEN_TEXT_VERSION } from "../probes/prompts.js";

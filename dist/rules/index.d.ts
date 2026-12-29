@@ -8,8 +8,8 @@ export type { ThinkingHonoredResult, ThinkingHonoredState, } from "./thinking-ho
 export { DEFAULT_TIER_SIGNATURES, fingerprintDrifted, judgeTokenizerFingerprint, tierForDelta, WRAPPED_DELTA, } from "./tokenizer-fingerprint.js";
 export type { TierSignatures, TokenizerFingerprintResult, TokenizerFingerprintState, } from "./tokenizer-fingerprint.js";
 export type { SignatureResult, SignatureState } from "./thinking-signature.js";
-export { expectedInputDelta } from "./token-truth.js";
-export type { TokenTruthCheck, TokenTruthResult } from "./token-truth.js";
+export { expectedInventoryTokens, INVENTORY_TOKENS } from "./token-truth.js";
+export type { TokenTruthProblem, TokenTruthResult } from "./token-truth.js";
 export { readResponseMetadata } from "./response-metadata.js";
 export type { ResponseMetadata } from "./response-metadata.js";
 export { compareThroughput, sampleThroughput } from "./throughput.js";
@@ -22,4 +22,5 @@ export { judgeTokenizerFamily } from "./tokenizer-family.js";
 export type { TokenizerFamilyResult, TokenizerFamilyState, } from "./tokenizer-family.js";
 export { INJECTED_PREAMBLE_TOKENS, STRIPPED_TOKENS, judgeSystemPrompt, } from "./system-prompt.js";
 export type { SystemPromptState } from "./system-prompt.js";
+export { TOKEN_TEXT_VERSION } from "../probes/prompts.js";
 //# sourceMappingURL=index.d.ts.map
