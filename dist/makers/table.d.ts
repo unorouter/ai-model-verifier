@@ -301,6 +301,17 @@ export declare const MAKERS: readonly [{
     readonly tiers: null;
     readonly cjkNative: true;
 }, {
+    readonly id: "reflection";
+    readonly name: "Reflection AI";
+    readonly origin: "US";
+    readonly wire: "openai";
+    readonly models: readonly ["beam-*", "beam"];
+    readonly home: readonly ["reflection ai", "reflection"];
+    readonly modelNames: readonly ["beam"];
+    readonly acceptsCloudHost: false;
+    readonly tiers: null;
+    readonly cjkNative: false;
+}, {
     readonly id: "openbmb";
     readonly name: "OpenBMB";
     readonly origin: "CN";

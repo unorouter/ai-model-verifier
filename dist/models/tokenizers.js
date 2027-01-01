@@ -38,7 +38,7 @@ export const TOKENIZER_FAMILIES = [
     },
     {
         id: "qwen",
-        makers: ["alibaba", "xiaomi", "tencent"],
+        makers: ["alibaba", "xiaomi", "tencent", "reflection"],
         vector: v(301, 72, 101, 120),
     },
     // Qwen 3.8 changed vocabulary: three a7 merchants billed this to the token.

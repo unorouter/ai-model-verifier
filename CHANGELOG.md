@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.3
+
+- New maker `reflection` for `beam-*` ids. Beam 1.0's published tokenizer counts 301/72/101/120 on the four runs, the
+  same as the `qwen` family, which lists it now. Before, an unknown maker was judged as OpenAI and Beam failed
+  `tokenizer-family`.
+
 ## 4.0.2
 
 - New maker `prime-intellect` for `intellect-*` ids. INTELLECT-4 is post-trained from DeepSeek-V4-Flash-Base and bills

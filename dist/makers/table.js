@@ -389,6 +389,19 @@ export const MAKERS = [
         cjkNative: true,
     },
     {
+        // Beam 1.0's published tokenizer counts exactly what its hosts bill, 301/72/101/120, the same runs as Qwen's.
+        id: "reflection",
+        name: "Reflection AI",
+        origin: "US",
+        wire: "openai",
+        models: ["beam-*", "beam"],
+        home: ["reflection ai", "reflection"],
+        modelNames: ["beam"],
+        acceptsCloudHost: false,
+        tiers: null,
+        cjkNative: false,
+    },
+    {
         id: "openbmb",
         name: "OpenBMB",
         origin: "CN",
