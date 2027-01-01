@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.2
+
+- New maker `prime-intellect` for `intellect-*` ids. INTELLECT-4 is post-trained from DeepSeek-V4-Flash-Base and bills
+  101/61/101/120, INTELLECT-3 and 3.1 come from GLM-4.5-Air-Base, so the `deepseek` and `glm` families list it. Before,
+  an unknown maker was judged as OpenAI and INTELLECT-4 failed `tokenizer-family`.
+- DeepSeek ids dated with the year (`261214`) match the short date (`1214`).
+
 ## 4.0.1
 
 - `signature` judges the part before the first dot and wants base64 there. 4.0.0 accepted any 200 characters, so the

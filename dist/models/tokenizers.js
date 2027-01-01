@@ -30,10 +30,10 @@ export const TOKENIZER_FAMILIES = [
     },
     { id: "llama4", makers: ["meta", "xai"], vector: v(101, 80, 101, 120) },
     { id: "gemini", makers: ["google"], vector: v(301, 80, 101, 150) },
-    { id: "glm", makers: ["zhipu"], vector: v(191, 70, 101, 120) },
+    { id: "glm", makers: ["zhipu", "prime-intellect"], vector: v(191, 70, 101, 120) },
     {
         id: "deepseek",
-        makers: ["deepseek", "stepfun", "moonshot"],
+        makers: ["deepseek", "stepfun", "moonshot", "prime-intellect"],
         vector: v(101, 61, 101, 120),
     },
     {

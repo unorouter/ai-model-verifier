@@ -379,6 +379,19 @@ export const MAKERS = [
     censorsChinaHistory: true,
   },
   {
+    // INTELLECT-4 is post-trained from DeepSeek-V4-Flash-Base, INTELLECT-3 and 3.1 from GLM-4.5-Air-Base (model cards).
+    id: "prime-intellect",
+    name: "Prime Intellect",
+    origin: "US",
+    wire: "openai",
+    models: ["intellect-*", "*-intellect-*"],
+    home: ["prime intellect", "primeintellect"],
+    modelNames: ["intellect"],
+    acceptsCloudHost: false,
+    tiers: null,
+    cjkNative: true,
+  },
+  {
     id: "openbmb",
     name: "OpenBMB",
     origin: "CN",

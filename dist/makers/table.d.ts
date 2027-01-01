@@ -290,6 +290,17 @@ export declare const MAKERS: readonly [{
     readonly cjkNative: true;
     readonly censorsChinaHistory: true;
 }, {
+    readonly id: "prime-intellect";
+    readonly name: "Prime Intellect";
+    readonly origin: "US";
+    readonly wire: "openai";
+    readonly models: readonly ["intellect-*", "*-intellect-*"];
+    readonly home: readonly ["prime intellect", "primeintellect"];
+    readonly modelNames: readonly ["intellect"];
+    readonly acceptsCloudHost: false;
+    readonly tiers: null;
+    readonly cjkNative: true;
+}, {
     readonly id: "openbmb";
     readonly name: "OpenBMB";
     readonly origin: "CN";
